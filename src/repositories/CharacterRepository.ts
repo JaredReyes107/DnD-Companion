@@ -8,14 +8,16 @@ import {
   hydrateCharacterLanguageState,
   serializeCharacterLanguageState,
 } from "@/core/entities/character/language-state";
+import { hydrateCharacter as migrateCharacter } from "./character-migration";
 
 const CHARACTERS_KEY = "characters";
 
-function hydrateCharacter(raw: Character): Character {
+function hydrateCharacter(raw: unknown): Character {
+  const migrated = migrateCharacter(raw);
   return {
-    ...raw,
-    checks: hydrateCharacterCheckState(raw.checks as never),
-    languages: hydrateCharacterLanguageState(raw.languages as never),
+    ...migrated,
+    checks: hydrateCharacterCheckState(migrated.checks as never),
+    languages: hydrateCharacterLanguageState(migrated.languages as never),
   };
 }
 

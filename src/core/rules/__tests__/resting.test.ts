@@ -37,7 +37,7 @@ function makeChar(spent: Record<string, number> = {}): Character {
         { resourceId: id, spent: s },
       ]),
     ),
-    features: {},
+    acquisitions: {},
     featureChoices: {},
     statModifiers: {},
     checks: { passiveAdvantageInstances: {} },

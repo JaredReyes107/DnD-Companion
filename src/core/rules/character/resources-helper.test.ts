@@ -13,7 +13,7 @@ const clericPaladin = {
       paladin: { classId: "paladin", level: 3 },
     },
   },
-  features: {},
+  acquisitions: {},
   featureChoices: {},
   resources: {},
 } as unknown as Character;

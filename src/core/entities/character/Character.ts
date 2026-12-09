@@ -3,7 +3,6 @@ import { CharacterClasses } from "./character-classes";
 import { AbilityScores } from "@/core/entities/rules/ability/ability.types";
 import { CharacterCheckState } from "./check-state";
 import { HitPoints } from "@/core/entities/rules/hit-points";
-import { FeatureInstance } from "../features/feature-instance";
 import { ResourceInstance } from "../resources/resource-instance";
 import { ModifierInstance } from "../modifiers/Modifier";
 import { CombatState } from "@/core/entities/combat/combat-state";
@@ -43,8 +42,7 @@ export type Character = {
 
   encounterId: string;
 
-  features: Record<string, FeatureInstance>;
-  acquisitions?: Record<string, Acquisition>;
+  acquisitions: Record<string, Acquisition>;
   featureChoices: Record<string, ChoiceInstance>;
 
   // Runtime State

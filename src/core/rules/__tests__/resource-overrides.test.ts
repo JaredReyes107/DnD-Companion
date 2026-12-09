@@ -58,7 +58,16 @@ function makeChar(featureIds: string[], spent = 1): Character {
   return {
     classes: { order: ["c"], byId: { c: { classId: "fighter", level: 5 } } },
     resources: { action_surge: { resourceId: "action_surge", spent } },
-    features: Object.fromEntries(featureIds.map((f) => [f, { featureId: f }])),
+    acquisitions: Object.fromEntries(
+      featureIds.map((f) => [
+        f,
+        {
+          id: f,
+          grantor: { kind: "feature", id: f },
+          reason: { kind: "innate" },
+        },
+      ]),
+    ),
     featureChoices: {},
     statModifiers: {},
     checks: { passiveAdvantageInstances: {} },

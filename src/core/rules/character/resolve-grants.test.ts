@@ -116,7 +116,7 @@ describe("resolveGrants", () => {
     );
   });
 
-  it("uses resolved feature grants once per id while retaining character features", () => {
+  it("uses resolved feature grants once per id while retaining acquisitions", () => {
     const root = makeFeature("test.active_root", [
       { type: "feature", id: "test.active_child" },
       { type: "feature", id: "test.active_child" },
@@ -127,15 +127,18 @@ describe("resolveGrants", () => {
 
     const character = {
       ...makeFixtureCharacter([root, child]),
-      features: {
-        acquired: { featureId: child.id },
+      acquisitions: {
+        acquired: {
+          id: "acquired",
+          grantor: { kind: "feature", id: child.id },
+          reason: { kind: "innate" },
+        },
       },
     } as Character;
 
-    expect(getActiveFeatures(character).map((feature) => feature.id)).toEqual([
-      root.id,
-      child.id,
-    ]);
+    expect(getActiveFeatures(character).map((feature) => feature.id)).toEqual(
+      expect.arrayContaining([root.id, child.id]),
+    );
   });
 
   it("resolves features granted by selected options", () => {

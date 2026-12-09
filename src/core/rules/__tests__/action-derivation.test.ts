@@ -82,7 +82,16 @@ const peaceCleric = (featureIds: string[] = []): Character =>
       order: ["c"],
       byId: { c: { classId: "cleric", level: 1, subclassId: "peace" } },
     },
-    features: Object.fromEntries(featureIds.map((f) => [f, { featureId: f }])),
+    acquisitions: Object.fromEntries(
+      featureIds.map((f) => [
+        f,
+        {
+          id: f,
+          grantor: { kind: "feature", id: f },
+          reason: { kind: "innate" },
+        },
+      ]),
+    ),
     featureChoices: {},
     statModifiers: {},
   }) as unknown as Character;
@@ -99,7 +108,7 @@ describe("derived actions", () => {
   it("a non-granting character has only defaults", () => {
     const c = {
       classes: { order: [], byId: {} },
-      features: {},
+      acquisitions: {},
       featureChoices: {},
     } as unknown as Character;
     expect(getActiveActionIds(c)).not.toContain("emboldening_bond");
@@ -122,8 +131,15 @@ describe("derived actions", () => {
 const keyedChar = (featureIds: string[] = []): Character =>
   ({
     classes: { order: [], byId: {} },
-    features: Object.fromEntries(
-      ["t6b_keyed_grant", ...featureIds].map((f) => [f, { featureId: f }]),
+    acquisitions: Object.fromEntries(
+      ["t6b_keyed_grant", ...featureIds].map((f) => [
+        f,
+        {
+          id: f,
+          grantor: { kind: "feature", id: f },
+          reason: { kind: "innate" },
+        },
+      ]),
     ),
     featureChoices: {},
     statModifiers: {},

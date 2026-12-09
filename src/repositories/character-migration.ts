@@ -5,6 +5,7 @@ import {
   defaultScalarFields,
   defaultCharacterClasses,
 } from "./character-defaults";
+import { Acquisition } from "@/core/entities/rules/grantor";
 
 /**
  * Normalizes a raw, possibly-stale object from AsyncStorage into a valid
@@ -19,16 +20,55 @@ import {
  */
 export function hydrateCharacter(raw: unknown): Character {
   const record = asRecord(raw);
+  const rest = { ...record };
+  delete rest.features;
+  delete rest.acquisitions;
 
   return {
     ...defaultScalarFields,
-    ...record,
+    ...rest,
     classes: hydrateCharacterClasses(record.classes),
-    features: hydrateMap(record.features),
+    acquisitions: hydrateAcquisitions(record),
     featureChoices: hydrateMap(record.featureChoices),
     resources: hydrateMap(record.resources),
     statModifiers: hydrateMap(record.statModifiers),
   } as Character;
+}
+
+function hydrateAcquisitions(
+  record: Record<string, unknown>,
+): Record<string, Acquisition> {
+  const existing = hydrateMap<Acquisition>(record.acquisitions);
+  if (Object.keys(existing).length > 0 || isRecord(record.acquisitions)) {
+    return existing;
+  }
+
+  const acquisitions: Record<string, Acquisition> = {};
+  const legacyFeatures = hydrateMap(record.features);
+
+  for (const [id, legacyValue] of Object.entries(legacyFeatures)) {
+    if (!isRecord(legacyValue)) continue;
+
+    const featureId =
+      typeof legacyValue.featureId === "string"
+        ? legacyValue.featureId
+        : undefined;
+    if (!featureId) continue;
+
+    const sourceId =
+      typeof legacyValue.sourceId === "string"
+        ? legacyValue.sourceId
+        : undefined;
+    acquisitions[id] = {
+      id,
+      grantor: { kind: "feature", id: featureId },
+      reason: sourceId
+        ? { kind: "homebrew", label: sourceId }
+        : { kind: "innate" },
+    };
+  }
+
+  return acquisitions;
 }
 
 function asRecord(value: unknown): Record<string, unknown> {
