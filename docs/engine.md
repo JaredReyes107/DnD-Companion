@@ -4,7 +4,15 @@ This document details the critical computation flows within the isolated `src/co
 
 ---
 
-## 1. Character Stat Resolution
+## 1. Grant Resolution
+
+`resolveGrants(character)` derives a character's complete resolved grant graph and source chains.
+
+The engine reads class/subclass `progression` schedules, recurses through feature grants, follows selected choice options, and starts feature roots from `character.acquisitions`. It returns an array of `{ grant, chain }` values and does not persist derived results.
+
+The chain is ordered from the root grantor to the feature or option that immediately produced the grant. For duplicate sources to the same effect, downstream helpers preserve every chain while de-duplicating the effect by its registered id.
+
+## 2. Character Stat Resolution
 
 The stat resolver computes a character's final numbers by combining their base stats with all active modifiers. It runs in two phases.
 
@@ -87,7 +95,7 @@ The result is floored to an integer: `Math.floor(finalValue)`.
 
 ---
 
-## 2. Action Execution
+## 3. Action Execution
 
 `executeAction(action, { character, dispatch })` in `src/core/systems/combat/action-execution/take-action.ts` is the synchronous, pure function that applies a single action's effects to a character and dispatches the updated character.
 
@@ -143,7 +151,7 @@ flowchart TD
 
 ---
 
-## 3. Combat Turn Flow
+## 4. Combat Turn Flow
 
 The `EncounterState` (persistence shape) tracks `currentRound`, `currentTurnIndex`, and `participants: Record<string, CombatState>`. Turn advancement is handled by the UI layer updating these fields and calling `saveEncounter`.
 
@@ -156,7 +164,7 @@ All sweeps go through `sweepExpiredByEvent(combatState, event)` in `expiry-helpe
 
 ---
 
-## 4. Advantage Resolution
+## 5. Advantage Resolution
 
 `resolveAdvantageState(character, nodeId)` in `src/core/rules/character/advantage-helper.ts` returns `"advantage" | "disadvantage" | "none"` for a given CheckNode:
 
@@ -172,7 +180,7 @@ All sweeps go through `sweepExpiredByEvent(combatState, event)` in `expiry-helpe
 
 Passive advantage instances are rebuilt on every character save by `buildCharacterAdvantageInstances(character)`, which merges feature-derived and choice-derived grants over the preserved manual instances. Feature/option-sourced instances are fully replaced (deterministic re-derive), manual instances are preserved.
 
-## 5. Resources: state vs derived
+## 6. Resources: state vs derived
 
 `ResourceInstance` stores only `{ resourceId, spent }`.
 
@@ -183,7 +191,7 @@ current = max - spent  (floored at 0)
 
 Rests and turn triggers call restoreResources(character, triggers). For each instance it reads the resolved recharge, picks the first rule matching a trigger (in priority order; a long rest tries longRest first, then shortRest), checks when against the resource’s current value, then sets spent = max - newCurrent. Unbounded resources are skipped. applyTimingTriggers also clears matching choice pools.
 
-## 6. Actions: derived
+## 7. Actions: derived
 
 `Character` does not store actions. `getActiveActionIds(character)` returns defaults, then feature
 grants, then choice grants. `resolveActiveActions(character, overrides?)` resolves each through
@@ -192,14 +200,14 @@ grants, then choice grants. `resolveActiveActions(character, overrides?)` resolv
 `isActionAvailable` requires action economy **and** every resource effect to be satisfiable. A
 missing resource instance means unavailable, not an exception.
 
-## 7. Overrides
+## 8. Overrides
 
 See `overrides.md`. Consumers read resolved templates, never raw ones, wherever a behaviour can be
 overridden (currently resources and actions).
 
 ---
 
-## 8. Resting and turns
+## 9. Resting and turns
 
 - `takeLongRest` and `takeShortRest` (`core/rules/character/resting.ts`) and
   `takeNaturalLongRest` restore resources by trigger via `applyTimingTriggers` /

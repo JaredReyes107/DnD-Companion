@@ -84,7 +84,7 @@ Abstractions over AsyncStorage, one per domain entity. They are the only layer p
 
 Repositories are plain objects with async methods. They contain no business logic and no React dependencies.
 
-**Character hydration**: `hydrateCharacter()` in `src/repositories/character-migration.ts` must be called on every raw AsyncStorage read. `CharacterRepository` does this automatically. Dynamic maps (`features`, `resources`, `actions`, `statModifiers`, `featureChoices`) default to `{}` wholesale on migration — never deep-merged.
+**Character hydration**: `hydrateCharacter()` in `src/repositories/character-migration.ts` must be called on every raw AsyncStorage read. `CharacterRepository` does this automatically. Dynamic maps (`acquisitions`, `resources`, `actions`, `statModifiers`, `featureChoices`) default to `{}` wholesale on migration — never deep-merged.
 
 ### 4. Store (`src/store`)
 
@@ -134,16 +134,18 @@ The isolated D&D Engine. Its architecture guarantees that the game mechanics can
 
 ---
 
-## Key Architectural Rule: Dual-Source Feature Pipeline
+## Key Architectural Rule: Resolve All Grants Through One Graph
 
-A character's active capabilities (actions, resources, modifiers, proficiencies, languages, advantages) are derived from two independent sources that feed the same resolution pipeline:
+`resolveGrants(character)` is the only traversal for class/subclass schedules, features, choices, selected options, and acquisitions. It returns `ResolvedGrant[]`, with both the grant and its root-to-immediate-grantor `chain`.
 
-1. **Class/subclass levels** — `getFeaturesFromClasses(character.classes)` walks `featuresByLevel` on each class and subclass template up to the character's current level.
-2. **Direct character features** — `getFeaturesFromCharacter(character.features)` resolves `FeatureInstance` records held directly on the character. This covers homebrew feats, racial features, training features, and any capability granted outside the class level pipeline.
+Root sources are:
 
-Both sources produce `FeatureTemplate[]` which feed into the same `grants` resolution pipeline. A homebrew feature granting `cunning_action` is resolved identically to the Rogue class feature — no special cases.
+1. **Class/subclass schedules** — class and subclass `progression` entries up to the character's current level.
+2. **Acquisitions** — persisted `character.acquisitions` entries describe an acquired feature and whether its reason is innate or homebrew.
 
-`getActiveFeatures(character)` is the single entry point that merges both sources. All build functions call this rather than reading `character.classes` directly.
+The resolver recurses through feature grants and selected choice options. It guards cycles and limits expansion depth. It is memoized for class identity, feature choices, and acquisitions, and is independent of React, storage, and the predicate evaluator.
+
+The result is derived only; resolved grants and chains are never persisted on `Character`.
 
 ---
 
@@ -156,10 +158,12 @@ type FeatureGrant =
   | { type: "resource"; id: string }
   | { type: "action"; id: string }
   | { type: "modifier"; id: string }
-  | { type: "choice"; id: string }           // references a ChoicePoolTemplate id
+  | { type: "feature"; id: string }
+  | { type: "choice"; id: string; picks?: Num } // references a ChoicePoolTemplate id
   | { type: "proficiency"; nodeId: string }  // grants proficiency at a CheckNode
   | { type: "language"; nodeId: string; modes: LanguageMode[] }
-  | { type: "advantage"; nodeId: string; polarity: AdvantagePolarity; condition?: Condition };
+  | { type: "advantage"; id: string }
+  | { type: "override"; id: string };
 ```
 
 Adding a new grant kind requires a one-line addition to the union and a new filter in the relevant helper — no structural changes to `FeatureTemplate` itself. Use the `grantsOfType(feature.grants, "x")` helper from `src/core/rules/shared/grant-filters.ts` rather than inline filtering — it provides proper TypeScript narrowing.
@@ -173,7 +177,7 @@ State is stored only when it cannot be recomputed. Everything else is derived at
 | Stored | Derived |
 |---|---|
 | `ResourceInstance.spent` | resource max and current |
-| `featureChoices`, `features`, classes | active actions, resources, modifiers, overrides |
+| `featureChoices`, `acquisitions`, classes | active actions, resources, modifiers, overrides |
 | `combatState` (owned by the encounter) | resolved stats |
 
 If a value can go stale when a level, feature or override changes, it must not be stored.
@@ -192,9 +196,9 @@ modifiers. See `overrides.md`.
 
 Features that offer a pool of options the character picks from (Fighter Maneuvers/Runes, Eldritch Invocations, Metamagic, Fighting Styles) are modeled through three cooperating types:
 
-- **`ChoicePoolTemplate`** — defines the pool: which options it contains, how many picks the character gets at each level (`picksAtLevel: Record<number, number>`), and when selection happens (`selectionTrigger`).
+- **`ChoicePoolTemplate`** — defines the pool id, options, selection trigger, and duplicate-selection policy.
 - **`OptionTemplate`** — defines a single selectable option. Its `grants` field is `OptionGrant[]`, which is `Exclude<FeatureGrant, { type: "choice" }>` — all grant variants except `choice`, preventing circular resolution.
-- **`ChoiceInstance`** — runtime character state recording which options have been selected from a given pool, stored on `character.featureChoices` keyed by `poolId`.
+- **`ChoiceInstance`** — runtime character state recording which options have been selected, stored on `character.featureChoices` using `${scopeKey}/${poolId}` keys.
 
 `bootstrapFeatureChoices(character)` seeds `featureChoices` for all unlocked pools without overwriting existing selections. Call it on every save. Options that are no longer granted by any active feature are pruned automatically.
 

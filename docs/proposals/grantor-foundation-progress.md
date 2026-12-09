@@ -106,7 +106,7 @@ Legend: `TODO` | `CURRENT` | `DONE` | `VERIFY` (done per human, agent must confi
 | S25 | Remove classId/picksAtLevel/sourceId from pools | DONE | 06b466b | 2026-12-09 |
 | S26 | Acquisition types + resolver roots (additive) | DONE | dcd11e5 | 2026-12-09 |
 | S27 | Replace `character.features` with `acquisitions` + migration | DONE | bb2b242 | 2026-12-09 |
-| S28 | Docs | **CURRENT** | | |
+| S28 | Docs | DONE | | 2026-12-09 |
 
 **Order constraints:** S0 before S1. S2 before S3. S4 before S5-S11. S12 before S13-S19. S20 before S21. S21 before S22-S25. S26 before S27.
 
@@ -285,6 +285,7 @@ Large classes (cleric, fighter, wizard, warlock) may be split by subclass group.
 #### S28: Docs
 **Goal:** write `docs/grants.md`; update `architecture.md`, `domain-model.md`, `engine.md`, `project-structure.md`. Describe **shipped behavior only**.
 - [ ] Resolver contract, sharing rule, acquisition model, "what did grant X" via filtering `resolveGrants`.
+ - [x] Resolver contract, sharing rule, acquisition model, "what did grant X" via filtering `resolveGrants`.
 
 ---
 
@@ -729,6 +730,19 @@ Template:
   - S28: write `docs/grants.md` and update the architecture/domain/engine/project-structure docs for shipped behavior.
 - Build result: tsc / lint / test
 - Implementation commit: `bb2b242`
+
+### 2026-12-09 | S28 | commit pending
+- Changed:
+  - Added `docs/grants.md` with the shipped resolver contract, grantor chain model, acquisition model, choice scoping, and filtering guidance for "what granted X".
+  - Updated architecture, domain, engine, and project-structure documentation to remove legacy direct-feature and `featuresByLevel` descriptions and document the acquisition, progressions, and resolved-grant model.
+- Proven by (tests):
+  - Baseline before documentation changes: `npx tsc --noEmit`, `npm run lint`, and `npm test -- --watchAll=false --runInBand` passed (36 suites, 669 tests, 125 snapshots).
+  - Documentation-only validation: stale-reference review of the four updated architecture/domain/engine/project docs found no remaining shipped-model references to `character.features`, `FeatureInstance`, `featuresByLevel`, or `picksAtLevel`.
+- Surprises / deviations:
+  - None.
+- Next step will touch:
+  - Foundation work is complete; no next implementation step is marked CURRENT.
+- Build result: baseline tsc / lint / test
 
 ---
 
