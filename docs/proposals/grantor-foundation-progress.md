@@ -106,7 +106,7 @@ Legend: `TODO` | `CURRENT` | `DONE` | `VERIFY` (done per human, agent must confi
 | S25 | Remove classId/picksAtLevel/sourceId from pools | DONE | 06b466b | 2026-12-09 |
 | S26 | Acquisition types + resolver roots (additive) | DONE | dcd11e5 | 2026-12-09 |
 | S27 | Replace `character.features` with `acquisitions` + migration | DONE | bb2b242 | 2026-12-09 |
-| S28 | Docs | DONE | | 2026-12-09 |
+| S28 | Docs | DONE | 81ddb8f | 2026-12-09 |
 
 **Order constraints:** S0 before S1. S2 before S3. S4 before S5-S11. S12 before S13-S19. S20 before S21. S21 before S22-S25. S26 before S27.
 
@@ -731,7 +731,7 @@ Template:
 - Build result: tsc / lint / test
 - Implementation commit: `bb2b242`
 
-### 2026-12-09 | S28 | commit pending
+### 2026-12-09 | S28 | commit 81ddb8f
 - Changed:
   - Added `docs/grants.md` with the shipped resolver contract, grantor chain model, acquisition model, choice scoping, and filtering guidance for "what granted X".
   - Updated architecture, domain, engine, and project-structure documentation to remove legacy direct-feature and `featuresByLevel` descriptions and document the acquisition, progressions, and resolved-grant model.
