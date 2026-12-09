@@ -9,6 +9,7 @@ import { ModifierInstance } from "../modifiers/Modifier";
 import { CombatState } from "@/core/entities/combat/combat-state";
 import { ChoiceInstance } from "./choice-instance";
 import { CharacterLanguageState } from "./language-state";
+import { Acquisition } from "@/core/entities/rules/grantor";
 
 export type Character = {
   // Internal Id
@@ -43,6 +44,7 @@ export type Character = {
   encounterId: string;
 
   features: Record<string, FeatureInstance>;
+  acquisitions?: Record<string, Acquisition>;
   featureChoices: Record<string, ChoiceInstance>;
 
   // Runtime State

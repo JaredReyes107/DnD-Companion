@@ -105,6 +105,33 @@ export function resolveGrants(character: Character): ResolvedGrant[] {
     ancestry: string[];
   }> = [];
 
+  for (const acquisition of Object.values(character.acquisitions ?? {})) {
+    if (
+      !acquisition ||
+      typeof acquisition !== "object" ||
+      !("grantor" in acquisition) ||
+      typeof acquisition.grantor !== "object" ||
+      acquisition.grantor === null ||
+      !("kind" in acquisition.grantor) ||
+      acquisition.grantor.kind !== "feature" ||
+      !("id" in acquisition.grantor)
+    ) {
+      continue;
+    }
+
+    const chain: GrantorRef[] = [{ kind: "acquisition", id: acquisition.id }];
+    grants.push({
+      grant: { type: "feature", id: acquisition.grantor.id },
+      chain,
+    });
+    featureChains.push({
+      id: acquisition.grantor.id,
+      chain,
+      depth: 0,
+      ancestry: [],
+    });
+  }
+
   character.classes.order.forEach((instanceId, index) => {
     const instance = character.classes.byId[instanceId];
     const isPrimary = index === 0;

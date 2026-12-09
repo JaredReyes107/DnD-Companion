@@ -29,6 +29,14 @@ export type ResolvedGrant = {
   chain: GrantorRef[];
 };
 
+export type Acquisition = {
+  id: string;
+  grantor: { kind: "feature"; id: string };
+  reason:
+    | { kind: "innate" }
+    | { kind: "homebrew"; label: string; note?: string };
+};
+
 export type GrantWithSources = {
   id: string;
   sources: GrantorRef[][];

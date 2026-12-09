@@ -60,6 +60,62 @@ function makeFixtureCharacter(
 }
 
 describe("resolveGrants", () => {
+  it("resolves feature acquisitions as roots with their reason types intact", () => {
+    const innate = makeFeature("test.innate_acquired_feature", [
+      { type: "resource", id: "test.innate_resource" },
+    ]);
+    const homebrew = makeFeature("test.homebrew_acquired_feature", [
+      { type: "resource", id: "test.homebrew_resource" },
+    ]);
+    registerHomebrewFeature(innate);
+    registerHomebrewFeature(homebrew);
+
+    const character = makeCharacter({
+      order: [],
+      byId: {},
+    });
+    character.acquisitions = {
+      innate: {
+        id: "innate",
+        grantor: { kind: "feature", id: innate.id },
+        reason: { kind: "innate" },
+      },
+      homebrew: {
+        id: "homebrew",
+        grantor: { kind: "feature", id: homebrew.id },
+        reason: {
+          kind: "homebrew",
+          label: "Campaign bonus",
+          note: "Granted for completing the crypt",
+        },
+      },
+    };
+
+    const grants = resolveGrants(character);
+
+    expect(character.acquisitions.innate.reason).toEqual({ kind: "innate" });
+    expect(character.acquisitions.homebrew.reason).toEqual({
+      kind: "homebrew",
+      label: "Campaign bonus",
+      note: "Granted for completing the crypt",
+    });
+    expect(grants).toContainEqual(
+      expect.objectContaining({
+        grant: { type: "feature", id: innate.id },
+        chain: [{ kind: "acquisition", id: "innate" }],
+      }),
+    );
+    expect(grants).toContainEqual(
+      expect.objectContaining({
+        grant: { type: "resource", id: "test.innate_resource" },
+        chain: [
+          { kind: "acquisition", id: "innate" },
+          { kind: "feature", id: innate.id },
+        ],
+      }),
+    );
+  });
+
   it("uses resolved feature grants once per id while retaining character features", () => {
     const root = makeFeature("test.active_root", [
       { type: "feature", id: "test.active_child" },
