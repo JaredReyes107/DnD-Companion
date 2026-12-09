@@ -114,6 +114,32 @@ describe("S22: slot-keyed ChoiceInstance", () => {
     ]);
   });
 
+  it("rekeys a legacy pool selection to the first resolved scope", () => {
+    registerClassWithPool("s23_legacy", ["s23_legacy_style"]);
+
+    const seeded = {
+      ...makeCharacter({
+        order: ["c0"],
+        byId: { c0: { classId: "s23_legacy", level: 1 } },
+      }),
+      featureChoices: {
+        [POOL_ID]: {
+          poolId: POOL_ID,
+          selectedOptionIds: [OPT_DEFENSE],
+        },
+      },
+    } as Character;
+
+    const choices = bootstrapFeatureChoices(seeded);
+
+    expect(choices).toEqual({
+      "class:c0/s22_shared_styles": {
+        poolId: POOL_ID,
+        selectedOptionIds: [OPT_DEFENSE],
+      },
+    });
+  });
+
   it("reports unfilled picks per key", () => {
     registerClassWithPool("s22_unfilled", ["s22_unfilled_style"]);
 

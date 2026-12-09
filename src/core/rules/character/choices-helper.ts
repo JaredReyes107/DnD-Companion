@@ -196,6 +196,7 @@ export function bootstrapFeatureChoices(
 ): Record<string, ChoiceInstance> {
   const next: Record<string, ChoiceInstance> = {};
   const grantedKeys = new Set<string>();
+  const firstScopeByPool = new Map<string, string>();
 
   for (const resolved of resolveGrants(character)) {
     if (resolved.grant.type !== "choice") continue;
@@ -203,16 +204,25 @@ export function bootstrapFeatureChoices(
     const scopeKey = getScopeKey(resolved.chain);
     if (!scopeKey) continue;
 
-    grantedKeys.add(`${scopeKey}/${resolved.grant.id}`);
+    const choiceKey = `${scopeKey}/${resolved.grant.id}`;
+    grantedKeys.add(choiceKey);
+    if (!firstScopeByPool.has(resolved.grant.id)) {
+      firstScopeByPool.set(resolved.grant.id, scopeKey);
+    }
   }
 
   for (const choiceKey of grantedKeys) {
+    const { scopeKey, poolId } = parseChoiceKey(choiceKey);
     const existing = character.featureChoices[choiceKey];
-    const { poolId } = parseChoiceKey(choiceKey);
+    const legacy =
+      existing ??
+      (firstScopeByPool.get(poolId) === scopeKey
+        ? character.featureChoices[poolId]
+        : undefined);
 
-    if (existing) {
+    if (legacy) {
       // Preserve existing selections — never overwrite
-      next[choiceKey] = existing;
+      next[choiceKey] = legacy;
     } else {
       // New pool unlocked — seed with empty selections
       next[choiceKey] = {
