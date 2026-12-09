@@ -4,6 +4,7 @@ import { registerHomebrewFeature } from "@/core/data/registries/features.registr
 import { registerHomebrewClass } from "@/core/data/registries/classes.registry";
 import { registerHomebrewPool } from "@/core/data/registries/choice-pools.registry";
 import { getChoicePoolById } from "@/core/data/registries/choice-pools.registry";
+import { buildProficiencyPool } from "@/core/data/rules/common/proficiency-pools";
 import { resolveGrants } from "./resolve-grants";
 import { getTotalPicksForPool } from "./choices-helper";
 
@@ -336,4 +337,53 @@ describe("S21: picks on choice grants", () => {
       });
     },
   );
+
+  describe("S24: pool data fixes", () => {
+    it("uses unique fighting-style pool ids", () => {
+      const ids = [
+        getChoicePoolById("fighting_style_fighter").id,
+        getChoicePoolById("fighting_style_ranger").id,
+        getChoicePoolById("fighting_style_paladin").id,
+      ];
+
+      expect(new Set(ids).size).toBe(3);
+    });
+
+    it.each([
+      ["fighter", "fighting_style_fighter", 1],
+      ["ranger", "fighting_style_ranger", 2],
+      ["paladin", "fighting_style_paladin", 2],
+    ])(
+      "grants one %s fighting-style pick at the feature level",
+      (classId, poolId, level) => {
+        const character = makeCharacter({
+          order: ["c0"],
+          byId: { c0: { classId, level } },
+        });
+
+        expect(getChoicePoolById(poolId).picksAtLevel[level]).toBe(1);
+        expect(sumPicksForPool(character, poolId)).toBe(1);
+      },
+    );
+
+    it("uses levelUp selection triggers for storm herald and proficiency pools", () => {
+      const stormPool = getChoicePoolById("storm_aura_environment");
+      const { pool } = buildProficiencyPool({
+        id: "test_skills",
+        sourceId: "test",
+        classId: "test",
+        nodeIds: ["skill.acrobatics"],
+        picks: 1,
+      });
+
+      expect(stormPool.selectionTrigger).toEqual({ type: "levelUp" });
+      expect(pool.selectionTrigger).toEqual({ type: "levelUp" });
+    });
+
+    it("uses five Arcane Archer picks at level 15", () => {
+      const pool = getChoicePoolById("arcane_shots_known");
+
+      expect(pool.picksAtLevel[15]).toBe(5);
+    });
+  });
 });

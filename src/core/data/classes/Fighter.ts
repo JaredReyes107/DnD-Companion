@@ -51,7 +51,7 @@ export const FIGHTER: ClassTemplate = {
         id: "fighter.fighting_style_fighter",
         source: "class",
         level: 1,
-        grants: [{ type: "choice", id: "fighting_style_fighter" }],
+        grants: [{ type: "choice", id: "fighting_style_fighter", picks: 1 }],
         tags: ["build-choice"],
       },
       {

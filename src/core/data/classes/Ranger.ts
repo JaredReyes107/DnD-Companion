@@ -50,7 +50,7 @@ export const RANGER: ClassTemplate = {
         id: "ranger.fighting_style_ranger",
         source: "class" as const,
         level: 2,
-        grants: [{ type: "choice", id: "fighting_style_ranger" }],
+        grants: [{ type: "choice", id: "fighting_style_ranger", picks: 1 }],
         tags: [],
       },
       {

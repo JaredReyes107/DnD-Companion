@@ -16,7 +16,7 @@ export const RANGER_POOLS: Record<string, ChoicePoolTemplate> = {
       "fighting_style_dueling",
       "fighting_style_two_weapon_fighting",
     ],
-    picksAtLevel: { 3: 1 },
+    picksAtLevel: { 2: 1 },
     allowDuplicates: false,
   },
 };

@@ -22,7 +22,7 @@ export const FIGHTER_POOLS: Record<string, ChoicePoolTemplate> = {
       "fighting_style_protection",
       "fighting_style_two_weapon_fighting",
     ],
-    picksAtLevel: { 3: 1 },
+    picksAtLevel: { 1: 1 },
     allowDuplicates: false,
   },
 };

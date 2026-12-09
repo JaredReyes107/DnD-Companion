@@ -102,8 +102,8 @@ Legend: `TODO` | `CURRENT` | `DONE` | `VERIFY` (done per human, agent must confi
 | S21 | `picks` on choice grants (types + data, additive) | DONE | 2bdf446 | 2026-11-09 |
 | S22 | Slot-keyed ChoiceInstance | DONE | fac3b2f | 2026-12-09 |
 | S23 | Legacy choice key migration | DONE | 0161fab | 2026-12-09 |
-| S24 | Pool data fixes | **CURRENT** | | |
-| S25 | Remove classId/picksAtLevel/sourceId from pools | TODO | | |
+| S24 | Pool data fixes | DONE | pending | 2026-12-09 |
+| S25 | Remove classId/picksAtLevel/sourceId from pools | **CURRENT** | | |
 | S26 | Acquisition types + resolver roots (additive) | TODO | | |
 | S27 | Replace `character.features` with `acquisitions` + migration | TODO | | |
 | S28 | Docs | TODO | | |
@@ -263,11 +263,11 @@ Large classes (cleric, fighter, wizard, warlock) may be split by subclass group.
 - [x] Migration test: legacy character keeps its selections.
 
 #### S24: Pool data fixes
-- [ ] `fighting_style_fighter` / `_ranger` / `_paladin` have unique ids (currently all `"maneuvers"`).
-- [ ] Fighter fighting style available at level 1 (was gated at 3).
-- [ ] `"onLevelUp"` strings replaced with `{ type: "levelUp" }` in storm-herald pools and `buildProficiencyPool`.
-- [ ] Arcane Archer pick table `15: 6` -> `15: 5`.
-- [ ] Update affected tests/snapshots **and state each intentional change in the commit message**.
+- [x] `fighting_style_fighter` / `_ranger` / `_paladin` have unique ids (currently all `"maneuvers"`).
+- [x] Fighter fighting style available at level 1 (was gated at 3).
+- [x] `"onLevelUp"` strings replaced with `{ type: "levelUp" }` in storm-herald pools and `buildProficiencyPool`.
+- [x] Arcane Archer pick table `15: 6` -> `15: 5`.
+- [x] Update affected tests/snapshots **and state each intentional change in the commit message**.
 
 #### S25: Remove classId / picksAtLevel / sourceId from pools
 - [ ] Nothing reads them (grep). Types and data cleaned. Golden green.
@@ -661,6 +661,22 @@ Template:
   - None.
 - Next step will touch:
   - S24: fighting style pool ids and level gating, storm-herald/level-up trigger shapes, and the Arcane Archer 15 level table.
+- Build result: tsc / lint / test
+
+### 2026-12-09 | S24 | commit pending
+- Changed:
+  - Corrected fighting-style pool levels for Fighter (1), Ranger (2), and Paladin (2), and added `picks: 1` to each fighting-style choice grant.
+  - Confirmed the three fighting-style pools already have unique ids and both Storm Herald and `buildProficiencyPool` already use `{ type: "levelUp" }` triggers.
+  - Corrected the Arcane Archer level-15 known-shot table from 6 picks to 5.
+  - Added focused S24 coverage for unique pool ids, feature-level picks, levelUp triggers, and the Arcane Archer table.
+- Proven by (tests):
+  - Baseline: `npx tsc --noEmit`, `npm run lint`, and `npm test -- --watchAll=false --runInBand` passed (35 suites, 661 tests, 125 snapshots).
+  - Focused: `npx jest src/core/rules/character/choices-picks.test.ts --runInBand --watch=false` passed (36 tests).
+  - Final: `npx tsc --noEmit`, `npm run lint`, and `npm test -- --watchAll=false --runInBand` passed (35 suites, 667 tests, 125 snapshots).
+- Surprises / deviations:
+  - The worktree already contained unique fighting-style pool ids and the corrected levelUp trigger shapes, so S24 preserved those fixes and only added regression coverage.
+- Next step will touch:
+  - S25: remove unused pool fields from types and data once no runtime readers remain.
 - Build result: tsc / lint / test
 
 ---

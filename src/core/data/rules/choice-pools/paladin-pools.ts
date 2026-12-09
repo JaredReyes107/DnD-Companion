@@ -12,7 +12,7 @@ export const PALADIN_POOLS: Record<string, ChoicePoolTemplate> = {
       "fighting_style_great_weapon_fighting",
       "fighting_style_protection",
     ],
-    picksAtLevel: { 3: 1 },
+    picksAtLevel: { 2: 1 },
     allowDuplicates: false,
   },
 };

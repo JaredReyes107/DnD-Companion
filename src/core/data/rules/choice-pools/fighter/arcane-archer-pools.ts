@@ -16,7 +16,7 @@ export const ARCANE_ARCHER_POOLS: Record<string, ChoicePoolTemplate> = {
       "seeking_arrow",
       "shadow_arrow",
     ],
-    picksAtLevel: { 3: 2, 7: 3, 10: 4, 15: 6, 18: 6 },
+    picksAtLevel: { 3: 2, 7: 3, 10: 4, 15: 5, 18: 6 },
     allowDuplicates: false,
   },
 };

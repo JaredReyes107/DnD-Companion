@@ -63,7 +63,7 @@ export const PALADIN: ClassTemplate = {
         id: "paladin.fighting_style_paladin",
         source: "class" as const,
         level: 2,
-        grants: [{ type: "choice", id: "fighting_style_paladin" }],
+        grants: [{ type: "choice", id: "fighting_style_paladin", picks: 1 }],
         tags: ["build-choice"],
       },
       {
