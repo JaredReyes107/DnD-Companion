@@ -204,8 +204,17 @@ export function resolveGrants(character: Character): ResolvedGrant[] {
       if (grant.type === "feature") {
         expandFeature(grant.id, featureChain, depth + 1, nextAncestry);
       } else if (grant.type === "choice") {
+        const classSlot = featureChain.find(
+          (ref): ref is Extract<GrantorRef, { kind: "class-slot" }> =>
+            ref.kind === "class-slot",
+        );
+        const choiceKey = classSlot
+          ? `class:${classSlot.instanceId}/${grant.id}`
+          : grant.id;
         const selectedOptionIds =
-          character.featureChoices?.[grant.id]?.selectedOptionIds ?? [];
+          character.featureChoices?.[choiceKey]?.selectedOptionIds ??
+          character.featureChoices?.[grant.id]?.selectedOptionIds ??
+          [];
 
         for (const optionId of selectedOptionIds) {
           const option = getOptionById(optionId);
