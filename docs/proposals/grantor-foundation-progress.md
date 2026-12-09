@@ -101,8 +101,8 @@ Legend: `TODO` | `CURRENT` | `DONE` | `VERIFY` (done per human, agent must confi
 | S20 | `feature` in OptionGrant + registry cycle validation | DONE | b033311 | 2026-11-09 |
 | S21 | `picks` on choice grants (types + data, additive) | DONE | 2bdf446 | 2026-11-09 |
 | S22 | Slot-keyed ChoiceInstance | DONE | fac3b2f | 2026-12-09 |
-| S23 | Legacy choice key migration | **CURRENT** | | |
-| S24 | Pool data fixes | TODO | | |
+| S23 | Legacy choice key migration | DONE | 0161fab | 2026-12-09 |
+| S24 | Pool data fixes | **CURRENT** | | |
 | S25 | Remove classId/picksAtLevel/sourceId from pools | TODO | | |
 | S26 | Acquisition types + resolver roots (additive) | TODO | | |
 | S27 | Replace `character.features` with `acquisitions` + migration | TODO | | |
@@ -252,7 +252,7 @@ Large classes (cleric, fighter, wizard, warlock) may be split by subclass group.
 
 #### S21: `picks` on choice grants (additive)
 **Goal:** add `picks?: Num` to the `choice` grant and populate it in data **in addition to** existing `picksAtLevel` (still read). Resolver exposes it unevaluated.
-- [ ] Every pool-granting feature has `picks` equal to what `picksAtLevel` produced (add a test comparing both for levels 1-20).
+- [x] Every pool-granting feature has `picks` equal to what `picksAtLevel` produced (add a test comparing both for levels 1-20).
 
 #### S22: Slot-keyed ChoiceInstance
 **Goal:** key instances `${scopeKey}/${poolId}`; total picks = sum over grants sharing the key; `getTotalPicksForPool` / `getUnfilledChoices` updated.
@@ -260,7 +260,7 @@ Large classes (cleric, fighter, wizard, warlock) may be split by subclass group.
 
 #### S23: Legacy choice key migration
 **Goal:** keys with no `/` are re-keyed lazily in `bootstrapFeatureChoices` to the first resolved scope granting that pool.
-- [ ] Migration test: legacy character keeps its selections.
+- [x] Migration test: legacy character keeps its selections.
 
 #### S24: Pool data fixes
 - [ ] `fighting_style_fighter` / `_ranger` / `_paladin` have unique ids (currently all `"maneuvers"`).
@@ -647,6 +647,21 @@ Template:
   - S23: legacy choice-key lazy migration in `bootstrapFeatureChoices`.
 - Build result: tsc / lint / test
 - Implementation commit: `fac3b2f`
+
+### 2026-12-09 | S23 | commit 0161fab
+- Changed:
+  - Updated `bootstrapFeatureChoices` to preserve slot-keyed selections and lazily re-key legacy pool-id selections to the first resolved class scope that grants the pool.
+  - Added focused legacy-selection migration coverage in `choices-slot-keyed.test.ts`.
+- Proven by (tests):
+  - `npx jest src/core/rules/character/choices-slot-keyed.test.ts --runInBand --watch=false`
+  - `npx tsc --noEmit`
+  - `npm run lint`
+  - `npm test -- --watchAll=false --runInBand` — 35 suites, 661 tests, 125 snapshots passed.
+- Surprises / deviations:
+  - None.
+- Next step will touch:
+  - S24: fighting style pool ids and level gating, storm-herald/level-up trigger shapes, and the Arcane Archer 15 level table.
+- Build result: tsc / lint / test
 
 ---
 
