@@ -100,8 +100,8 @@ Legend: `TODO` | `CURRENT` | `DONE` | `VERIFY` (done per human, agent must confi
 | S19 | Overrides + choice-grant traversal from resolver | DONE | d6febb6 | 2026-11-09 |
 | S20 | `feature` in OptionGrant + registry cycle validation | DONE | b033311 | 2026-11-09 |
 | S21 | `picks` on choice grants (types + data, additive) | DONE | 2bdf446 | 2026-11-09 |
-| S22 | Slot-keyed ChoiceInstance | **CURRENT** | | |
-| S23 | Legacy choice key migration | TODO | | |
+| S22 | Slot-keyed ChoiceInstance | DONE | fac3b2f | 2026-12-09 |
+| S23 | Legacy choice key migration | **CURRENT** | | |
 | S24 | Pool data fixes | TODO | | |
 | S25 | Remove classId/picksAtLevel/sourceId from pools | TODO | | |
 | S26 | Acquisition types + resolver roots (additive) | TODO | | |
@@ -256,7 +256,7 @@ Large classes (cleric, fighter, wizard, warlock) may be split by subclass group.
 
 #### S22: Slot-keyed ChoiceInstance
 **Goal:** key instances `${scopeKey}/${poolId}`; total picks = sum over grants sharing the key; `getTotalPicksForPool` / `getUnfilledChoices` updated.
-- [ ] Tests: Fighter/Paladin multiclass = two instances; Champion's second fighting style (1+1 into one key, `allowDuplicates: false` still enforced).
+- [x] Tests: Fighter/Paladin multiclass = two instances; Champion's second fighting style (1+1 into one key, `allowDuplicates: false` still enforced).
 
 #### S23: Legacy choice key migration
 **Goal:** keys with no `/` are re-keyed lazily in `bootstrapFeatureChoices` to the first resolved scope granting that pool.
@@ -631,6 +631,22 @@ Template:
 - Next step will touch:
   - S22: Slot-keyed ChoiceInstance.
 - Build result: tsc / lint / test
+
+### 2026-12-09 | S22 | commit fac3b2f
+- Changed:
+  - Keyed choice instances by `${scopeKey}/${poolId}`, grouping grants from the same class slot and summing `picks` in slot-scoped `getTotalPicksForPool` calls.
+  - Updated resolver option traversal and choice reset/unfilled helpers to preserve or consume slot-scoped selections.
+  - Added Fighter/Paladin multiclass, Champion additive-picks, existing-selection, and unfilled-choice coverage.
+- Proven by (tests):
+  - `npx tsc --noEmit` — passed
+  - `npm run lint` — passed
+  - `npm test -- --watchAll=false --runInBand` — 35 suites, 660 tests, 125 snapshots — passed
+- Surprises / deviations:
+  - Retained the two-argument `getTotalPicksForPool(character, poolId)` transitional `picksAtLevel` fallback for S21 compatibility; the three-argument slot-scoped call sums resolved `picks`.
+- Next step will touch:
+  - S23: legacy choice-key lazy migration in `bootstrapFeatureChoices`.
+- Build result: tsc / lint / test
+- Implementation commit: `fac3b2f`
 
 ---
 
