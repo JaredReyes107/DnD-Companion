@@ -104,8 +104,8 @@ Legend: `TODO` | `CURRENT` | `DONE` | `VERIFY` (done per human, agent must confi
 | S23 | Legacy choice key migration | DONE | 0161fab | 2026-12-09 |
 | S24 | Pool data fixes | DONE | 5472ea5 | 2026-12-09 |
 | S25 | Remove classId/picksAtLevel/sourceId from pools | DONE | 06b466b | 2026-12-09 |
-| S26 | Acquisition types + resolver roots (additive) | **CURRENT** | | |
-| S27 | Replace `character.features` with `acquisitions` + migration | TODO | | |
+| S26 | Acquisition types + resolver roots (additive) | DONE | dcd11e5 | 2026-12-09 |
+| S27 | Replace `character.features` with `acquisitions` + migration | **CURRENT** | | |
 | S28 | Docs | TODO | | |
 
 **Order constraints:** S0 before S1. S2 before S3. S4 before S5-S11. S12 before S13-S19. S20 before S21. S21 before S22-S25. S26 before S27.
@@ -276,7 +276,7 @@ Large classes (cleric, fighter, wizard, warlock) may be split by subclass group.
 
 #### S26: Acquisition types + resolver roots (additive)
 **Goal:** add `Acquisition` and make the resolver treat `character.acquisitions` as roots, **alongside** the old `character.features` (still read).
-- [ ] Tests: homebrew reason text, innate reason, chain starts at the acquisition.
+- [x] Tests: homebrew reason text, innate reason, chain starts at the acquisition.
 
 #### S27: Replace `character.features` with `acquisitions` + migration
 **Goal:** migrate `hydrateCharacter` (`features` -> `acquisitions` with `reason: {kind:"homebrew", label: ...}` or `innate`), remove `Character.features` and `FeatureInstance` usage.
@@ -694,6 +694,23 @@ Template:
 - Next step will touch:
   - S26: add acquisition types and resolver roots without removing legacy `character.features` behavior.
 - Build result: tsc / lint / test
+
+### 2026-12-09 | S26 | commit dcd11e5
+- Changed:
+  - Added the `Acquisition` type with innate and free-text homebrew reasons.
+  - Added optional `Character.acquisitions` and resolved feature acquisitions as roots with an acquisition grantor chain.
+  - Kept legacy `character.features` behavior unchanged and guarded malformed acquisition runtime data.
+- Proven by (tests):
+  - `npx jest src/core/rules/character/resolve-grants.test.ts --runInBand --watch=false` — 14 tests passed.
+  - `npx tsc --noEmit` — passed.
+  - `npm run lint` — passed.
+  - `npm test -- --watchAll=false --runInBand` — 35 suites, 667 tests, 125 snapshots passed.
+- Surprises / deviations:
+  - None.
+- Next step will touch:
+  - S27: migrate legacy `character.features` into `acquisitions` and remove the legacy field and `FeatureInstance` usage.
+- Build result: tsc / lint / test
+- Implementation commit: `dcd11e5`
 
 ---
 
