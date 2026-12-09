@@ -102,7 +102,7 @@ Legend: `TODO` | `CURRENT` | `DONE` | `VERIFY` (done per human, agent must confi
 | S21 | `picks` on choice grants (types + data, additive) | DONE | 2bdf446 | 2026-11-09 |
 | S22 | Slot-keyed ChoiceInstance | DONE | fac3b2f | 2026-12-09 |
 | S23 | Legacy choice key migration | DONE | 0161fab | 2026-12-09 |
-| S24 | Pool data fixes | DONE | pending | 2026-12-09 |
+| S24 | Pool data fixes | DONE | 5472ea5 | 2026-12-09 |
 | S25 | Remove classId/picksAtLevel/sourceId from pools | **CURRENT** | | |
 | S26 | Acquisition types + resolver roots (additive) | TODO | | |
 | S27 | Replace `character.features` with `acquisitions` + migration | TODO | | |
@@ -663,7 +663,7 @@ Template:
   - S24: fighting style pool ids and level gating, storm-herald/level-up trigger shapes, and the Arcane Archer 15 level table.
 - Build result: tsc / lint / test
 
-### 2026-12-09 | S24 | commit pending
+### 2026-12-09 | S24 | commit 5472ea5
 - Changed:
   - Corrected fighting-style pool levels for Fighter (1), Ranger (2), and Paladin (2), and added `picks: 1` to each fighting-style choice grant.
   - Confirmed the three fighting-style pools already have unique ids and both Storm Herald and `buildProficiencyPool` already use `{ type: "levelUp" }` triggers.
@@ -739,6 +739,7 @@ Template:
 - Recorded S16 code and progress in consecutive commits for the same commit-hash reason; the S16 implementation remains a single focused commit.
 - Recorded S18's implementation hash in a follow-up documentation commit because the hash was unavailable when the implementation and progress update were first committed.
 - Recorded S20's implementation hash in a follow-up documentation commit for the same reason; the implementation remains a single focused commit.
+- Recorded S24's implementation hash in a follow-up progress-document commit for the same commit-hash reason; the implementation remains one focused commit.
 
 ---
 
