@@ -117,7 +117,7 @@ export function getTotalPicksForPool(
 ): number {
   const poolId = poolIdArg ?? scopeKeyOrPoolId;
 
-  const grantedPicks = resolveGrants(character)
+  return resolveGrants(character)
     .filter(
       (resolved) =>
         resolved.grant.type === "choice" &&
@@ -132,18 +132,6 @@ export function getTotalPicksForPool(
           : sum,
       0,
     );
-
-  if (poolIdArg) return grantedPicks;
-
-  const pool = getChoicePoolById(poolId);
-  const classInstance = Object.values(character.classes.byId).find(
-    (instance) => instance.classId === pool.classId,
-  );
-  if (!classInstance) return 0;
-
-  return Object.entries(pool.picksAtLevel)
-    .filter(([level]) => Number(level) <= classInstance.level)
-    .reduce((max, [, picks]) => Math.max(max, picks), 0);
 }
 
 export function getUnfilledChoices(
@@ -167,7 +155,7 @@ export function getUnfilledChoices(
 
     const totalPicks = scopeKey
       ? getTotalPicksForPool(character, scopeKey, poolId)
-      : getTotalPicksForPool(character, poolId);
+      : 0;
     const currentPicks = instance.selectedOptionIds.length;
 
     if (currentPicks < totalPicks) {

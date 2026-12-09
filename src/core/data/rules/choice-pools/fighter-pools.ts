@@ -11,8 +11,6 @@ export const FIGHTER_POOLS: Record<string, ChoicePoolTemplate> = {
 
   fighting_style_fighter: {
     id: "fighting_style_fighter",
-    sourceId: "fighter",
-    classId: "fighter",
     selectionTrigger: { type: "levelUp" },
     optionIds: [
       "fighting_style_archery",
@@ -22,7 +20,6 @@ export const FIGHTER_POOLS: Record<string, ChoicePoolTemplate> = {
       "fighting_style_protection",
       "fighting_style_two_weapon_fighting",
     ],
-    picksAtLevel: { 1: 1 },
     allowDuplicates: false,
   },
 };

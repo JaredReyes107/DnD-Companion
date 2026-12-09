@@ -42,11 +42,8 @@ function registerClassWithPool(classId: string, featureIds: string[]): void {
 beforeAll(() => {
   registerHomebrewPool({
     id: POOL_ID,
-    sourceId: "s22_test",
-    classId: "fighter",
     selectionTrigger: { type: "levelUp" },
     optionIds: [OPT_ARCHERY, OPT_DEFENSE],
-    picksAtLevel: {},
     allowDuplicates: false,
   });
   registerHomebrewOption({ id: OPT_ARCHERY, poolIds: [POOL_ID] });

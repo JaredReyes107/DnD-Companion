@@ -21,9 +21,3 @@ export function getChoicePoolById(id: string): ChoicePoolTemplate {
   }
   return pool;
 }
-
-export function getPoolsForClass(classId: string): ChoicePoolTemplate[] {
-  return Object.values(getChoicePoolRegistry()).filter(
-    (p) => p.classId === classId,
-  );
-}

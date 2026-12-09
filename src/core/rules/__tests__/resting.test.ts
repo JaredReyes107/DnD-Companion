@@ -17,11 +17,8 @@ import { registerHomebrewOption } from "@/core/data/registries/options.registry"
 const pool = (id: string, type: "longRest" | "shortRest" | "levelUp") =>
   registerHomebrewPool({
     id,
-    sourceId: "t",
-    classId: "fighter",
     selectionTrigger: { type },
     optionIds: [],
-    picksAtLevel: {},
   });
 
 beforeAll(() => {
