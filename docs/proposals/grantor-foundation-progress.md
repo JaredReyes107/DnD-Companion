@@ -103,8 +103,8 @@ Legend: `TODO` | `CURRENT` | `DONE` | `VERIFY` (done per human, agent must confi
 | S22 | Slot-keyed ChoiceInstance | DONE | fac3b2f | 2026-12-09 |
 | S23 | Legacy choice key migration | DONE | 0161fab | 2026-12-09 |
 | S24 | Pool data fixes | DONE | 5472ea5 | 2026-12-09 |
-| S25 | Remove classId/picksAtLevel/sourceId from pools | **CURRENT** | | |
-| S26 | Acquisition types + resolver roots (additive) | TODO | | |
+| S25 | Remove classId/picksAtLevel/sourceId from pools | DONE | 06b466b | 2026-12-09 |
+| S26 | Acquisition types + resolver roots (additive) | **CURRENT** | | |
 | S27 | Replace `character.features` with `acquisitions` + migration | TODO | | |
 | S28 | Docs | TODO | | |
 
@@ -270,7 +270,7 @@ Large classes (cleric, fighter, wizard, warlock) may be split by subclass group.
 - [x] Update affected tests/snapshots **and state each intentional change in the commit message**.
 
 #### S25: Remove classId / picksAtLevel / sourceId from pools
-- [ ] Nothing reads them (grep). Types and data cleaned. Golden green.
+- [x] Nothing reads them (grep). Types and data cleaned. Golden green.
 
 ### PHASE G: Acquisitions and docs
 
@@ -677,6 +677,22 @@ Template:
   - The worktree already contained unique fighting-style pool ids and the corrected levelUp trigger shapes, so S24 preserved those fixes and only added regression coverage.
 - Next step will touch:
   - S25: remove unused pool fields from types and data once no runtime readers remain.
+- Build result: tsc / lint / test
+
+### 2026-12-09 | S25 | commit 06b466b
+- Changed:
+  - Removed `classId`, `sourceId`, and `picksAtLevel` from `ChoicePoolTemplate` and all choice-pool data.
+  - Removed the obsolete pool lookup and fallback pick-count logic; `getTotalPicksForPool` now derives counts only from resolved choice grants.
+  - Updated choice-pool fixtures and tests to match the grant-derived model.
+- Proven by (tests):
+  - `npx jest src/core/rules/character/choices-picks.test.ts src/core/rules/character/choices-slot-keyed.test.ts --runInBand --watch=false` — 2 suites, 40 tests passed.
+  - `npx tsc --noEmit` — passed.
+  - `npm run lint` — passed.
+  - `npm test -- --watchAll=false --runInBand` — 35 suites, 666 tests, 125 snapshots passed.
+- Surprises / deviations:
+  - None.
+- Next step will touch:
+  - S26: add acquisition types and resolver roots without removing legacy `character.features` behavior.
 - Build result: tsc / lint / test
 
 ---
