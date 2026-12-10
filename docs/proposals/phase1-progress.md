@@ -28,8 +28,8 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]*
 | Row | Tag | Title | Status |
 |---|---|---|---|
 | 1.1a | A | Gap collector script | DONE |
-| 1.1b | A+R | Classify gaps | CURRENT |
-| 1.1c | M | Scope each cluster (model / descriptive / defer) | TODO |
+| 1.1b | A+R | Classify gaps | DONE |
+| 1.1c | M | Scope each cluster (model / descriptive / defer) | CURRENT |
 | 1.2a | A | Enforce `requires` in `isActionAvailable` | TODO |
 | 1.2b | A+R | Resource-gated passives (inject `resolveResource`) | TODO |
 | 1.2c | M | Confirm half-caster rule | TODO |
@@ -151,6 +151,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 | Date | Agent | Row | Commit hash | Notes |
 |---|---|---|---|---|
 | 2026-12-10 | Copilot | 1.1a | `7c2d11e` | Added deterministic gap inventory collector and `gaps` npm script. |
+| 2026-12-10 | Copilot | 1.1b | `887a54b` | Classified 708 raw gap hits across 11 clusters with 708/708 coverage. |
 
 ## 4. Open questions
 
