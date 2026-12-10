@@ -19,6 +19,22 @@ The raw inventory contains **708** hits. Each hit appears in exactly one categor
 | Other | 78 |
 | **Total** | **708** |
 
+## Scope
+
+| Category | Decision |
+|---|---|
+| Self-vs-other actor | descriptive-only |
+| Resource-gated passive | model |
+| Status-bound effect | model |
+| Variable cost | model |
+| Equipment dependency | defer |
+| Summon/companion | defer |
+| Roll-affecting rider | descriptive-only |
+| Missing trigger | defer |
+| Unlimited uses | model |
+| Spell integration | defer |
+| Other | defer |
+
 ## Clusters
 
 ### Self-vs-other actor

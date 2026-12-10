@@ -29,8 +29,8 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]*
 |---|---|---|---|
 | 1.1a | A | Gap collector script | DONE |
 | 1.1b | A+R | Classify gaps | DONE |
-| 1.1c | M | Scope each cluster (model / descriptive / defer) | CURRENT |
-| 1.2a | A | Enforce `requires` in `isActionAvailable` | TODO |
+| 1.1c | M | Scope each cluster (model / descriptive / defer) | DONE |
+| 1.2a | A | Enforce `requires` in `isActionAvailable` | CURRENT |
 | 1.2b | A+R | Resource-gated passives (inject `resolveResource`) | TODO |
 | 1.2c | M | Confirm half-caster rule | TODO |
 | 1.2c-impl | A | Half-caster slots for single-class | TODO |
@@ -46,7 +46,22 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]*
 | 1.5c | A | `resolveDescription` composition | TODO |
 | 1.5d | A | Description override tests (order, locales, empty) | TODO |
 | 1.6a | A | `modeling` field on FeatureTemplate + listing test | TODO |
-| 1.6-P* | M+A | One primitive per cluster marked "model" (rows added after 1.1c) | BLOCKED on 1.1c |
+| 1.6-P-resource-gated-passive-design | M | Design resource-gated passive primitive | TODO |
+| 1.6-P-resource-gated-passive-impl | A | Implement resource-gated passive primitive | BLOCKED on design |
+| 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | BLOCKED on impl |
+| 1.6-P-resource-gated-passive-integrity | A | Validate resource-gated passive references | BLOCKED on data |
+| 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | TODO |
+| 1.6-P-status-bound-effect-impl | A | Implement status-bound effect primitive | BLOCKED on design |
+| 1.6-P-status-bound-effect-data | A | Migrate status-bound effect example | BLOCKED on impl |
+| 1.6-P-status-bound-effect-integrity | A | Validate status-bound effect references | BLOCKED on data |
+| 1.6-P-variable-cost-design | M | Design variable-cost primitive | TODO |
+| 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | BLOCKED on design |
+| 1.6-P-variable-cost-data | A | Migrate variable-cost example | BLOCKED on impl |
+| 1.6-P-variable-cost-integrity | A | Validate variable-cost references | BLOCKED on data |
+| 1.6-P-unlimited-uses-design | M | Design unlimited-uses primitive | TODO |
+| 1.6-P-unlimited-uses-impl | A | Implement unlimited-uses primitive | BLOCKED on design |
+| 1.6-P-unlimited-uses-data | A | Migrate unlimited-uses example | BLOCKED on impl |
+| 1.6-P-unlimited-uses-integrity | A | Validate unlimited-uses references | BLOCKED on data |
 | 1.7 | A+R | Docs + exit gate | TODO |
 
 Primitive rows template (add after 1.1c), per primitive `P`:
@@ -152,6 +167,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 |---|---|---|---|---|
 | 2026-12-10 | Copilot | 1.1a | `7c2d11e` | Added deterministic gap inventory collector and `gaps` npm script. |
 | 2026-12-10 | Copilot | 1.1b | `887a54b` | Classified 708 raw gap hits across 11 clusters with 708/708 coverage. |
+| 2026-12-10 | Copilot | 1.1c | `44d0f22` | Scoped clusters and added model-cluster primitive rows; next CURRENT is 1.2a. |
 
 ## 4. Open questions
 
