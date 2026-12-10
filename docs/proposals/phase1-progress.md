@@ -1,0 +1,177 @@
+# Phase 1: Engine vocabulary and override coverage
+
+Branch: `feat/phase1-engine-vocabulary`
+Goal: know what can be modeled, fix known engine bugs, make overrides work at every level, decide primitives BEFORE mass data authoring.
+Out of scope: UI, new class data, homebrew CRUD.
+
+---
+
+## 0. Rules for the agent (read every session)
+
+1. Start of session: read this file, compare the board with `git log --oneline -15`, run tsc + lint + tests. If any is red or cannot run, make NO edits and report.
+2. Execute ONLY the row marked CURRENT. One row per response. Then stop.
+3. If CURRENT is tagged **[M]** (manual), do NOT do it. Print the question(s) from its section and stop.
+4. A row is DONE only when: tsc, lint, tests and the golden test pass; the commit exists; its hash is in the Session Log; `git status` is clean. Never end a response with uncommitted changes.
+5. Max 25 changed files per commit. If more, split and add board rows (e.g. `1.4a-i`, `1.4a-ii`).
+6. Test-first for bug fixes: show the failing test, then fix.
+7. Do not widen scope. Anything noticed outside the row goes to section 6 (Deviations/Findings), not into the diff.
+8. Never edit `rules.generated.ts` by hand. Never change the golden snapshot unless the row says so (then list the exact diff in the commit message).
+9. Commit message format: `type(scope): subject` + body listing the row id. Commit command is part of the row: `git add <paths> && git commit -m "..."`.
+10. After committing: update the board (row DONE, next row CURRENT), add a Session Log line, commit that file change in the SAME commit (amend before recording the hash, or include it from the start).
+
+Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]** human decision/authoring.
+
+---
+
+## 1. Status board
+
+| Row | Tag | Title | Status |
+|---|---|---|---|
+| 1.1a | A | Gap collector script | DONE |
+| 1.1b | A+R | Classify gaps | CURRENT |
+| 1.1c | M | Scope each cluster (model / descriptive / defer) | TODO |
+| 1.2a | A | Enforce `requires` in `isActionAvailable` | TODO |
+| 1.2b | A+R | Resource-gated passives (inject `resolveResource`) | TODO |
+| 1.2c | M | Confirm half-caster rule | TODO |
+| 1.2c-impl | A | Half-caster slots for single-class | TODO |
+| 1.2d | A | Expertise / Fire Rune shared `effectId` | TODO |
+| 1.2e | A+R | Hit dice recovery on long rest | TODO |
+| 1.3a | A | Override coverage matrix test + generated doc | TODO |
+| 1.3b | M | Review matrix, mark desired levels | TODO |
+| 1.4a | A | Modifiers read resolved templates | TODO |
+| 1.4b | A | Statuses read resolved templates | TODO |
+| 1.4c | A+R | Memoize `buildOverrideContext` | TODO |
+| 1.5a | M | Decision: how features get description overrides | TODO |
+| 1.5b | A | `feature` kind (describe-only) + registration validation | TODO |
+| 1.5c | A | `resolveDescription` composition | TODO |
+| 1.5d | A | Description override tests (order, locales, empty) | TODO |
+| 1.6a | A | `modeling` field on FeatureTemplate + listing test | TODO |
+| 1.6-P* | M+A | One primitive per cluster marked "model" (rows added after 1.1c) | BLOCKED on 1.1c |
+| 1.7 | A+R | Docs + exit gate | TODO |
+
+Primitive rows template (add after 1.1c), per primitive `P`:
+`1.6-P-design` [M], `1.6-P-impl` [A], `1.6-P-data` [A], `1.6-P-integrity` [A].
+
+---
+
+## 2. Step details and prompts
+
+Standard header for every prompt:
+> Read `docs/proposals/phase1-progress.md`, follow section 0, execute ONLY the CURRENT row, update the file, commit, record the hash, confirm `git status` is clean, and stop. If tsc, lint, tests or golden cannot run, make no edits.
+
+### 1.1a Gap collector [A]
+- Create `scripts/gap-inventory.ts` (read-only). Greps `TODO`, `not modeled`, `deferred`, `gap`, `Unmodeled` in `src/core/data/**`.
+- Output `docs/proposals/gap-inventory.raw.md`: one line per hit: `file | owner id | text`. Sorted, deterministic.
+- Add npm script `gaps`.
+- Checklist: [ ] script runs [ ] output deterministic (run twice, no diff) [ ] committed.
+Prompt: *Write the script only. Do not classify. Do not change data files.*
+
+### 1.1b Classify [A+R]
+- Create `docs/proposals/gap-inventory.md`. Every raw hit in exactly one category: self-vs-other actor; resource-gated passive; status-bound effect; variable cost; equipment dependency; summon/companion; roll-affecting rider; missing trigger; unlimited uses; spell integration; other. New categories go under "Proposed" only.
+- Each cluster: count + 3 example ids + one-line description of the missing primitive.
+- Checklist: [ ] sum of cluster counts == raw hit count.
+Prompt: *No code changes. Docs only.*
+
+### 1.1c Scope [M] (human)
+Per cluster decide: **model** / **descriptive-only** / **defer**. Suggested: roll-affecting riders, summons, equipment gates = descriptive-only until the items phase. Record in the file; then the agent adds 1.6-P rows for each "model" cluster.
+
+### 1.2a `requires` enforcement [A]
+- `isActionAvailable` evaluates `action.requires` via `isSatisfied(p, { character, resolveResource }, policy)`.
+- Policy (decide default, log it): target-dependent unknown => **open** (never block the player). Status/resource predicates are known and block.
+- Tests (first, failing): `rage` while raging unavailable; `frenzy_attack` without `frenzied` unavailable; `storm_rune_foresight` without `storm_rune_active` unavailable; target-dependent requirement stays available.
+- Checklist: [ ] tests fail before [ ] pass after [ ] no UI change.
+
+### 1.2b Resource-gated passives [A+R]
+- Constraint: stat/advantage resolution must read resource `current`/`max` WITHOUT re-entering the stat resolver. Use `createResourceContext` (has cycle guard). Do not make stat resolution depend on `stat` leaves.
+- Inject `resolveResource` into `buildEvaluationContext` (or the callers that build contexts for condition checks).
+- Tests: Cloud Rune advantage and Fire Rune bonus are off at 0 charges, on at >=1.
+- Review focus: no infinite recursion, no perf regression on `resolveAllStats`.
+
+### 1.2c Half-caster rule [M]
+Confirm: single spellcasting class, half caster uses `ceil(level/2)` except level 1 => 0 (RAW class tables: ranger/paladin 2 => 1 caster level? verify against slot tables). Multiclass keeps floor; Artificer `roundUp` stays. Existing tests assert multiclass numbers; single-class expectations change deliberately. Human supplies the final table.
+
+### 1.2c-impl [A]
+- Implement the confirmed rule in `getTotalCasterLevel`. Update `spell-slots.test.ts` with the single-class cases; list every changed expectation in the commit message.
+
+### 1.2d Expertise vs Fire Rune [A]
+- Shared `effectId` (e.g. `tool_pb_doubling`) on generated expertise templates and `fire_rune_tool_pb`.
+- Test: expertise + Fire Rune on a proficient tool = +PB total, not +2PB. Expertise alone unchanged.
+
+### 1.2e Hit dice on long rest [A+R]
+- `takeLongRest` recovers `max(1, floor(totalHitDice/2))`, spending recovery from the largest die first. Rules live in a named constant/function (`LONG_REST_HIT_DICE_RECOVERY`), not hardcoded in a branch, so it can become a rest-rule override later.
+- Tests: single class, multiclass mixed dice, already full.
+
+### 1.3a Coverage matrix [A]
+- Test that builds a matrix from `PATCHABLE_FIELDS`, `ADJUSTABLE_FIELDS`, structural ops x a hand-maintained `CONSUMERS` map (kind -> functions that call `resolveTemplateWith`). Fails if a patchable field has no registered consumer.
+- Generates `docs/overrides-coverage.md`.
+
+### 1.3b Review [M] (human)
+Mark each level you want overridable: feature description, action effects, action duration, resource max/recharge/rank, cost lines/params, modifier value, status grants. Unmarked => gap row here.
+
+### 1.4a Modifiers consumer [A]
+- `instantiateModifier`/`refreshModifierInstance` read resolved templates. Build the `OverrideContext` once per resolve pass, pass it down. List any changed public signature.
+- Test: override changes `barbarian_fast_movement.value` and final speed reflects it.
+
+### 1.4b Statuses consumer [A]
+- Status grants/`limitStat`/`bindsSourceEffects` read resolved templates. Test with `concentrating` limit.
+
+### 1.4c Memoize override context [A+R]
+- Cache `buildOverrideContext` per character identity (same key strategy as `resolveGrants`). Test: same ref twice => one computation; changed features => recomputed.
+- Review focus: stale cache when `character.features`/`featureChoices` change by reference.
+
+### 1.5a Feature description decision [M]
+Recommended: add `"feature"` as a **describe-only** override kind (grants untouched; avoids circularity). Alternative: only allow `describe` on granted actions/resources. Human picks; record in `overrides.md`.
+
+### 1.5b `feature` kind [A]
+- `TemplateKind` += `"feature"`, `PATCHABLE_FIELDS.feature = []`. Registration rejects any op other than `describe` for this kind.
+
+### 1.5c `resolveDescription` [A]
+- `resolveDescription(category, id, locale, ctx)`: base localized text + append/prepend/replace patches. Omitted `text` uses the override's own localized description (new `overrides` namespace).
+
+### 1.5d Tests [A]
+- Order by priority, multi-locale, locale fallback, empty base, multiple overrides, replace then append.
+
+### 1.6a `modeling` field [A]
+- Optional `modeling?: "full" | "partial" | "descriptive"` on `FeatureTemplate`. Test lists features marked partial/descriptive. No data changes (authoring is Phase 4).
+
+### 1.6-P rows
+Design note format (human, 1 paragraph): name, shape of the type, where it lives (entity/rule/data), what it replaces, one example id to migrate.
+Impl prompt: *Implement primitive "<name>" per the design note in the progress file. Add the type, the three-valued evaluator branch (unknown -> undefined), unit tests. No data changes.*
+Data prompt: *Migrate exactly the example listed in the design note. Nothing else.*
+Integrity prompt: *Extend registry-integrity so the new primitive's references are validated.*
+
+### 1.7 Exit [A+R]
+- Update `engine.md`, `overrides.md`, `architecture.md` (remove fixed items from Known Structural Issues), regenerate coverage doc.
+- Gate: coverage matrix has no unowned gaps; every gap cluster is modeled / descriptive / deferred.
+
+---
+
+## 3. Session Log
+
+| Date | Agent | Row | Commit hash | Notes |
+|---|---|---|---|---|
+| 2026-12-10 | Copilot | 1.1a | `7c2d11e` | Added deterministic gap inventory collector and `gaps` npm script. |
+
+## 4. Open questions
+
+Agent-answered (from repo):
+- A1: every consumer of `lookupModifierTemplate`/`getModifierTemplateById` (for 1.4a).
+- A2: every consumer of `getStatusTemplateById` (for 1.4b).
+- A3: every place building an `EvaluationContext` (for 1.2b).
+
+Human-answered:
+- B1: target-dependent `requires` policy (default: open).
+- B2: half-caster table (1.2c).
+- B3: hit dice spread order (default: largest first).
+- B4: description override localization namespace name.
+
+## 5. Definition of done
+- [ ] All rows DONE, tsc/lint/tests/golden green
+- [ ] `gap-inventory.md` fully scoped
+- [ ] `overrides-coverage.md` has no unowned gaps
+- [ ] Docs updated
+- [ ] Deviations reviewed
+
+## 6. Deviations / Findings
+
+(none yet)
