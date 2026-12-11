@@ -31,8 +31,8 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]*
 | 1.1b | A+R | Classify gaps | DONE |
 | 1.1c | M | Scope each cluster (model / descriptive / defer) | DONE |
 | 1.2a | A | Enforce `requires` in `isActionAvailable` | DONE |
-| 1.2b | A+R | Resource-gated passives (inject `resolveResource`) | CURRENT |
-| 1.2c | M | Confirm half-caster rule | TODO |
+| 1.2b | A+R | Resource-gated passives (inject `resolveResource`) | DONE |
+| 1.2c | M | Confirm half-caster rule | CURRENT |
 | 1.2c-impl | A | Half-caster slots for single-class | TODO |
 | 1.2d | A | Expertise / Fire Rune shared `effectId` | TODO |
 | 1.2e | A+R | Hit dice recovery on long rest | TODO |
@@ -169,6 +169,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 | 2026-12-10 | Copilot | 1.1b | `887a54b` | Classified 708 raw gap hits across 11 clusters with 708/708 coverage. |
 | 2026-12-10 | Copilot | 1.1c | `d86ab60` | Scoped clusters and added model-cluster primitive rows; next CURRENT is 1.2a. |
 | 2026-12-10 | Copilot | 1.2a | `89f1327` | Enforced action `requires` predicates with open target-unknown policy; status gates block and target-dependent requirements remain available. |
+| 2026-12-10 | Copilot | 1.2b | `4b35a8f` | Injected cycle-safe resource resolution into stat/advantage evaluation contexts; Cloud and Fire Rune passives now gate on current charges. |
 
 ## 4. Open questions
 
