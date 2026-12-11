@@ -34,8 +34,8 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]*
 | 1.2b | A+R | Resource-gated passives (inject `resolveResource`) | DONE |
 | 1.2c | M | Confirm half-caster rule | DONE |
 | 1.2c-impl | A | Half-caster slots for single-class | DONE |
-| 1.2d | A | Expertise / Fire Rune shared `effectId` | CURRENT |
-| 1.2e | A+R | Hit dice recovery on long rest | TODO |
+| 1.2d | A | Expertise / Fire Rune shared `effectId` | DONE |
+| 1.2e | A+R | Hit dice recovery on long rest | CURRENT |
 | 1.3a | A | Override coverage matrix test + generated doc | TODO |
 | 1.3b | M | Review matrix, mark desired levels | TODO |
 | 1.4a | A | Modifiers read resolved templates | TODO |
@@ -171,6 +171,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 | 2026-12-10 | Copilot | 1.2a | `89f1327` | Enforced action `requires` predicates with open target-unknown policy; status gates block and target-dependent requirements remain available. |
 | 2026-12-10 | Copilot | 1.2b | `4b35a8f` | Injected cycle-safe resource resolution into stat/advantage evaluation contexts; Cloud and Fire Rune passives now gate on current charges. |
 | 2026-12-10 | Copilot | 1.2c-impl | `59f4276` | Confirmed half-casters round down for single-class caster levels, extracted explicit caster-level rounding, and added level 1-20 Paladin/Ranger coverage. |
+| 2026-12-11 | Copilot | 1.2d | `e46e66e` | Shared `tool_pb_doubling` across generated tool expertise and Fire Rune templates so they stack once rather than doubling twice. |
 
 ## 4. Open questions
 
