@@ -168,7 +168,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 | 2026-12-10 | Copilot | 1.1a | `7c2d11e` | Added deterministic gap inventory collector and `gaps` npm script. |
 | 2026-12-10 | Copilot | 1.1b | `887a54b` | Classified 708 raw gap hits across 11 clusters with 708/708 coverage. |
 | 2026-12-10 | Copilot | 1.1c | `d86ab60` | Scoped clusters and added model-cluster primitive rows; next CURRENT is 1.2a. |
-| 2026-12-10 | Copilot | 1.2a | `e01b931` | Enforced action `requires` predicates with open target-unknown policy; status gates block and target-dependent requirements remain available. |
+| 2026-12-10 | Copilot | 1.2a | `89f1327` | Enforced action `requires` predicates with open target-unknown policy; status gates block and target-dependent requirements remain available. |
 
 ## 4. Open questions
 
