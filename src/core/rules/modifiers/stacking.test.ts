@@ -101,6 +101,21 @@ describe("Stacking Rules", () => {
       expect(result[0].id).toBe("2");
     });
 
+    it("should keep proficiency bonus doubling unchanged without stacking", () => {
+      const expertiseOnly = [
+        mod({ id: "expertise", effectId: "tool_pb_doubling", value: 2 }),
+      ];
+      expect(applyStackingRules(expertiseOnly)).toEqual(expertiseOnly);
+
+      const expertiseAndFireRune = [
+        mod({ id: "expertise", effectId: "tool_pb_doubling", value: 2 }),
+        mod({ id: "fire-rune", effectId: "tool_pb_doubling", value: 2 }),
+      ];
+      const result = applyStackingRules(expertiseAndFireRune);
+      expect(result).toHaveLength(1);
+      expect(result[0].value).toBe(2);
+    });
+
     it("should correctly combine independent and grouped modifiers", () => {
       const mods: ModifierInstance[] = [
         mod({ id: "1", effectId: "shield_spell", value: 5 }), // stays

@@ -13,7 +13,7 @@ export const RUNE_KNIGHT_MODIFIERS: Record<string, ModifierTemplate> = {
     statModel: { type: "check", nodeId: "tool.root" },
     type: ModifierType.ADDITIVE,
     tags: ["expertise"], // same stacking group — can't stack with expertise
-    effectId: "fire_rune_tool_pb",
+    effectId: "tool_pb_doubling",
     condition: P.resourceAtLeast("fire_rune", 1),
     // targetNodeId is injected by the stat resolver for each concrete check node.
     // Return PB only when the character is proficient in that specific tool node.

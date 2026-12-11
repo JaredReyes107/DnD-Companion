@@ -19,6 +19,8 @@ export function buildExpertiseModifiers(): Record<string, ModifierTemplate> {
         statModel: { type: "check", nodeId: node.id },
         type: ModifierType.ADDITIVE,
         tags: ["expertise"],
+        effectId:
+          node.category === "toolCheck" ? "tool_pb_doubling" : undefined,
         value: E.when({ type: "proficiency", nodeId: node.id }, E.pb(), E.n(0)),
       } satisfies ModifierTemplate,
     ]),
