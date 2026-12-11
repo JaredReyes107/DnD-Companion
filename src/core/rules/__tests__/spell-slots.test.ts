@@ -90,6 +90,21 @@ describe("standard spell slots vs PHB table", () => {
 });
 
 describe("multiclass caster level", () => {
+  const halfCasterLevels = [
+    0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10,
+  ];
+
+  it.each(["paladin", "ranger"])(
+    "single-class %s follows the half-caster slot table",
+    (classId) => {
+      for (let level = 1; level <= 20; level++) {
+        expect(getTotalCasterLevel(makeChar([[classId, level]]))).toBe(
+          halfCasterLevels[level - 1],
+        );
+      }
+    },
+  );
+
   it.each([
     [[["artificer", 1]], 1], // round-up fix
     [[["artificer", 2]], 1],

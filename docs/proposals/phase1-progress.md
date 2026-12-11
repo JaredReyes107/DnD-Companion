@@ -1,4 +1,4 @@
-# Phase 1: Engine vocabulary and override coverage
+﻿# Phase 1: Engine vocabulary and override coverage
 
 Branch: `feat/phase1-engine-vocabulary`
 Goal: know what can be modeled, fix known engine bugs, make overrides work at every level, decide primitives BEFORE mass data authoring.
@@ -32,8 +32,8 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]*
 | 1.1c | M | Scope each cluster (model / descriptive / defer) | DONE |
 | 1.2a | A | Enforce `requires` in `isActionAvailable` | DONE |
 | 1.2b | A+R | Resource-gated passives (inject `resolveResource`) | DONE |
-| 1.2c | M | Confirm half-caster rule | CURRENT |
-| 1.2c-impl | A | Half-caster slots for single-class | TODO |
+| 1.2c | M | Confirm half-caster rule | DONE |
+| 1.2c-impl | A | Half-caster slots for single-class | CURRENT |
 | 1.2d | A | Expertise / Fire Rune shared `effectId` | TODO |
 | 1.2e | A+R | Hit dice recovery on long rest | TODO |
 | 1.3a | A | Override coverage matrix test + generated doc | TODO |
@@ -180,7 +180,7 @@ Agent-answered (from repo):
 
 Human-answered:
 - B1: target-dependent `requires` policy (default: open).
-- B2: half-caster table (1.2c).
+- B2: half-caster table (1.2c) — standard half-casters round down by `floor(level / 2)`; only Artificer round-up applies.
 - B3: hit dice spread order (default: largest first).
 - B4: description override localization namespace name.
 

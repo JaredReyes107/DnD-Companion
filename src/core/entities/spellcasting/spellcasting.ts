@@ -53,12 +53,23 @@ export function hasSpellcasting(character: Character): boolean {
 
 const CASTER_DIVISOR = { full: 1, half: 2, third: 3 } as const;
 
+export function getClassCasterLevel(
+  level: number,
+  progression: "full" | "half" | "third",
+  roundUp = false,
+): number {
+  const raw = level / CASTER_DIVISOR[progression];
+  return roundUp ? Math.ceil(raw) : Math.floor(raw);
+}
+
 export function getTotalCasterLevel(character: Character): number {
   return getSpellcastingEntries(character).reduce(
     (total, { spellcastingTemplate: t, classInstance }) => {
       if (!t.progression) return total; // pact casters don't count
-      const raw = classInstance.level / CASTER_DIVISOR[t.progression];
-      return total + (t.roundUp ? Math.ceil(raw) : Math.floor(raw));
+      return (
+        total +
+        getClassCasterLevel(classInstance.level, t.progression, t.roundUp)
+      );
     },
     0,
   );
