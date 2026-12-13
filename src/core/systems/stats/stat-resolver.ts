@@ -32,6 +32,10 @@ import {
   collectModifierPool,
 } from "@/core/rules/character/modifiers-pool";
 import { refreshModifierInstance } from "@/core/rules/character/modifiers-helper";
+import {
+  buildOverrideContext,
+  OverrideContext,
+} from "@/core/rules/overrides/active-overrides";
 
 export const serializeStatTemplate = serializeStatModel;
 export {
@@ -126,6 +130,7 @@ type StatTargetContext = {
   resolvedAbility?: Ability;
   character?: Character;
   base?: ResolvedBase;
+  overrideContext?: OverrideContext;
 };
 
 /** Single place that decides what a stat needs in order to be matched/refreshed. */
@@ -133,15 +138,17 @@ function contextFor(
   model: StatModel,
   character: Character,
   base: ResolvedBase,
+  overrideContext: OverrideContext,
 ): StatTargetContext {
   if (model.type === "check") {
     return {
       resolvedAbility: resolveCheckAbility(character, model.nodeId),
       character,
       base,
+      overrideContext,
     };
   }
-  return {};
+  return { overrideContext };
 }
 
 function gatherModifiersFor(
@@ -156,7 +163,13 @@ function gatherModifiersFor(
   if (statModel.type === "check" && context.character && context.base) {
     const { character, base } = context;
     return matched.map((m) =>
-      refreshModifierInstance(m, character, base, statModel.nodeId),
+      refreshModifierInstance(
+        m,
+        character,
+        base,
+        statModel.nodeId,
+        context.overrideContext,
+      ),
     );
   }
   return matched;
@@ -168,10 +181,12 @@ function resolveAllStats(
 ): ResolvedCharacter {
   const { base, stats: baseStats } = resolveBase(character, runtimeModifiers);
   const stats = new Map<string, ResolvedStat>(baseStats);
+  const overrideContext = buildOverrideContext(character);
   const pool = refreshModifierPool(
     collectModifierPool(character, runtimeModifiers),
     character,
     base,
+    overrideContext,
   );
   const evalContext = buildEvaluationContext(character);
 
@@ -196,7 +211,7 @@ function resolveAllStats(
     resolveModel(
       model,
       getBaseValue(model, character, base),
-      contextFor(model, character, base),
+      contextFor(model, character, base, overrideContext),
     );
   }
 
@@ -225,15 +240,21 @@ export function resolveStatValue(
       )
     : [];
   const { base } = resolveBase(character, runtime);
+  const overrideContext = buildOverrideContext(character);
   const pool = refreshModifierPool(
     collectModifierPool(character, runtime),
     character,
     base,
+    overrideContext,
   );
   return resolveStat(
     serializeStatModel(statModel),
     getBaseValue(statModel, character, base),
-    gatherModifiersFor(statModel, pool, contextFor(statModel, character, base)),
+    gatherModifiersFor(
+      statModel,
+      pool,
+      contextFor(statModel, character, base, overrideContext),
+    ),
     buildEvaluationContext(character),
   ).finalValue;
 }
