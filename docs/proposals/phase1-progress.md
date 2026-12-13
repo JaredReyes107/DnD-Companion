@@ -178,6 +178,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 | 2026-12-12 | Copilot | 1.3a | `4201e80` | Added the override coverage matrix test and generated `docs/overrides-coverage.md` for patchable, adjustable, structural, and consumer coverage. |
 | 2026-12-12 | Copilot | 1.3b | `db8dfac` | Reviewed override levels and recorded the feature-description gap in `docs/overrides.md`; next CURRENT is 1.4a. |
 | 2026-12-12 | Copilot | 1.4a | `0400d4b` | Wired modifier instantiation and refresh to resolved modifier templates, reused one override context through stat pool refresh, and added fast-movement coverage. |
+| 2026-12-13 | Copilot | 1.4b | `c989adf` | Resolved status grants, `limitStat`, and `bindsSourceEffects` through active override contexts; concentration limit and source-binding cascade coverage added. |
 
 ## 4. Open questions
 
