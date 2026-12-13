@@ -174,7 +174,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 | 2026-12-11 | Copilot | 1.2d | `e46e66e` | Shared `tool_pb_doubling` across generated tool expertise and Fire Rune templates so they stack once rather than doubling twice. |
 | 2026-12-12 | Copilot | 1.2e | `e45e53f` | Recovered hit dice on long rest by a named formula, spending recovery from largest dice first, with single-class, multiclass, and already-full coverage. |
 | 2026-12-12 | Copilot | 1.3a | `4201e80` | Added the override coverage matrix test and generated `docs/overrides-coverage.md` for patchable, adjustable, structural, and consumer coverage. |
-| 2026-12-12 | Copilot | 1.3b | `6ed3c11` | Reviewed override levels and recorded the feature-description gap in `docs/overrides.md`; next CURRENT is 1.4a. |
+| 2026-12-12 | Copilot | 1.3b | `db8dfac` | Reviewed override levels and recorded the feature-description gap in `docs/overrides.md`; next CURRENT is 1.4a. |
 
 ## 4. Open questions
 
