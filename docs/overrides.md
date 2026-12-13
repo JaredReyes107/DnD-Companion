@@ -37,6 +37,20 @@ Patchable fields today:
 | modifier | `value`, `priority` | `value`, `priority` |
 | status | `limitStat`, `bindsSourceEffects` | none |
 
+## Phase 1 review decision
+
+The override levels marked for implementation are:
+
+- Action effects
+- Action duration
+- Resource max, recharge, and rank
+- Cost lines and params
+- Modifier value
+- Status grants
+
+Feature descriptions remain unowned by the current override surface and are handled separately
+by the feature-description override rows.
+
 ## Activation
 
 An override is active when something the character has grants it:
