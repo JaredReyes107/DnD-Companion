@@ -42,8 +42,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.3b | M | Review matrix, mark desired levels | DONE |
 | 1.4a | A | Modifiers read resolved templates | DONE |
 | 1.4b | A | Statuses read resolved templates | DONE |
-| 1.4c | A+R | Memoize `buildOverrideContext` | CURRENT |
-| 1.5a | M | Decision: how features get description overrides | TODO |
+| 1.4c | A+R | Memoize `buildOverrideContext` | DONE |
+| 1.5a | M | Decision: how features get description overrides | CURRENT |
 | 1.5b | A | `feature` kind (describe-only) + registration validation | TODO |
 | 1.5c | A | `resolveDescription` composition | TODO |
 | 1.5d | A | Description override tests (order, locales, empty) | TODO |
@@ -179,6 +179,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 | 2026-12-12 | Copilot | 1.3b | `db8dfac` | Reviewed override levels and recorded the feature-description gap in `docs/overrides.md`; next CURRENT is 1.4a. |
 | 2026-12-12 | Copilot | 1.4a | `0400d4b` | Wired modifier instantiation and refresh to resolved modifier templates, reused one override context through stat pool refresh, and added fast-movement coverage. |
 | 2026-12-13 | Copilot | 1.4b | `c989adf` | Resolved status grants, `limitStat`, and `bindsSourceEffects` through active override contexts; concentration limit and source-binding cascade coverage added. |
+| 2026-12-13 | Copilot | 1.4c | `e72e004` | Memoized `buildOverrideContext` by character class identity with acquisition, feature-choice, and extra-ID invalidation; added reuse and recomputation coverage. |
 
 ## 4. Open questions
 
