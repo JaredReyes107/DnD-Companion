@@ -130,6 +130,42 @@ describe("long rest variants", () => {
   });
 });
 
+describe("hit dice on long rest", () => {
+  it("recovers half the total hit dice for a single class, rounded down", () => {
+    const c = {
+      ...makeChar(),
+      currentHitDice: { 10: 1 },
+    };
+    const r = takeLongRest(c);
+    expect(r.currentHitDice).toEqual({ 10: 3 });
+  });
+
+  it("recovers mixed hit dice from the largest die first", () => {
+    const c = {
+      ...makeChar(),
+      classes: {
+        order: ["fighter", "wizard"],
+        byId: {
+          fighter: { classId: "fighter", level: 3 },
+          wizard: { classId: "wizard", level: 2 },
+        },
+      },
+      currentHitDice: { 10: 1, 6: 0 },
+    };
+    const r = takeLongRest(c);
+    expect(r.currentHitDice).toEqual({ 10: 3, 6: 0 });
+  });
+
+  it("never exceeds maximum hit dice", () => {
+    const c = {
+      ...makeChar(),
+      currentHitDice: { 10: 5 },
+    };
+    const r = takeLongRest(c);
+    expect(r.currentHitDice).toEqual({ 10: 5 });
+  });
+});
+
 describe("choice pools on rests", () => {
   const picked = () => {
     const c = makeChar();
