@@ -36,8 +36,8 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]*
 | 1.2c-impl | A | Half-caster slots for single-class | DONE |
 | 1.2d | A | Expertise / Fire Rune shared `effectId` | DONE |
 | 1.2e | A+R | Hit dice recovery on long rest | DONE |
-| 1.3a | A | Override coverage matrix test + generated doc | CURRENT |
-| 1.3b | M | Review matrix, mark desired levels | TODO |
+| 1.3a | A | Override coverage matrix test + generated doc | DONE |
+| 1.3b | M | Review matrix, mark desired levels | CURRENT |
 | 1.4a | A | Modifiers read resolved templates | TODO |
 | 1.4b | A | Statuses read resolved templates | TODO |
 | 1.4c | A+R | Memoize `buildOverrideContext` | TODO |
@@ -173,6 +173,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 | 2026-12-10 | Copilot | 1.2c-impl | `59f4276` | Confirmed half-casters round down for single-class caster levels, extracted explicit caster-level rounding, and added level 1-20 Paladin/Ranger coverage. |
 | 2026-12-11 | Copilot | 1.2d | `e46e66e` | Shared `tool_pb_doubling` across generated tool expertise and Fire Rune templates so they stack once rather than doubling twice. |
 | 2026-12-12 | Copilot | 1.2e | `e45e53f` | Recovered hit dice on long rest by a named formula, spending recovery from largest dice first, with single-class, multiclass, and already-full coverage. |
+| 2026-12-12 | Copilot | 1.3a | `4201e80` | Added the override coverage matrix test and generated `docs/overrides-coverage.md` for patchable, adjustable, structural, and consumer coverage. |
 
 ## 4. Open questions
 
