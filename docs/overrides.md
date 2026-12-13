@@ -140,7 +140,8 @@ non-resource overrides.
 | Resources (`resourceMax`, `resourceRecharge`, `restoreResources`) | Resolved. `ResourceContext` carries the `OverrideContext`. |
 | Actions (`resolveActiveActions`, `tab-actions`) | Resolved. Actions are derived from features, choices and defaults. |
 | Cost pipeline (`candidateResources`, `resourceRank`, `CostLine`) | Resolved |
-| Modifiers, statuses | Resolver supports them. No consumer is wired yet. |
+| Modifiers | Resolved in instantiation and refresh, including stat pool refresh. |
+| Statuses | Resolver supports them. No consumer is wired yet. |
 | UI trail / description sheet | **Not built.** `describe` patches are only recorded in the trail. |
 
 Build the `OverrideContext` once per render or per save (it walks features), then call

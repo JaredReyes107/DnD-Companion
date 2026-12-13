@@ -38,8 +38,8 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]*
 | 1.2e | A+R | Hit dice recovery on long rest | DONE |
 | 1.3a | A | Override coverage matrix test + generated doc | DONE |
 | 1.3b | M | Review matrix, mark desired levels | DONE |
-| 1.4a | A | Modifiers read resolved templates | CURRENT |
-| 1.4b | A | Statuses read resolved templates | TODO |
+| 1.4a | A | Modifiers read resolved templates | DONE |
+| 1.4b | A | Statuses read resolved templates | CURRENT |
 | 1.4c | A+R | Memoize `buildOverrideContext` | TODO |
 | 1.5a | M | Decision: how features get description overrides | TODO |
 | 1.5b | A | `feature` kind (describe-only) + registration validation | TODO |
@@ -175,6 +175,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 | 2026-12-12 | Copilot | 1.2e | `e45e53f` | Recovered hit dice on long rest by a named formula, spending recovery from largest dice first, with single-class, multiclass, and already-full coverage. |
 | 2026-12-12 | Copilot | 1.3a | `4201e80` | Added the override coverage matrix test and generated `docs/overrides-coverage.md` for patchable, adjustable, structural, and consumer coverage. |
 | 2026-12-12 | Copilot | 1.3b | `db8dfac` | Reviewed override levels and recorded the feature-description gap in `docs/overrides.md`; next CURRENT is 1.4a. |
+| 2026-12-12 | Copilot | 1.4a | `0400d4b` | Wired modifier instantiation and refresh to resolved modifier templates, reused one override context through stat pool refresh, and added fast-movement coverage. |
 
 ## 4. Open questions
 
