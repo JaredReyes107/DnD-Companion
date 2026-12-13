@@ -13,10 +13,14 @@ export function onActionTaken(
   if (!character.combatState) return character;
   return {
     ...character,
-    combatState: sweepExpiredByEvent(character.combatState, {
-      type: "actionTaken",
-      actionId,
-    }),
+    combatState: sweepExpiredByEvent(
+      character.combatState,
+      {
+        type: "actionTaken",
+        actionId,
+      },
+      character,
+    ),
   };
 }
 
@@ -24,7 +28,11 @@ export function onZeroHp(character: Character): Character {
   if (!character.combatState) return character;
   return {
     ...character,
-    combatState: sweepExpiredByEvent(character.combatState, { type: "zeroHp" }),
+    combatState: sweepExpiredByEvent(
+      character.combatState,
+      { type: "zeroHp" },
+      character,
+    ),
   };
 }
 
@@ -33,10 +41,14 @@ export function onStartTurn(character: Character): Character {
   const swept: Character = advanced.combatState
     ? {
         ...advanced,
-        combatState: sweepExpiredByEvent(advanced.combatState, {
-          type: "turnStarted",
-          newRound: advanced.combatState.round,
-        }),
+        combatState: sweepExpiredByEvent(
+          advanced.combatState,
+          {
+            type: "turnStarted",
+            newRound: advanced.combatState.round,
+          },
+          advanced,
+        ),
       }
     : advanced;
   return applyTimingTriggers(swept, ["roundStart", "turnStart"]);
@@ -46,10 +58,14 @@ export function onEndTurn(character: Character): Character {
   if (!character.combatState) return character;
   const swept: Character = {
     ...character,
-    combatState: sweepExpiredByEvent(character.combatState, {
-      type: "turnEnded",
-      round: character.combatState.round,
-    }),
+    combatState: sweepExpiredByEvent(
+      character.combatState,
+      {
+        type: "turnEnded",
+        round: character.combatState.round,
+      },
+      character,
+    ),
   };
   return applyTimingTriggers(swept, ["turnEnd"]);
 }
@@ -59,7 +75,11 @@ export function onLongRest(character: Character): Character {
   if (!swept.combatState) return swept;
   return {
     ...swept,
-    combatState: sweepExpiredByEvent(swept.combatState, { type: "longRest" }),
+    combatState: sweepExpiredByEvent(
+      swept.combatState,
+      { type: "longRest" },
+      swept,
+    ),
   };
 }
 
@@ -68,6 +88,10 @@ export function onShortRest(character: Character): Character {
   if (!swept.combatState) return swept;
   return {
     ...swept,
-    combatState: sweepExpiredByEvent(swept.combatState, { type: "shortRest" }),
+    combatState: sweepExpiredByEvent(
+      swept.combatState,
+      { type: "shortRest" },
+      swept,
+    ),
   };
 }

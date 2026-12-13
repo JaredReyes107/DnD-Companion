@@ -4,6 +4,7 @@ import { RuntimeModifierInstance } from "@/core/entities/rules/stats.types";
 import { AdvantageInstance } from "@/core/entities/rules/advantage/advantage-instance";
 import { Character } from "@/core/entities/character/Character";
 import { cascadeStatusRemoval } from "./runtime-effects-helper";
+import { buildOverrideContext } from "@/core/rules/overrides/active-overrides";
 
 export type ExpiryEvent =
   | { type: "turnStarted"; newRound: number }
@@ -69,6 +70,7 @@ export function buildExpiryConditions(
 export function sweepExpiredByEvent(
   combatState: CombatState,
   event: ExpiryEvent,
+  character?: Character,
 ): CombatState {
   const nextModifiers: Record<string, RuntimeModifierInstance> = {};
   for (const [id, instance] of Object.entries(combatState.runtimeModifiers)) {
@@ -93,7 +95,12 @@ export function sweepExpiredByEvent(
     runtimeAdvantageInstances: nextAdvantage,
     statuses: combatState.statuses.filter((s) => !expired.includes(s)),
   };
-  for (const s of expired) next = cascadeStatusRemoval(next, s);
+  const overrideContext = character
+    ? buildOverrideContext(character)
+    : undefined;
+  for (const s of expired) {
+    next = cascadeStatusRemoval(next, s, overrideContext);
+  }
   return next;
 }
 

@@ -20,13 +20,14 @@ import {
   revokeRuntimeEffectsBySource,
 } from "@/core/rules/combat/runtime-effects-helper";
 import { resolveStatValue } from "../../stats/stat-resolver";
-import { getStatusTemplateById } from "@/core/data/registries/status.registry";
 import { StatusInstance } from "@/core/entities/combat/status-instance";
 import {
   buildResourceContext,
   ResourceContext,
 } from "@/core/rules/character/resource-max";
 import { applyResourceDelta } from "@/core/rules/character/resource-spend";
+import { buildOverrideContext } from "@/core/rules/overrides/active-overrides";
+import { resolveTemplateWith } from "@/core/rules/overrides/resolve-template";
 export { applyResourceDelta };
 import {
   PaymentChoice,
@@ -269,7 +270,12 @@ export function executeAction(
       }
       case "applyStatus": {
         if (!updatedCharacter.combatState) break;
-        const template = getStatusTemplateById(effect.statusId);
+        const overrideContext = buildOverrideContext(updatedCharacter);
+        const template = resolveTemplateWith(
+          "status",
+          effect.statusId,
+          overrideContext,
+        ).template;
 
         const rounds = resolveRounds(effect.durationRounds, rc());
         if (rounds === null) {
@@ -307,6 +313,7 @@ export function executeAction(
             updatedCharacter.combatState,
             instance,
             limit,
+            overrideContext,
           ),
         };
         break;
@@ -315,8 +322,9 @@ export function executeAction(
       case "endEffects": {
         if (!updatedCharacter.combatState) break;
         let cs = updatedCharacter.combatState;
+        const overrideContext = buildOverrideContext(updatedCharacter);
         for (const statusId of effect.statusIds ?? [])
-          cs = removeStatusesById(cs, statusId);
+          cs = removeStatusesById(cs, statusId, overrideContext);
         for (const sourceId of effect.sourceIds ?? [])
           cs = revokeRuntimeEffectsBySource(cs, sourceId);
         updatedCharacter = { ...updatedCharacter, combatState: cs };

@@ -21,6 +21,8 @@ Out of scope: UI, new class data, homebrew CRUD.
 
 Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]** human decision/authoring.
 
+If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
+
 ---
 
 ## 1. Status board
@@ -39,8 +41,8 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]*
 | 1.3a | A | Override coverage matrix test + generated doc | DONE |
 | 1.3b | M | Review matrix, mark desired levels | DONE |
 | 1.4a | A | Modifiers read resolved templates | DONE |
-| 1.4b | A | Statuses read resolved templates | CURRENT |
-| 1.4c | A+R | Memoize `buildOverrideContext` | TODO |
+| 1.4b | A | Statuses read resolved templates | DONE |
+| 1.4c | A+R | Memoize `buildOverrideContext` | CURRENT |
 | 1.5a | M | Decision: how features get description overrides | TODO |
 | 1.5b | A | `feature` kind (describe-only) + registration validation | TODO |
 | 1.5c | A | `resolveDescription` composition | TODO |
