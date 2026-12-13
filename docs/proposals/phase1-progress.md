@@ -43,8 +43,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.4a | A | Modifiers read resolved templates | DONE |
 | 1.4b | A | Statuses read resolved templates | DONE |
 | 1.4c | A+R | Memoize `buildOverrideContext` | DONE |
-| 1.5a | M | Decision: how features get description overrides | CURRENT |
-| 1.5b | A | `feature` kind (describe-only) + registration validation | TODO |
+| 1.5a | M | Decision: how features get description overrides | DONE |
+| 1.5b | A | `feature` kind (describe-only) + registration validation | CURRENT |
 | 1.5c | A | `resolveDescription` composition | TODO |
 | 1.5d | A | Description override tests (order, locales, empty) | TODO |
 | 1.6a | A | `modeling` field on FeatureTemplate + listing test | TODO |
@@ -137,7 +137,10 @@ Mark each level you want overridable: feature description, action effects, actio
 - Review focus: stale cache when `character.features`/`featureChoices` change by reference.
 
 ### 1.5a Feature description decision [M]
-Recommended: add `"feature"` as a **describe-only** override kind (grants untouched; avoids circularity). Alternative: only allow `describe` on granted actions/resources. Human picks; record in `overrides.md`.
+Decision: support both description-only feature overrides and mechanic-changing overrides. Add
+`"feature"` as a **describe-only** override kind (grants untouched; avoids circularity), while
+actions and resources continue to support description patches alongside their mechanic fields.
+Descriptions supplied by overrides use the `"overrides"` localization namespace.
 
 ### 1.5b `feature` kind [A]
 - `TemplateKind` += `"feature"`, `PATCHABLE_FIELDS.feature = []`. Registration rejects any op other than `describe` for this kind.
@@ -180,6 +183,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 | 2026-12-12 | Copilot | 1.4a | `0400d4b` | Wired modifier instantiation and refresh to resolved modifier templates, reused one override context through stat pool refresh, and added fast-movement coverage. |
 | 2026-12-13 | Copilot | 1.4b | `c989adf` | Resolved status grants, `limitStat`, and `bindsSourceEffects` through active override contexts; concentration limit and source-binding cascade coverage added. |
 | 2026-12-13 | Copilot | 1.4c | `e72e004` | Memoized `buildOverrideContext` by character class identity with acquisition, feature-choice, and extra-ID invalidation; added reuse and recomputation coverage. |
+| 2026-12-13 | Copilot | 1.5a | `2e3b272` | Chose describe-only `"feature"` overrides plus mechanic fields on actions/resources; selected the `"overrides"` localization namespace. |
 
 ## 4. Open questions
 
@@ -192,7 +196,7 @@ Human-answered:
 - B1: target-dependent `requires` policy (default: open).
 - B2: half-caster table (1.2c) — standard half-casters round down by `floor(level / 2)`; only Artificer round-up applies.
 - B3: hit dice spread order (default: largest first).
-- B4: description override localization namespace name.
+- B4: description override localization namespace name — resolved to `"overrides"`.
 
 ## 5. Definition of done
 - [ ] All rows DONE, tsc/lint/tests/golden green

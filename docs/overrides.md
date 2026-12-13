@@ -22,7 +22,7 @@ Template (static, in a registry)
 
 | Type | Purpose |
 |---|---|
-| `TemplateKind` | `"resource" \| "action" \| "modifier" \| "status"`. Features are not overridable (not registry-addressable, and overrides are granted by features, so patching them would be circular). |
+| `TemplateKind` | `"feature" \| "resource" \| "action" \| "modifier" \| "status"`. Features use a describe-only override surface; mechanics remain overridable through actions, resources, modifiers, and statuses. |
 | `OverrideFor<K>` | `{ id, kind, sourceId?, target: { id }, priority?, patches[] }` |
 | `Patch<K>` | `set` (allow-listed scalar field), `describe`, and for actions `removeEffect` / `addEffect` |
 | `PATCHABLE_FIELDS` | Runtime allow-list per kind. The compile-time type does not protect against homebrew JSON, so the resolver enforces it too. |
@@ -48,8 +48,15 @@ The override levels marked for implementation are:
 - Modifier value
 - Status grants
 
-Feature descriptions remain unowned by the current override surface and are handled separately
-by the feature-description override rows.
+Feature descriptions use a dedicated `"feature"` override kind. This kind is describe-only:
+it changes display text, never feature grants or mechanics. Actions and resources may also use
+`describe` patches for their descriptions, while their mechanic fields continue to use the existing
+kind-specific patch operations. This supports both descriptive-only overrides and overrides that
+change modeled behavior.
+
+Override-owned localized description text will use the top-level `"overrides"` namespace.
+Base template text remains in its existing category namespace. The description resolver will use
+locale fallback and compose override text with the base description.
 
 ## Activation
 
