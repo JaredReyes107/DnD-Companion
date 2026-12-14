@@ -160,4 +160,26 @@ describe("override registry", () => {
       } as unknown as OverrideTemplate),
     ).toThrow(/no patches/i);
   });
+
+  it("accepts describe patches for feature overrides", () => {
+    expect(() =>
+      registerHomebrewOverride({
+        id: "t_feature_description",
+        kind: "feature",
+        target: { id: "ability_score_improvement" },
+        patches: [{ op: "describe", mode: "replace", text: { en: "Custom." } }],
+      } as unknown as OverrideTemplate),
+    ).not.toThrow();
+  });
+
+  it("rejects non-describe patches for feature overrides", () => {
+    expect(() =>
+      registerHomebrewOverride({
+        id: "t_feature_mechanic",
+        kind: "feature",
+        target: { id: "ability_score_improvement" },
+        patches: [{ op: "set", field: "level", value: 10 }],
+      } as unknown as OverrideTemplate),
+    ).toThrow(/feature.*describe/i);
+  });
 });

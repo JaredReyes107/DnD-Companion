@@ -17,6 +17,7 @@ const CONSUMERS: Record<TemplateKind, readonly string[]> = {
   action: ["resolveActiveActions", "actionCostPipeline"],
   modifier: ["instantiateModifier", "refreshModifierInstance"],
   status: ["takeAction", "runtimeEffectsHelper"],
+  feature: ["resolveFeatureDescription"],
 };
 
 const COLLECTION_OPS = ["removeEffect", "addEffect", "describe"] as const;

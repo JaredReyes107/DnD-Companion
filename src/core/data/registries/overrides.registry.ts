@@ -16,6 +16,13 @@ const homebrewOverrides: Record<string, OverrideTemplate> = {};
 export function registerHomebrewOverride(o: OverrideTemplate) {
   if (o.patches.length === 0)
     throw new Error(`Override ${o.id} has no patches`);
+  if (
+    o.kind === "feature" &&
+    (o.patches as { op: string }[]).some((p) => p.op !== "describe")
+  )
+    throw new Error(
+      `Override ${o.id}: feature kind only supports describe patches`,
+    );
   if (o.kind !== "resource" && "group" in o.target)
     throw new Error(
       `Override ${o.id}: group selectors only apply to resources`,

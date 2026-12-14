@@ -2,6 +2,7 @@
 import { E } from "@/core/entities/rules/expr/expr";
 import type { OverrideTemplate } from "@/core/entities/rules/override/override-template";
 import { getResourceById } from "@/core/data/registries/resources.registry";
+import { getFeatureTemplateById } from "@/core/data/registries/features.registry";
 import { resolveTemplateWith } from "@/core/rules/overrides/resolve-template";
 
 // Test helper: the cast keeps fixtures short; real data is type-checked by OverrideTemplate.
@@ -207,6 +208,35 @@ describe("resolveTemplateWith", () => {
         op: "describe",
         mode: "append",
         text: { en: "Extra." },
+      },
+    ]);
+  });
+
+  it("resolves feature description patches without changing the feature template", () => {
+    const r = resolveTemplateWith(
+      "feature",
+      "ability_score_improvement",
+      ctxOf(
+        ov({
+          id: "feature_description",
+          kind: "feature",
+          target: { id: "ability_score_improvement" },
+          patches: [
+            { op: "describe", mode: "prepend", text: { en: "Custom." } },
+          ],
+        }),
+      ),
+    );
+    expect(r.template).toBe(
+      getFeatureTemplateById("ability_score_improvement"),
+    );
+    expect(r.trail).toEqual([
+      {
+        overrideId: "feature_description",
+        sourceId: undefined,
+        op: "describe",
+        mode: "prepend",
+        text: { en: "Custom." },
       },
     ]);
   });

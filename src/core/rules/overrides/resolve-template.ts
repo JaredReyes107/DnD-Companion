@@ -2,6 +2,7 @@ import { getActionById } from "@/core/data/registries/actions.registry";
 import { getModifierTemplateById } from "@/core/data/registries/modifiers.registry";
 import { getResourceById } from "@/core/data/registries/resources.registry";
 import { getStatusTemplateById } from "@/core/data/registries/status.registry";
+import { getFeatureTemplateById } from "@/core/data/registries/features.registry";
 import { Character } from "@/core/entities/character/Character";
 import {
   ADJUSTABLE_FIELDS,
@@ -31,6 +32,7 @@ const LOOKUP: { [K in TemplateKind]: (id: string) => TemplateByKind[K] } = {
   action: getActionById,
   modifier: getModifierTemplateById,
   status: getStatusTemplateById,
+  feature: getFeatureTemplateById,
 };
 
 function applyPatches<K extends TemplateKind>(
