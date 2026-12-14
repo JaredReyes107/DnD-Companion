@@ -44,8 +44,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.4b | A | Statuses read resolved templates | DONE |
 | 1.4c | A+R | Memoize `buildOverrideContext` | DONE |
 | 1.5a | M | Decision: how features get description overrides | DONE |
-| 1.5b | A | `feature` kind (describe-only) + registration validation | CURRENT |
-| 1.5c | A | `resolveDescription` composition | TODO |
+| 1.5b | A | `feature` kind (describe-only) + registration validation | DONE |
+| 1.5c | A | `resolveDescription` composition | CURRENT |
 | 1.5d | A | Description override tests (order, locales, empty) | TODO |
 | 1.6a | A | `modeling` field on FeatureTemplate + listing test | TODO |
 | 1.6-P-resource-gated-passive-design | M | Design resource-gated passive primitive | TODO |
@@ -184,6 +184,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 | 2026-12-13 | Copilot | 1.4b | `c989adf` | Resolved status grants, `limitStat`, and `bindsSourceEffects` through active override contexts; concentration limit and source-binding cascade coverage added. |
 | 2026-12-13 | Copilot | 1.4c | `e72e004` | Memoized `buildOverrideContext` by character class identity with acquisition, feature-choice, and extra-ID invalidation; added reuse and recomputation coverage. |
 | 2026-12-13 | Copilot | 1.5a | `2e3b272` | Chose describe-only `"feature"` overrides plus mechanic fields on actions/resources; selected the `"overrides"` localization namespace. |
+| 2026-12-13 | Copilot | 1.5b | `7ad69a7` | Added the describe-only `"feature"` override kind, feature template lookup, registration validation, and focused resolution/registry coverage. |
 
 ## 4. Open questions
 
