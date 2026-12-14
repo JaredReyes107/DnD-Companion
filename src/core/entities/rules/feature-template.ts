@@ -15,6 +15,7 @@ export type FeatureGrant =
 export type FeatureTemplate = {
   id: string;
   source: "class" | "subclass" | "race" | "feat" | "background" | "other";
+  modeling?: "full" | "partial" | "descriptive";
   classId?: string;
   level?: number;
   tags?: string[];

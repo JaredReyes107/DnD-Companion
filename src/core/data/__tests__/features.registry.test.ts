@@ -38,6 +38,33 @@ describe("feature registry", () => {
     ).toThrow("Feature not found: registry_test.missing_feature");
   });
 
+  it("lists features marked partial or descriptive", () => {
+    const partial: FeatureTemplate = {
+      id: "registry_test.partial_feature",
+      source: "other",
+      modeling: "partial",
+    };
+    const descriptive: FeatureTemplate = {
+      id: "registry_test.descriptive_feature",
+      source: "other",
+      modeling: "descriptive",
+    };
+
+    registerHomebrewFeature(partial);
+    registerHomebrewFeature(descriptive);
+
+    const listedIds = Object.values(getFeatureRegistry())
+      .filter(
+        (feature) =>
+          feature.modeling === "partial" || feature.modeling === "descriptive",
+      )
+      .map((feature) => feature.id);
+
+    expect(listedIds).toEqual(
+      expect.arrayContaining([partial.id, descriptive.id]),
+    );
+  });
+
   it("rejects feature grant cycles, including cycles through options", () => {
     const root: FeatureTemplate = {
       id: "registry_test.cycle_root",
