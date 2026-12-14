@@ -30,6 +30,54 @@ describe("resolveTemplateWith", () => {
   describe("resolveDescription", () => {
     afterEach(() => clearHomebrewLocalization());
 
+    it("uses locale-specific text and falls back to English", () => {
+      registerHomebrewLocalization("en", "features", "description_test", {
+        description: "Base.",
+      });
+      registerHomebrewLocalization("es", "features", "description_test", {
+        description: "Base española.",
+      });
+      const ctx = ctxOf(
+        ov({
+          id: "localized",
+          kind: "feature",
+          target: { id: "description_test" },
+          patches: [
+            {
+              op: "describe",
+              mode: "replace",
+              text: { en: "English.", es: "Español." },
+            },
+          ],
+        }),
+      );
+
+      expect(
+        resolveDescription("features", "description_test", "es", ctx),
+      ).toBe("Español.");
+      expect(
+        resolveDescription("features", "description_test", "en", ctx),
+      ).toBe("English.");
+
+      const fallbackCtx = ctxOf(
+        ov({
+          id: "fallback",
+          kind: "feature",
+          target: { id: "description_test" },
+          patches: [
+            {
+              op: "describe",
+              mode: "replace",
+              text: { en: "English only." },
+            },
+          ],
+        }),
+      );
+      expect(
+        resolveDescription("features", "description_test", "es", fallbackCtx),
+      ).toBe("English only.");
+    });
+
     it("composes overrides in priority order and replace then append", () => {
       registerHomebrewLocalization("en", "features", "description_test", {
         description: "Base.",

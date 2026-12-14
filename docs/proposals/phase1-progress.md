@@ -46,8 +46,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.5a | M | Decision: how features get description overrides | DONE |
 | 1.5b | A | `feature` kind (describe-only) + registration validation | DONE |
 | 1.5c | A | `resolveDescription` composition | DONE |
-| 1.5d | A | Description override tests (order, locales, empty) | CURRENT |
-| 1.6a | A | `modeling` field on FeatureTemplate + listing test | TODO |
+| 1.5d | A | Description override tests (order, locales, empty) | DONE |
+| 1.6a | A | `modeling` field on FeatureTemplate + listing test | CURRENT |
 | 1.6-P-resource-gated-passive-design | M | Design resource-gated passive primitive | TODO |
 | 1.6-P-resource-gated-passive-impl | A | Implement resource-gated passive primitive | BLOCKED on design |
 | 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | BLOCKED on impl |
@@ -186,6 +186,7 @@ Integrity prompt: *Extend registry-integrity so the new primitive's references a
 | 2026-12-13 | Copilot | 1.5a | `2e3b272` | Chose describe-only `"feature"` overrides plus mechanic fields on actions/resources; selected the `"overrides"` localization namespace. |
 | 2026-12-13 | Copilot | 1.5b | `7ad69a7` | Added the describe-only `"feature"` override kind, feature template lookup, registration validation, and focused resolution/registry coverage. |
 | 2026-12-13 | Copilot | 1.5c | `8b77589` | Added localized description composition with priority ordering, prepend/replace/append modes, locale fallback, and empty-base handling. |
+| 2026-12-13 | Copilot | 1.5d | `661924c` | Added focused locale-specific description override coverage for Spanish/English text and English fallback. |
 
 ## 4. Open questions
 
