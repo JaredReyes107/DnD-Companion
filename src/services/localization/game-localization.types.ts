@@ -15,7 +15,8 @@ export type LocalizationNamespace =
   | "languages"
   | "statuses"
   | "equipment"
-  | "spells";
+  | "spells"
+  | "overrides";
 
 /**
  * What textual data can exist for any game entity.
@@ -53,6 +54,7 @@ export type GameLocalization = {
   checkNodes?: GameLocalizationCategory;
   languages?: GameLocalizationCategory;
   statuses?: GameLocalizationCategory;
+  overrides?: GameLocalizationCategory;
 
   // future-proofing
   equipment?: GameLocalizationCategory;
