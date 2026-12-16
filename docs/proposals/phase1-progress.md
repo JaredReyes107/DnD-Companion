@@ -257,6 +257,7 @@ references in `registry-integrity`.
 | 2026-12-13 | Copilot | 1.5c | `8b77589` | Added localized description composition with priority ordering, prepend/replace/append modes, locale fallback, and empty-base handling. |
 | 2026-12-13 | Copilot | 1.5d | `661924c` | Added focused locale-specific description override coverage for Spanish/English text and English fallback. |
 | 2026-12-14 | Copilot | 1.6a | `ec67084` | Added optional full/partial/descriptive modeling metadata to `FeatureTemplate` and focused partial/descriptive listing coverage. |
+| 2026-12-15 | Copilot | 1.6-P-resource-gated-passive-design | `0e3c65f` | Formalized the existing condition-based resource-gated passive; recorded Rune correction, inventory re-triage, accumulating-resource, and integrity follow-ups. |
 
 ## 4. Open questions
 
