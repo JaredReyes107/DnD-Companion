@@ -260,6 +260,7 @@ references in `registry-integrity`.
 | 2026-12-15 | Copilot | 1.6-P-resource-gated-passive-design | `0e3c65f` | Formalized the existing condition-based resource-gated passive; recorded Rune correction, inventory re-triage, accumulating-resource, and integrity follow-ups. |
 | 2026-12-15 | Copilot | 1.6-fix-rune-passives | `12a0e75` | Removed Rune Knight charge conditions from five passives and replaced Rune-specific charge-gating assertions with Rune data regression and homebrew fixtures. |
 | 2026-12-15 | Copilot | 1.6-gap-inventory-recount | `10aadaf` | Scoped the inventory collector to `src/core/data`, reran it deterministically, and updated the 711-hit recount with 711/711 category coverage. |
+| 2026-12-15 | Copilot | 1.6-P-resource-gated-passive-re-triage | `724c950` | Split the former resource-gated cluster into 39 resource-value passives and 20 fallback payers, and moved 13 recharge variants into the Missing trigger cluster. |
 
 ## 4. Open questions
 
