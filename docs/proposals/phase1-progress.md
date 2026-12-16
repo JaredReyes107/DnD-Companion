@@ -48,11 +48,17 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.5c | A | `resolveDescription` composition | DONE |
 | 1.5d | A | Description override tests (order, locales, empty) | DONE |
 | 1.6a | A | `modeling` field on FeatureTemplate + listing test | DONE |
-| 1.6-P-resource-gated-passive-design | M | Design resource-gated passive primitive | CURRENT |
-| 1.6-P-resource-gated-passive-impl | A | Implement resource-gated passive primitive | BLOCKED on design |
-| 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | BLOCKED on impl |
+| 1.6-P-resource-gated-passive-design | M | Formalize resource-gated passive design | DONE |
+| 1.6-fix-rune-passives | A | Correct Rune Knight passive charge conditions | CURRENT |
+| 1.6-gap-inventory-recount | A | Scope gap collector and recount inventory | TODO |
+| 1.6-P-resource-gated-passive-re-triage | A+R | Re-triage resource-gated gap cluster | TODO |
+| 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | TODO |
+| 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | BLOCKED on rune fix, recount, and re-triage |
+| 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | BLOCKED on primitive implementation |
+| 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | BLOCKED on design |
+| 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | BLOCKED on accumulating-resource implementation |
 | 1.6-P-resource-gated-passive-integrity | A | Validate resource-gated passive references | BLOCKED on data |
-| 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | TODO |
+| 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | BLOCKED on re-triage |
 | 1.6-P-status-bound-effect-impl | A | Implement status-bound effect primitive | BLOCKED on design |
 | 1.6-P-status-bound-effect-data | A | Migrate status-bound effect example | BLOCKED on impl |
 | 1.6-P-status-bound-effect-integrity | A | Validate status-bound effect references | BLOCKED on data |
@@ -60,10 +66,11 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | BLOCKED on design |
 | 1.6-P-variable-cost-data | A | Migrate variable-cost example | BLOCKED on impl |
 | 1.6-P-variable-cost-integrity | A | Validate variable-cost references | BLOCKED on data |
-| 1.6-P-unlimited-uses-design | M | Design unlimited-uses primitive | TODO |
-| 1.6-P-unlimited-uses-impl | A | Implement unlimited-uses primitive | BLOCKED on design |
-| 1.6-P-unlimited-uses-data | A | Migrate unlimited-uses example | BLOCKED on impl |
-| 1.6-P-unlimited-uses-integrity | A | Validate unlimited-uses references | BLOCKED on data |
+| 1.6-P-unlimited-uses-re-triage | A+R | Re-triage unlimited-uses gap cluster | TODO |
+| 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | BLOCKED on re-triage |
+| 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | BLOCKED on design |
+| 1.6-P-unlimited-uses-data | A | Migrate Rage level-20 example | BLOCKED on impl |
+| 1.6-P-unlimited-uses-integrity | A | Validate unlimited-use references | BLOCKED on data |
 | 1.7 | A+R | Docs + exit gate | TODO |
 
 Primitive rows template (add after 1.1c), per primitive `P`:
@@ -154,11 +161,73 @@ Descriptions supplied by overrides use the `"overrides"` localization namespace.
 ### 1.6a `modeling` field [A]
 - Optional `modeling?: "full" | "partial" | "descriptive"` on `FeatureTemplate`. Test lists features marked partial/descriptive. No data changes (authoring is Phase 4).
 
+### 1.6-P resource-gated passive design [M] — decided
+A resource-gated passive uses the existing optional `condition?: Predicate` on
+`ModifierTemplate` and `AdvantageTemplate`, authored with `P.resourceAtLeast(id, n)` or
+`compare` over `E.resource(...)`; no new primitive is needed. Types remain in `entities/`,
+evaluation remains in `rules/predicate`, and conditions are authored in data. Stat and
+advantage condition evaluation contexts must require `resolveResource` at the type level.
+This formalizes the existing mechanism and replaces descriptive-only handling of
+charge-dependent bonuses: no feature-id checks or stored toggles. Migrate
+`tokens_of_the_departed` (rogue/phantom), granting advantage on `savingThrow.CON` when
+`P.resourceAtLeast("soul_trinkets", 1)`; verify the exact RAW wording before migration.
+Death-save advantage remains descriptive until a check node exists.
+
+### 1.6-fix-rune-passives [A]
+- Remove `charged(...)` conditions from `cloud_rune_passive`, `frost_rune_passive`,
+  `stone_rune_passive`, `storm_rune_passive`, and `fire_rune_tool_pb`.
+- Rune passives remain active whenever the option is selected, including at 0 charges.
+  Equipment gating is deferred to the items phase; add a TODO.
+- Replace 1.2b tests that assert "off at 0 charges"; test condition gating with a homebrew
+  fixture template instead of base Rune Knight data.
+- List every changed test in the commit message.
+
+### 1.6-gap-inventory-recount [A]
+- Restrict the gap collector to `src/core/data`, rerun it, and update the raw inventory and
+  category counts.
+- Confirm each raw hit belongs to exactly one category.
+
+### 1.6-P-resource-gated-passive-re-triage [A+R]
+- Re-triage the 72 resource-gated hits into resource-value-gated passives, fallback payers
+  (migrate to `costOptions`, no primitive), and recharge variants (missing-trigger cluster).
+- Update `gap-inventory.md` cluster counts.
+
+### 1.6-P-status-bound-effect-re-triage [A+R]
+- Re-triage the status-bound cluster before its design row, accounting for overlap with
+  Roll-affecting and Equipment.
+
+### 1.6-P-resource-gated-passive-impl [A]
+- Require `resolveResource` in stat and advantage condition evaluation contexts so omission
+  is a compile error.
+- Add focused on/off tests. No data migration.
+
+### 1.6-P-accumulating-resources-design [M]
+- Decide how accumulating resources represent held quantity: `soul_trinkets` starts at
+  `spent: 0`, representing a full set. Raising proficiency bonus must not grant free
+  trinkets.
+
+### 1.6-P-accumulating-resources-impl [A]
+- Implement the representation chosen in the design row. Preserve held quantity when
+  proficiency bonus increases; add focused tests.
+
+### 1.6-P-resource-gated-passive-data [A]
+- Migrate only `tokens_of_the_departed`, after verifying its exact RAW wording.
+
+### 1.6-P-resource-gated-passive-integrity [A]
+- Extend registry integrity to validate every `resourceId` in predicates and expressions,
+  including nested references. A typo must not silently resolve to zero.
+
+### 1.6-P-unlimited-uses-re-triage [A+R]
+- Separate the one real unlimited-use case, Rage at level 20 (Infinity is not JSON-safe),
+  from the other five hits; move those five to Other or Missing trigger and update counts.
+- Re-scope the unlimited-uses primitive rows to Rage only.
+
 ### 1.6-P rows
-Design note format (human, 1 paragraph): name, shape of the type, where it lives (entity/rule/data), what it replaces, one example id to migrate.
-Impl prompt: *Implement primitive "<name>" per the design note in the progress file. Add the type, the three-valued evaluator branch (unknown -> undefined), unit tests. No data changes.*
-Data prompt: *Migrate exactly the example listed in the design note. Nothing else.*
-Integrity prompt: *Extend registry-integrity so the new primitive's references are validated.*
+For remaining primitives, use a human design note specifying the name, type shape, location
+(entity/rule/data), what it replaces, and one example id to migrate. Implementations add the
+type, three-valued evaluator branch (`unknown -> undefined`), and unit tests without data
+changes. Data rows migrate exactly their listed example. Integrity rows validate primitive
+references in `registry-integrity`.
 
 ### 1.7 Exit [A+R]
 - Update `engine.md`, `overrides.md`, `architecture.md` (remove fixed items from Known Structural Issues), regenerate coverage doc.
@@ -211,4 +280,17 @@ Human-answered:
 
 ## 6. Deviations / Findings
 
-(none yet)
+- Rune Knight passive charge conditions are incorrect: RAW passives persist while the
+  inscribed object is worn or carried, even at 0 charges. Correct the data, not the engine;
+  equipment gating is deferred to the items phase.
+- The "Unlimited uses" cluster (6) is mislabeled: only Rage at level 20 is a real case;
+  the other five need re-triage into Other or Missing trigger.
+- The gap collector matches outside `src/core/data` (including
+  `feature-collision-detector.test`); restrict its glob and rerun before updating inventory
+  counts.
+- Verify every raw hit belongs to exactly one cluster; examples such as
+  `invocation_armor_of_shadows` currently appear in multiple clusters.
+- The Status-bound cluster (73) overlaps heavily with Roll-affecting and Equipment; re-triage
+  it before its design row.
+- Fallback payers ("spend a charge or a slot") belong to `costOptions`; initiative-triggered
+  recharge belongs to Missing trigger; equipment-gated passives belong to the items phase.
