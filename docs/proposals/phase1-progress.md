@@ -49,8 +49,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.5d | A | Description override tests (order, locales, empty) | DONE |
 | 1.6a | A | `modeling` field on FeatureTemplate + listing test | DONE |
 | 1.6-P-resource-gated-passive-design | M | Formalize resource-gated passive design | DONE |
-| 1.6-fix-rune-passives | A | Correct Rune Knight passive charge conditions | CURRENT |
-| 1.6-gap-inventory-recount | A | Scope gap collector and recount inventory | TODO |
+| 1.6-fix-rune-passives | A | Correct Rune Knight passive charge conditions | DONE |
+| 1.6-gap-inventory-recount | A | Scope gap collector and recount inventory | CURRENT |
 | 1.6-P-resource-gated-passive-re-triage | A+R | Re-triage resource-gated gap cluster | TODO |
 | 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | TODO |
 | 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | BLOCKED on rune fix, recount, and re-triage |
@@ -258,6 +258,7 @@ references in `registry-integrity`.
 | 2026-12-13 | Copilot | 1.5d | `661924c` | Added focused locale-specific description override coverage for Spanish/English text and English fallback. |
 | 2026-12-14 | Copilot | 1.6a | `ec67084` | Added optional full/partial/descriptive modeling metadata to `FeatureTemplate` and focused partial/descriptive listing coverage. |
 | 2026-12-15 | Copilot | 1.6-P-resource-gated-passive-design | `0e3c65f` | Formalized the existing condition-based resource-gated passive; recorded Rune correction, inventory re-triage, accumulating-resource, and integrity follow-ups. |
+| 2026-12-15 | Copilot | 1.6-fix-rune-passives | `12a0e75` | Removed Rune Knight charge conditions from five passives and replaced Rune-specific charge-gating assertions with Rune data regression and homebrew fixtures. |
 
 ## 4. Open questions
 

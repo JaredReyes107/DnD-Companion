@@ -3,6 +3,8 @@ import {
   ModifierInstance,
   ModifierType,
 } from "@/core/entities/modifiers/Modifier";
+import { RUNE_KNIGHT_ADVANTAGES } from "@/core/data/rules/advantages/by-class/fighter/rune-knight-advantages";
+import { RUNE_KNIGHT_MODIFIERS } from "@/core/data/rules/modifiers/by-class/fighter/rune-knight-modifiers";
 import { P } from "@/core/entities/rules/predicate/predicate";
 import { buildCharacterCheckState } from "@/core/entities/character/check-state";
 import { resolveAdvantageState } from "@/core/rules/character/advantage-helper";
@@ -41,7 +43,15 @@ const makeCharacter = (cloudSpent: number, fireSpent: number): Character =>
   }) as unknown as Character;
 
 describe("resource-gated passives", () => {
-  it("Cloud Rune advantage is off at 0 charges and on at 1 charge", () => {
+  it("Rune Knight passives remain active at 0 charges", () => {
+    expect(RUNE_KNIGHT_ADVANTAGES.cloud_rune_passive.condition).toBeUndefined();
+    expect(RUNE_KNIGHT_ADVANTAGES.frost_rune_passive.condition).toBeUndefined();
+    expect(RUNE_KNIGHT_ADVANTAGES.stone_rune_passive.condition).toBeUndefined();
+    expect(RUNE_KNIGHT_ADVANTAGES.storm_rune_passive.condition).toBeUndefined();
+    expect(RUNE_KNIGHT_MODIFIERS.fire_rune_tool_pb.condition).toBeUndefined();
+  });
+
+  it("homebrew resource-gated advantage is off at 0 charges and on at 1 charge", () => {
     expect(resolveAdvantageState(makeCharacter(1, 0), "deception")).toBe(
       "none",
     );
@@ -50,11 +60,11 @@ describe("resource-gated passives", () => {
     );
   });
 
-  it("Fire Rune bonus is off at 0 charges and on at 1 charge", () => {
-    const fireModifier: ModifierInstance = {
-      id: "fire",
-      templateId: "fire-rune",
-      sourceId: "fire_rune",
+  it("homebrew resource-gated modifier is off at 0 charges and on at 1 charge", () => {
+    const homebrewModifier: ModifierInstance = {
+      id: "homebrew",
+      templateId: "homebrew-resource-gated",
+      sourceId: "homebrew",
       statModel: { type: "check", nodeId: "tool.root" },
       type: ModifierType.ADDITIVE,
       value: 2,
@@ -66,7 +76,7 @@ describe("resource-gated passives", () => {
       resolveStat(
         "test",
         10,
-        [fireModifier],
+        [homebrewModifier],
         buildEvaluationContext(makeCharacter(0, 1)),
       ).finalValue,
     ).toBe(10);
@@ -74,7 +84,7 @@ describe("resource-gated passives", () => {
       resolveStat(
         "test",
         10,
-        [fireModifier],
+        [homebrewModifier],
         buildEvaluationContext(makeCharacter(0, 0)),
       ).finalValue,
     ).toBe(12);

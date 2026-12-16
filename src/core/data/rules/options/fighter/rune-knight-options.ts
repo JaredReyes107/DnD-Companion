@@ -17,7 +17,7 @@ export const RUNE_KNIGHT_OPTIONS: Record<string, OptionTemplate> = {
     id: "fire_rune",
     poolIds: ["rune_knight_runes"],
     tags: ["combat", "utility"],
-    // Passive: double PB on proficient tool checks while charge > 0 (modifier)
+    // Passive: double PB on proficient tool checks (equipment gating deferred)
     grants: [
       { type: "resource", id: "fire_rune" },
       { type: "action", id: "fire_rune" }, // Active: reaction to redirect an attack (not modeled)
