@@ -18,6 +18,10 @@ Out of scope: UI, new class data, homebrew CRUD.
 8. Never edit `rules.generated.ts` by hand. Never change the golden snapshot unless the row says so (then list the exact diff in the commit message).
 9. Commit message format: `type(scope): subject` + body listing the row id. Commit command is part of the row: `git add <paths> && git commit -m "..."`.
 10. After committing: update the board (row DONE, next row CURRENT), add a Session Log line, commit that file change in the SAME commit (amend before recording the hash, or include it from the start).
+11. **CURRENT selection:** CURRENT is the first row, in board order, whose status is TODO and whose every dependency is DONE. Never skip a row whose dependencies are unmet. If the first eligible row is tagged **[M]**, it is CURRENT and the agent stops.
+12. **Unblocking:** whenever a row is finished, re-evaluate every BLOCKED row. Change a BLOCKED row to TODO when its blocker is DONE.
+13. **Dependencies are explicit:** every non-DONE row must list its dependencies by row id (for example, `blocked on: 1.6-P-resource-gated-passive-impl`). Do not use prose dependency descriptions.
+14. **Single CURRENT:** the board must contain exactly one CURRENT row at all times. If more than one row qualifies, report the conflict and stop.
 
 Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]** human decision/authoring.
 
@@ -27,51 +31,51 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 
 ## 1. Status board
 
-| Row | Tag | Title | Status |
-|---|---|---|---|
-| 1.1a | A | Gap collector script | DONE |
-| 1.1b | A+R | Classify gaps | DONE |
-| 1.1c | M | Scope each cluster (model / descriptive / defer) | DONE |
-| 1.2a | A | Enforce `requires` in `isActionAvailable` | DONE |
-| 1.2b | A+R | Resource-gated passives (inject `resolveResource`) | DONE |
-| 1.2c | M | Confirm half-caster rule | DONE |
-| 1.2c-impl | A | Half-caster slots for single-class | DONE |
-| 1.2d | A | Expertise / Fire Rune shared `effectId` | DONE |
-| 1.2e | A+R | Hit dice recovery on long rest | DONE |
-| 1.3a | A | Override coverage matrix test + generated doc | DONE |
-| 1.3b | M | Review matrix, mark desired levels | DONE |
-| 1.4a | A | Modifiers read resolved templates | DONE |
-| 1.4b | A | Statuses read resolved templates | DONE |
-| 1.4c | A+R | Memoize `buildOverrideContext` | DONE |
-| 1.5a | M | Decision: how features get description overrides | DONE |
-| 1.5b | A | `feature` kind (describe-only) + registration validation | DONE |
-| 1.5c | A | `resolveDescription` composition | DONE |
-| 1.5d | A | Description override tests (order, locales, empty) | DONE |
-| 1.6a | A | `modeling` field on FeatureTemplate + listing test | DONE |
-| 1.6-P-resource-gated-passive-design | M | Formalize resource-gated passive design | DONE |
-| 1.6-fix-rune-passives | A | Correct Rune Knight passive charge conditions | DONE |
-| 1.6-gap-inventory-recount | A | Scope gap collector and recount inventory | DONE |
-| 1.6-P-resource-gated-passive-re-triage | A+R | Re-triage resource-gated gap cluster | DONE |
-| 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | DONE |
-| 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | BLOCKED on rune fix, recount, and re-triage |
-| 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | BLOCKED on primitive implementation |
-| 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | BLOCKED on design |
-| 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | BLOCKED on accumulating-resource implementation |
-| 1.6-P-resource-gated-passive-integrity | A | Validate resource-gated passive references | BLOCKED on data |
-| 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | CURRENT |
-| 1.6-P-status-bound-effect-impl | A | Implement status-bound effect primitive | BLOCKED on design |
-| 1.6-P-status-bound-effect-data | A | Migrate status-bound effect example | BLOCKED on impl |
-| 1.6-P-status-bound-effect-integrity | A | Validate status-bound effect references | BLOCKED on data |
-| 1.6-P-variable-cost-design | M | Design variable-cost primitive | TODO |
-| 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | BLOCKED on design |
-| 1.6-P-variable-cost-data | A | Migrate variable-cost example | BLOCKED on impl |
-| 1.6-P-variable-cost-integrity | A | Validate variable-cost references | BLOCKED on data |
-| 1.6-P-unlimited-uses-re-triage | A+R | Re-triage unlimited-uses gap cluster | TODO |
-| 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | BLOCKED on re-triage |
-| 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | BLOCKED on design |
-| 1.6-P-unlimited-uses-data | A | Migrate Rage level-20 example | BLOCKED on impl |
-| 1.6-P-unlimited-uses-integrity | A | Validate unlimited-use references | BLOCKED on data |
-| 1.7 | A+R | Docs + exit gate | TODO |
+| Row | Tag | Title | Status | Dependencies |
+|---|---|---|---|---|
+| 1.1a | A | Gap collector script | DONE | - |
+| 1.1b | A+R | Classify gaps | DONE | - |
+| 1.1c | M | Scope each cluster (model / descriptive / defer) | DONE | - |
+| 1.2a | A | Enforce `requires` in `isActionAvailable` | DONE | - |
+| 1.2b | A+R | Resource-gated passives (inject `resolveResource`) | DONE | - |
+| 1.2c | M | Confirm half-caster rule | DONE | - |
+| 1.2c-impl | A | Half-caster slots for single-class | DONE | - |
+| 1.2d | A | Expertise / Fire Rune shared `effectId` | DONE | - |
+| 1.2e | A+R | Hit dice recovery on long rest | DONE | - |
+| 1.3a | A | Override coverage matrix test + generated doc | DONE | - |
+| 1.3b | M | Review matrix, mark desired levels | DONE | - |
+| 1.4a | A | Modifiers read resolved templates | DONE | - |
+| 1.4b | A | Statuses read resolved templates | DONE | - |
+| 1.4c | A+R | Memoize `buildOverrideContext` | DONE | - |
+| 1.5a | M | Decision: how features get description overrides | DONE | - |
+| 1.5b | A | `feature` kind (describe-only) + registration validation | DONE | - |
+| 1.5c | A | `resolveDescription` composition | DONE | - |
+| 1.5d | A | Description override tests (order, locales, empty) | DONE | - |
+| 1.6a | A | `modeling` field on FeatureTemplate + listing test | DONE | - |
+| 1.6-P-resource-gated-passive-design | M | Formalize resource-gated passive design | DONE | - |
+| 1.6-fix-rune-passives | A | Correct Rune Knight passive charge conditions | DONE | - |
+| 1.6-gap-inventory-recount | A | Scope gap collector and recount inventory | DONE | - |
+| 1.6-P-resource-gated-passive-re-triage | A+R | Re-triage resource-gated gap cluster | DONE | - |
+| 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | DONE | - |
+| 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | CURRENT | 1.6-fix-rune-passives, 1.6-gap-inventory-recount, 1.6-P-resource-gated-passive-re-triage |
+| 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | BLOCKED | blocked on: 1.6-P-resource-gated-passive-impl |
+| 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | BLOCKED | blocked on: 1.6-P-accumulating-resources-design |
+| 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | BLOCKED | blocked on: 1.6-P-accumulating-resources-impl |
+| 1.6-P-resource-gated-passive-integrity | A | Validate resource-gated passive references | BLOCKED | blocked on: 1.6-P-resource-gated-passive-data |
+| 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | TODO | 1.6-P-status-bound-effect-re-triage |
+| 1.6-P-status-bound-effect-impl | A | Implement status-bound effect primitive | BLOCKED | blocked on: 1.6-P-status-bound-effect-design |
+| 1.6-P-status-bound-effect-data | A | Migrate status-bound effect example | BLOCKED | blocked on: 1.6-P-status-bound-effect-impl |
+| 1.6-P-status-bound-effect-integrity | A | Validate status-bound effect references | BLOCKED | blocked on: 1.6-P-status-bound-effect-data |
+| 1.6-P-variable-cost-design | M | Design variable-cost primitive | TODO | none |
+| 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | BLOCKED | blocked on: 1.6-P-variable-cost-design |
+| 1.6-P-variable-cost-data | A | Migrate variable-cost example | BLOCKED | blocked on: 1.6-P-variable-cost-impl |
+| 1.6-P-variable-cost-integrity | A | Validate variable-cost references | BLOCKED | blocked on: 1.6-P-variable-cost-data |
+| 1.6-P-unlimited-uses-re-triage | A+R | Re-triage unlimited-uses gap cluster | TODO | none |
+| 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | BLOCKED | blocked on: 1.6-P-unlimited-uses-re-triage |
+| 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | BLOCKED | blocked on: 1.6-P-unlimited-uses-design |
+| 1.6-P-unlimited-uses-data | A | Migrate Rage level-20 example | BLOCKED | blocked on: 1.6-P-unlimited-uses-impl |
+| 1.6-P-unlimited-uses-integrity | A | Validate unlimited-use references | BLOCKED | blocked on: 1.6-P-unlimited-uses-data |
+| 1.7 | A+R | Docs + exit gate | TODO | 1.6-P-resource-gated-passive-integrity, 1.6-P-status-bound-effect-integrity, 1.6-P-variable-cost-integrity, 1.6-P-unlimited-uses-integrity |
 
 Primitive rows template (add after 1.1c), per primitive `P`:
 `1.6-P-design` [M], `1.6-P-impl` [A], `1.6-P-data` [A], `1.6-P-integrity` [A].
@@ -299,3 +303,7 @@ Human-answered:
   it before its design row.
 - Fallback payers ("spend a charge or a slot") belong to `costOptions`; initiative-triggered
   recharge belongs to Missing trigger; equipment-gated passives belong to the items phase.
+- Board repair: reconciled the status board and Session Log against git history, restored
+  explicit row-id dependencies for every non-DONE row, re-evaluated BLOCKED dependencies after the three
+  resource-gated predecessors were confirmed DONE, moved `1.6-P-status-bound-effect-design`
+  back to TODO, and selected `1.6-P-resource-gated-passive-impl` as the sole CURRENT row.
