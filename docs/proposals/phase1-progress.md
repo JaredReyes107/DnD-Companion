@@ -51,8 +51,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-resource-gated-passive-design | M | Formalize resource-gated passive design | DONE |
 | 1.6-fix-rune-passives | A | Correct Rune Knight passive charge conditions | DONE |
 | 1.6-gap-inventory-recount | A | Scope gap collector and recount inventory | DONE |
-| 1.6-P-resource-gated-passive-re-triage | A+R | Re-triage resource-gated gap cluster | CURRENT |
-| 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | TODO |
+| 1.6-P-resource-gated-passive-re-triage | A+R | Re-triage resource-gated gap cluster | DONE |
+| 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | CURRENT |
 | 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | BLOCKED on rune fix, recount, and re-triage |
 | 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | BLOCKED on primitive implementation |
 | 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | BLOCKED on design |

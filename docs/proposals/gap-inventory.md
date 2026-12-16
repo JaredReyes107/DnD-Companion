@@ -7,13 +7,14 @@ The raw inventory contains **711** hits. Each hit appears in exactly one categor
 | Category | Count |
 |---|---:|
 | Self-vs-other actor | 54 |
-| Resource-gated passive | 72 |
+| Resource-value-gated passive | 39 |
+| Fallback payer | 20 |
 | Status-bound effect | 73 |
 | Variable cost | 20 |
 | Equipment dependency | 83 |
 | Summon/companion | 37 |
 | Roll-affecting rider | 82 |
-| Missing trigger | 97 |
+| Missing trigger | 110 |
 | Unlimited uses | 6 |
 | Spell integration | 109 |
 | Other | 78 |
@@ -24,7 +25,9 @@ The raw inventory contains **711** hits. Each hit appears in exactly one categor
 | Category | Decision |
 |---|---|
 | Self-vs-other actor | descriptive-only |
-| Resource-gated passive | model |
+| Resource-value-gated passive | model |
+| Fallback payer | descriptive-only (`costOptions`) |
+| Recharge variant | defer to Missing trigger |
 | Status-bound effect | model |
 | Variable cost | model |
 | Equipment dependency | defer |
@@ -48,16 +51,46 @@ Examples:
 
 The primitive must distinguish effects that target the acting character, another creature, allies, enemies, or unnamed targets and must also resolve who observes or triggers the effect.
 
-### Resource-gated passive
+### Resource-value-gated passive
 
-Count: 72
+Count: 39
+
+Examples:
+- `eyes_of_the_grave`
+- `eyes_of_night`
+- `barbarian.relentless_rage`
+
+This category is a resource-value-gated passive: the existing `ModifierTemplate` or
+`AdvantageTemplate.condition` must read the current resource value and enable or disable the
+effect accordingly. It uses `P.resourceAtLeast(id, n)` or `E.resource(id)` comparisons; no
+new primitive is required.
+
+### Fallback payer
+
+Count: 20
 
 Examples:
 - `eldritch_cannon_create`
-- `eyes_of_the_grave`
-- `eyes_of_night`
+- `ghost_walk`
+- `psychic_veil`
 
-The primitive must enable or disable passive effects, fallbacks, and recharge behavior based on the current and maximum values of character resources.
+These hits are alternate or variable payment paths rather than passive resource conditions.
+They belong in `costOptions`, selecting a charge, spell slot, or other available payer. They
+do not require a separate resource-gated-passive primitive.
+
+### Recharge variant
+
+Count: 13
+
+Examples:
+- `arcane_recovery`
+- `natural_recovery`
+- `limited_wish`
+
+These hits describe a resource that recharges, resets, recovers, or is gained from a
+short/long rest or another event. Recharge timing belongs with the Missing trigger cluster;
+the resource value remains usable in passive predicates only if the remainder is a true
+resource-value-gated passive.
 
 ### Status-bound effect
 
