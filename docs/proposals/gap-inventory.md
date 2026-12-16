@@ -2,7 +2,7 @@
 
 ## Summary
 
-The raw inventory contains **708** hits. Each hit appears in exactly one category below.
+The raw inventory contains **711** hits. Each hit appears in exactly one category below.
 
 | Category | Count |
 |---|---:|
@@ -10,14 +10,14 @@ The raw inventory contains **708** hits. Each hit appears in exactly one categor
 | Resource-gated passive | 72 |
 | Status-bound effect | 73 |
 | Variable cost | 20 |
-| Equipment dependency | 80 |
+| Equipment dependency | 83 |
 | Summon/companion | 37 |
 | Roll-affecting rider | 82 |
 | Missing trigger | 97 |
 | Unlimited uses | 6 |
 | Spell integration | 109 |
 | Other | 78 |
-| **Total** | **708** |
+| **Total** | **711** |
 
 ## Scope
 

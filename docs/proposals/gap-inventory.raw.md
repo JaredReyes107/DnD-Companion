@@ -591,6 +591,7 @@ src/core/data/classes/subclasses/wizard/war-magic.ts | wizard.war_magic.durable_
 src/core/data/classes/subclasses/wizard/war-magic.ts | wizard.war_magic.tactical_wit | // TODO: Modifier. +INT to initiative
 src/core/data/classes/Warlock.ts | warlock.mystic_arcanum_6 | // TODO: rest-hook
 src/core/data/rules/advantages/by-class/barbarian/barbarian-advantages.ts | danger_sense_dex_saves | // "Effects you can see" is not modeled.
+src/core/data/rules/advantages/by-class/fighter/rune-knight-advantages.ts | rune-knight-advantages | // TODO: Equipment gating for Rune Knight runes is deferred to the items phase.
 src/core/data/rules/choice-pools/barbarian/beast-pools.ts | beast-pools | // TODO: Stub — onActivation not yet supported
 src/core/data/rules/choice-pools/barbarian/beast-pools.ts | form_of_the_beast_weapon | selectionTrigger: { type: "onActivation" }, // deferred
 src/core/data/rules/features/feats.ts | ability_score_improvement | // TODO: grant the asi/feat choice once the feat system exists.
@@ -599,6 +600,7 @@ src/core/data/rules/modifiers/by-class/barbarian/barbarian-modifiers.ts | ac | /
 src/core/data/rules/modifiers/by-class/barbarian/barbarian-modifiers.ts | speed | // TODO: Equipment. not while wearing heavy armor.
 src/core/data/rules/modifiers/by-class/barbarian/barbarian-modifiers.ts | speed | // TODO: Equipment. not while wearing heavy armor.
 src/core/data/rules/modifiers/by-class/barbarian/barbarian-modifiers.ts | speed | // TODO: Increase maximum for those scores. Clamp to 24 by this feature.
+src/core/data/rules/modifiers/by-class/fighter/rune-knight-modifiers.ts | rune-knight-modifiers | // Fire Rune passive; equipment gating is deferred to the items phase.
 src/core/data/rules/options/artificer/artificer-options.ts | infuse_arcane_propulsion_armor | // TODO: Equipment. Add modifier to item
 src/core/data/rules/options/artificer/artificer-options.ts | infuse_armor_of_magical_strength | // TODO: Equipment. Add modifier to item
 src/core/data/rules/options/artificer/artificer-options.ts | infuse_boots_of_the_winding_path | // TODO: Equipment. Add modifier to item
@@ -628,6 +630,7 @@ src/core/data/rules/options/barbarian/totem-warrior-options.ts | totem_spirit_ti
 src/core/data/rules/options/barbarian/totem-warrior-options.ts | totem_spirit_wolf | // affects other actors, not self. Deferred.
 src/core/data/rules/options/fighter/rune-knight-options.ts | cloud_rune | { type: "action", id: "cloud_rune" }, // Active: reaction to redirect an attack (not modeled)
 src/core/data/rules/options/fighter/rune-knight-options.ts | fire_rune | { type: "action", id: "fire_rune" }, // Active: reaction to redirect an attack (not modeled)
+src/core/data/rules/options/fighter/rune-knight-options.ts | fire_rune | // Passive: double PB on proficient tool checks (equipment gating deferred)
 src/core/data/rules/options/fighter/rune-knight-options.ts | hill_rune | { type: "action", id: "hill_rune" }, // TODO: Resistance. BPS, 1 min.
 src/core/data/rules/options/fighter/rune-knight-options.ts | hill_rune | // Not modeled passives: adv on saves vs. poisoned
 src/core/data/rules/options/fighter/rune-knight-options.ts | hill_rune | // TODO: Resistance. Poison damaga
