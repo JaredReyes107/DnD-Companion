@@ -103,6 +103,15 @@ Examples:
 
 The missing primitive applies, removes, or checks runtime modifiers and conditions such as concentration, invisibility, resistance, immunity, mark, or incapacitation.
 
+For overlaps, classify each hit by its primary missing capability, exactly once. Keep a hit
+here when it needs runtime state to be applied, removed, queried, or maintained (including
+duration and termination conditions); a secondary roll effect does not make it a roll-only
+gap. Assign direct roll changes with no runtime state to Roll-affecting, and item/equipment
+eligibility or modification gaps to Equipment. For example, ending a condition in
+`stillness_of_mind` is status-bound, a direct damage/roll response such as `deflect_missiles`
+is roll-affecting, and the armor restriction on `bladesong` is equipment-dependent. These
+overlap examples are not counted in multiple clusters.
+
 ### Variable cost
 
 Count: 20
