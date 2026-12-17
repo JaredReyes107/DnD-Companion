@@ -289,6 +289,7 @@ references in `registry-integrity`.
 | 2026-12-16 | Copilot | 1.6-P-resource-gated-passive-impl | `5db708e` | Required resource resolvers in stat and advantage condition evaluation contexts and kept resource-gated on/off coverage green. |
 | 2026-12-17 | Copilot | 1.6-P-accumulating-resources-design | `0942df7` | Chose explicit held counts for accumulating resources; `soul_trinkets` starts at zero and held quantities remain stable as max changes. |
 | 2026-12-17 | Copilot | 1.6-P-unlimited-uses-re-triage | `9a71e0a` | Kept Rage at level 20 as the only unlimited-use case; moved five rest/recovery/reuse trigger hits to Missing trigger. |
+| 2026-12-17 | Copilot | 1.6-P-unlimited-uses-design | `d6ea57f` | Chose a JSON-safe `unbounded` Expr node that evaluates to `Infinity` at runtime for Rage at level 20. |
 
 ## 4. Open questions
 
