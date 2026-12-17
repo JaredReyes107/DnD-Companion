@@ -58,8 +58,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-resource-gated-passive-re-triage | A+R | Re-triage resource-gated gap cluster | DONE | - |
 | 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | DONE | - |
 | 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | DONE | 1.6-fix-rune-passives, 1.6-gap-inventory-recount, 1.6-P-resource-gated-passive-re-triage |
-| 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | CURRENT | 1.6-P-resource-gated-passive-impl |
-| 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | BLOCKED | blocked on: 1.6-P-accumulating-resources-design |
+| 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | DONE | 1.6-P-resource-gated-passive-impl |
+| 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | CURRENT | 1.6-P-accumulating-resources-design |
 | 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | BLOCKED | blocked on: 1.6-P-accumulating-resources-impl |
 | 1.6-P-resource-gated-passive-integrity | A | Validate resource-gated passive references | BLOCKED | blocked on: 1.6-P-resource-gated-passive-data |
 | 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | TODO | 1.6-P-status-bound-effect-re-triage |
@@ -205,10 +205,20 @@ Death-save advantage remains descriptive until a check node exists.
   is a compile error.
 - Add focused on/off tests. No data migration.
 
-### 1.6-P-accumulating-resources-design [M]
-- Decide how accumulating resources represent held quantity: `soul_trinkets` starts at
-  `spent: 0`, representing a full set. Raising proficiency bonus must not grant free
-  trinkets.
+### 1.6-P-accumulating-resources-design [M] — decided
+An accumulating resource is represented by `ResourceTemplate.mode?: "depleting" |
+"accumulating"` (default `"depleting"`) and `initial?: Num` (accumulating only, default
+`0`). `ResourceInstance` gains optional `held?: number`; `spent` is ignored for accumulating
+resources. Its current value is `min(held ?? initial, max)`, preserving the held count when
+max rises and clamping reads when max falls. Types belong in `entities/`; `resourceCurrent`
+and `setResourceCurrent` branch on mode in `rules/character/resource-max` and
+`resource-spend`. Recharge rules apply `delta` / `reset` / `full` to `held`, and
+`applyResourceDelta` continues to support costs and gains through `setResourceCurrent`.
+Instances without `held` read as `initial`. `soul_trinkets` is the example: set
+`mode: "accumulating"`, `initial: 0`, and `recharge: []`; Death's Friend refill remains in
+the Missing trigger cluster. Integrity must reject a `spent` value on accumulating
+resources and reject `initial > max`. Do not reinterpret `spent`: `spent: 0` would
+incorrectly mean a full set for a collected resource.
 
 ### 1.6-P-accumulating-resources-impl [A]
 - Implement the representation chosen in the design row. Preserve held quantity when
