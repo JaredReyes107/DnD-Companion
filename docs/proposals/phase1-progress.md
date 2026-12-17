@@ -277,6 +277,7 @@ references in `registry-integrity`.
 | 2026-12-15 | Copilot | 1.6-P-resource-gated-passive-re-triage | `724c950` | Split the former resource-gated cluster into 39 resource-value passives and 20 fallback payers, and moved 13 recharge variants into the Missing trigger cluster. |
 | 2026-12-16 | Copilot | 1.6-P-status-bound-effect-re-triage | `094ad38` | Defined primary-capability ownership for status/roll/equipment overlaps; retained 73 status-bound hits with no double counting. |
 | 2026-12-16 | Copilot | 1.6-P-resource-gated-passive-impl | `5db708e` | Required resource resolvers in stat and advantage condition evaluation contexts and kept resource-gated on/off coverage green. |
+| 2026-12-17 | Copilot | 1.6-P-accumulating-resources-design | `0942df7` | Chose explicit held counts for accumulating resources; `soul_trinkets` starts at zero and held quantities remain stable as max changes. |
 
 ## 4. Open questions
 
