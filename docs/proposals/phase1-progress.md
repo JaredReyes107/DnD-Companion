@@ -71,7 +71,7 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-variable-cost-data | A | Migrate variable-cost example | BLOCKED | blocked on: 1.6-P-variable-cost-impl |
 | 1.6-P-variable-cost-integrity | A | Validate variable-cost references | BLOCKED | blocked on: 1.6-P-variable-cost-data |
 | 1.6-P-unlimited-uses-re-triage | A+R | Re-triage unlimited-uses gap cluster | DONE | none |
-| 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | TODO | 1.6-P-unlimited-uses-re-triage |
+| 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | DONE | 1.6-P-unlimited-uses-re-triage |
 | 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | BLOCKED | blocked on: 1.6-P-unlimited-uses-design |
 | 1.6-P-unlimited-uses-data | A | Migrate Rage level-20 example | BLOCKED | blocked on: 1.6-P-unlimited-uses-impl |
 | 1.6-P-unlimited-uses-integrity | A | Validate unlimited-use references | BLOCKED | blocked on: 1.6-P-unlimited-uses-data |
@@ -236,6 +236,16 @@ incorrectly mean a full set for a collected resource.
   from the other five hits; move those five to Other or Missing trigger and update counts.
 - Re-scope the unlimited-uses primitive rows to Rage only.
 
+### 1.6-P-unlimited-uses-design [M] — decided
+Represent an unbounded maximum with a new Expr node `{ type: "unbounded" }`, built with
+`E.unbounded()`. It evaluates to `Infinity` at runtime while the stored template remains
+JSON-safe. Put the Expr type in `entities/rules/expr` and add its evaluator branch in
+`evaluate-predicate`. Replace `Infinity` inside `E.table` steps; for example, Rage becomes
+`E.when(P.minClassLevel("barbarian", 20), E.unbounded(), E.table(...))`. Integrity must
+reject non-finite number literals in templates; check with a `JSON.stringify` round-trip,
+while allowing the JSON-safe unbounded Expr node. Guard `mul` and `clamp` against
+`0 * Infinity = NaN`.
+
 ### 1.6-P rows
 For remaining primitives, use a human design note specifying the name, type shape, location
 (entity/rule/data), what it replaces, and one example id to migrate. Implementations add the
@@ -278,6 +288,7 @@ references in `registry-integrity`.
 | 2026-12-16 | Copilot | 1.6-P-status-bound-effect-re-triage | `094ad38` | Defined primary-capability ownership for status/roll/equipment overlaps; retained 73 status-bound hits with no double counting. |
 | 2026-12-16 | Copilot | 1.6-P-resource-gated-passive-impl | `5db708e` | Required resource resolvers in stat and advantage condition evaluation contexts and kept resource-gated on/off coverage green. |
 | 2026-12-17 | Copilot | 1.6-P-accumulating-resources-design | `0942df7` | Chose explicit held counts for accumulating resources; `soul_trinkets` starts at zero and held quantities remain stable as max changes. |
+| 2026-12-17 | Copilot | 1.6-P-unlimited-uses-re-triage | `9a71e0a` | Kept Rage at level 20 as the only unlimited-use case; moved five rest/recovery/reuse trigger hits to Missing trigger. |
 
 ## 4. Open questions
 
