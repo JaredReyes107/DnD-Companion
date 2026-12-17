@@ -57,8 +57,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-gap-inventory-recount | A | Scope gap collector and recount inventory | DONE | - |
 | 1.6-P-resource-gated-passive-re-triage | A+R | Re-triage resource-gated gap cluster | DONE | - |
 | 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | DONE | - |
-| 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | CURRENT | 1.6-fix-rune-passives, 1.6-gap-inventory-recount, 1.6-P-resource-gated-passive-re-triage |
-| 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | BLOCKED | blocked on: 1.6-P-resource-gated-passive-impl |
+| 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | DONE | 1.6-fix-rune-passives, 1.6-gap-inventory-recount, 1.6-P-resource-gated-passive-re-triage |
+| 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | CURRENT | 1.6-P-resource-gated-passive-impl |
 | 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | BLOCKED | blocked on: 1.6-P-accumulating-resources-design |
 | 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | BLOCKED | blocked on: 1.6-P-accumulating-resources-impl |
 | 1.6-P-resource-gated-passive-integrity | A | Validate resource-gated passive references | BLOCKED | blocked on: 1.6-P-resource-gated-passive-data |
@@ -266,6 +266,7 @@ references in `registry-integrity`.
 | 2026-12-15 | Copilot | 1.6-gap-inventory-recount | `10aadaf` | Scoped the inventory collector to `src/core/data`, reran it deterministically, and updated the 711-hit recount with 711/711 category coverage. |
 | 2026-12-15 | Copilot | 1.6-P-resource-gated-passive-re-triage | `724c950` | Split the former resource-gated cluster into 39 resource-value passives and 20 fallback payers, and moved 13 recharge variants into the Missing trigger cluster. |
 | 2026-12-16 | Copilot | 1.6-P-status-bound-effect-re-triage | `094ad38` | Defined primary-capability ownership for status/roll/equipment overlaps; retained 73 status-bound hits with no double counting. |
+| 2026-12-16 | Copilot | 1.6-P-resource-gated-passive-impl | `5db708e` | Required resource resolvers in stat and advantage condition evaluation contexts and kept resource-gated on/off coverage green. |
 
 ## 4. Open questions
 
