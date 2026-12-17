@@ -14,8 +14,8 @@ The raw inventory contains **711** hits. Each hit appears in exactly one categor
 | Equipment dependency | 83 |
 | Summon/companion | 37 |
 | Roll-affecting rider | 82 |
-| Missing trigger | 110 |
-| Unlimited uses | 6 |
+| Missing trigger | 115 |
+| Unlimited uses | 1 |
 | Spell integration | 109 |
 | Other | 78 |
 | **Total** | **711** |
@@ -158,25 +158,27 @@ The primitive modifies, rerolls, replaces, resists, or responds to attack rolls,
 
 ### Missing trigger
 
-Count: 97
+Count: 102
 
 Examples:
 - `flurry_of_blows`
 - `sneak_attack`
 - `change_armor_model`
+- `experimental_elixir_fabricate`
+- `bard.song_of_rest`
+- `druid.dreams.hearth_of_moonlight_and_shadow`
 
 The primitive represents an event trigger or hook, including attack, damage, initiative, rest, turn, concentration, or action-log conditions.
 
 ### Unlimited uses
 
-Count: 6
+Count: 1
 
 Examples:
-- `experimental_elixir_fabricate`
-- `bard.song_of_rest`
-- `druid.dreams.hearth_of_moonlight_and_shadow`
+- `rage`
 
-The primitive controls rest-time recovery, reuse timing, duration, or an effect that has no fixed per-turn or per-rest charge count.
+Rage at barbarian level 20 is the only true unlimited-use case. The five other hits describe
+rest-time, recovery, or reuse triggers and are now classified under Missing trigger.
 
 ### Spell integration
 

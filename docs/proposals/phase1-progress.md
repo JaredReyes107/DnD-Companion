@@ -70,8 +70,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | BLOCKED | blocked on: 1.6-P-variable-cost-design |
 | 1.6-P-variable-cost-data | A | Migrate variable-cost example | BLOCKED | blocked on: 1.6-P-variable-cost-impl |
 | 1.6-P-variable-cost-integrity | A | Validate variable-cost references | BLOCKED | blocked on: 1.6-P-variable-cost-data |
-| 1.6-P-unlimited-uses-re-triage | A+R | Re-triage unlimited-uses gap cluster | TODO | none |
-| 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | BLOCKED | blocked on: 1.6-P-unlimited-uses-re-triage |
+| 1.6-P-unlimited-uses-re-triage | A+R | Re-triage unlimited-uses gap cluster | DONE | none |
+| 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | TODO | 1.6-P-unlimited-uses-re-triage |
 | 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | BLOCKED | blocked on: 1.6-P-unlimited-uses-design |
 | 1.6-P-unlimited-uses-data | A | Migrate Rage level-20 example | BLOCKED | blocked on: 1.6-P-unlimited-uses-impl |
 | 1.6-P-unlimited-uses-integrity | A | Validate unlimited-use references | BLOCKED | blocked on: 1.6-P-unlimited-uses-data |
