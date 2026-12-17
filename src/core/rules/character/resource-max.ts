@@ -10,13 +10,22 @@ import {
 } from "../overrides/active-overrides";
 import { resolveTemplateWith } from "../overrides/resolve-template";
 
-/** ExprContext plus the active overrides. Overrides are optional so pure callers/tests need none. */
-export type ResourceContext = ExprContext & { overrides?: OverrideContext };
+/** ExprContext plus the active overrides and a required resource resolver. */
+export type ResourceContext = ExprContext & {
+  resolveResource: (
+    resourceId: string,
+    field: "current" | "max",
+  ) => number | undefined;
+  overrides?: OverrideContext;
+};
 
 const NO_OVERRIDES: OverrideContext = { active: [] };
 
 /** Template after active overrides; undefined for unknown ids. */
-export function resolvedResource(id: string, ctx: ResourceContext) {
+export function resolvedResource(
+  id: string,
+  ctx: ExprContext & { overrides?: OverrideContext },
+) {
   if (!(id in getResourceRegistry())) return undefined;
   return resolveTemplateWith("resource", id, ctx.overrides ?? NO_OVERRIDES)
     .template;
@@ -41,7 +50,7 @@ export function resolveResourceMax(
 export function resourceMax(
   character: Character,
   id: string,
-  ctx: ResourceContext,
+  ctx: ExprContext & { overrides?: OverrideContext },
 ): number {
   const template = resolvedResource(id, ctx);
   return template ? resolveResourceMax(template, ctx) : 0;
@@ -64,7 +73,12 @@ export function createResourceContext(
   resolved: ResolvedBase,
   overrides?: OverrideContext,
 ): ResourceContext {
-  const ctx: ResourceContext = { character, resolved, overrides };
+  const ctx: ResourceContext = {
+    character,
+    resolved,
+    overrides,
+    resolveResource: () => undefined,
+  };
   const visiting = new Set<string>();
   ctx.resolveResource = (id, field) => {
     if (!character.resources[id]) return 0;

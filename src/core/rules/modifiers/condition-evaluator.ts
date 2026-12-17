@@ -4,7 +4,12 @@ import {
   isSatisfied,
 } from "@/core/rules/predicate/evaluate-predicate";
 
-export type EvaluationContext = PredicateContext;
+export type EvaluationContext = PredicateContext & {
+  resolveResource: (
+    resourceId: string,
+    field: "current" | "max",
+  ) => number | undefined;
+};
 
 export function evaluateCondition(
   condition: Condition | undefined,
