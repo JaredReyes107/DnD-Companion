@@ -40,6 +40,8 @@ export type ResourceTemplate = {
 
   grantors?: ResourceGrantor[];
 
+  mode?: "depleting" | "accumulating";
+  initial?: Num;
   max: Expr;
   min?: Expr; // default: { kind: "value", amount: 0 } if omitted
   recharge: Recharge;

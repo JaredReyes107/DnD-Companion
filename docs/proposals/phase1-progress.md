@@ -59,8 +59,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | DONE | - |
 | 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | DONE | 1.6-fix-rune-passives, 1.6-gap-inventory-recount, 1.6-P-resource-gated-passive-re-triage |
 | 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | DONE | 1.6-P-resource-gated-passive-impl |
-| 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | CURRENT | 1.6-P-accumulating-resources-design |
-| 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | BLOCKED | blocked on: 1.6-P-accumulating-resources-impl |
+| 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | DONE | 1.6-P-accumulating-resources-design |
+| 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | CURRENT | 1.6-P-accumulating-resources-impl |
 | 1.6-P-resource-gated-passive-integrity | A | Validate resource-gated passive references | BLOCKED | blocked on: 1.6-P-resource-gated-passive-data |
 | 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | TODO | 1.6-P-status-bound-effect-re-triage |
 | 1.6-P-status-bound-effect-impl | A | Implement status-bound effect primitive | BLOCKED | blocked on: 1.6-P-status-bound-effect-design |
@@ -290,6 +290,7 @@ references in `registry-integrity`.
 | 2026-12-17 | Copilot | 1.6-P-accumulating-resources-design | `0942df7` | Chose explicit held counts for accumulating resources; `soul_trinkets` starts at zero and held quantities remain stable as max changes. |
 | 2026-12-17 | Copilot | 1.6-P-unlimited-uses-re-triage | `9a71e0a` | Kept Rage at level 20 as the only unlimited-use case; moved five rest/recovery/reuse trigger hits to Missing trigger. |
 | 2026-12-17 | Copilot | 1.6-P-unlimited-uses-design | `d6ea57f` | Chose a JSON-safe `unbounded` Expr node that evaluates to `Infinity` at runtime for Rage at level 20. |
+| 2026-12-23 | Copilot | 1.6-P-accumulating-resources-impl | `f6636e4` | Implemented accumulating resources with held quantities, initial values, clamped reads, held-based deltas/recharge, and focused coverage. |
 
 ## 4. Open questions
 

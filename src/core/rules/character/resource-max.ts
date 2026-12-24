@@ -3,7 +3,11 @@ import { ResourceTemplate } from "@/core/entities/rules/resource-template";
 import { resolveBase } from "@/core/entities/rules/resolved-base";
 import type { ResolvedBase } from "@/core/entities/rules/resolved-base";
 import { getResourceRegistry } from "@/core/data/registries/resources.registry";
-import { ExprContext, evaluateExpr } from "../predicate/evaluate-predicate";
+import {
+  ExprContext,
+  evaluateExpr,
+  evalNum,
+} from "../predicate/evaluate-predicate";
 import {
   buildOverrideContext,
   OverrideContext,
@@ -64,7 +68,17 @@ export function resourceCurrent(
 ): number {
   const instance = character.resources[id];
   if (!instance) return 0;
-  return Math.max(0, resourceMax(character, id, ctx) - instance.spent);
+  const template = resolvedResource(id, ctx);
+  const max = resourceMax(character, id, ctx);
+  if (template?.mode === "accumulating") {
+    const initial =
+      template.initial === undefined
+        ? 0
+        : (evalNum(template.initial, ctx) ?? 0);
+    const held = instance.held ?? initial;
+    return Math.max(0, Math.min(held, max));
+  }
+  return Math.max(0, max - (instance.spent ?? 0));
 }
 
 /** Context with an injected resource resolver and cycle guard (a max referencing itself resolves to unknown). */
