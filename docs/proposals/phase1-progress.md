@@ -332,7 +332,6 @@ references in `registry-integrity`.
 | 2026-12-15 | Copilot | 1.6-P-resource-gated-passive-design | `0e3c65f` | Formalized the existing condition-based resource-gated passive; recorded Rune correction, inventory re-triage, accumulating-resource, and integrity follow-ups. |
 | 2026-12-15 | Copilot | 1.6-fix-rune-passives | `12a0e75` | Removed Rune Knight charge conditions from five passives and replaced Rune-specific charge-gating assertions with Rune data regression and homebrew fixtures. |
 | 2026-12-15 | Copilot | 1.6-gap-inventory-recount | `10aadaf` | Historical raw recount: 711 hits including one test hit. Its 711/711 category claim is superseded by the filtered, rule-based hit list. |
-| 2026-12-24 | Copilot | 1.6-gap-inventory-hit-list | `5b6b437` | Added the 710-record non-test hit list, ordered classification rules, and rule-derived inventory; verified source lines and first-match assignments, with 137 hits left unclassified. |
 | 2026-12-15 | Copilot | 1.6-P-resource-gated-passive-re-triage | `724c950` | Historical split: 39 resource-value passives, 20 fallback payers, 13 recharge variants. These counts are superseded by the hit list. |
 | 2026-12-16 | Copilot | 1.6-P-status-bound-effect-re-triage | `094ad38` | Defined primary-capability ownership for status/roll/equipment overlaps; retained 73 status-bound hits with no double counting. |
 | 2026-12-16 | Copilot | 1.6-P-resource-gated-passive-impl | `5db708e` | Required resource resolvers in stat and advantage condition evaluation contexts and kept resource-gated on/off coverage green. |
@@ -340,6 +339,8 @@ references in `registry-integrity`.
 | 2026-12-17 | Copilot | 1.6-P-unlimited-uses-re-triage | `9a71e0a` | Kept Rage at level 20 as the only unlimited-use case; moved five rest/recovery/reuse trigger hits to Missing trigger. |
 | 2026-12-17 | Copilot | 1.6-P-unlimited-uses-design | `d6ea57f` | Chose a JSON-safe `unbounded` Expr node that evaluates to `Infinity` at runtime for Rage at level 20. |
 | 2026-12-23 | Copilot | 1.6-P-accumulating-resources-impl | `f6636e4` | Implemented accumulating resources with held quantities, initial values, clamped reads, held-based deltas/recharge, and focused coverage. |
+| 2026-12-24 | Copilot | 1.6-gap-inventory-hit-list | `5b6b437` | Added the 710-record non-test hit list, ordered classification rules, and rule-derived inventory; verified source lines and first-match assignments, with 137 hits left unclassified. |
+| 2026-12-24 | Copilot | 1.6-P-variable-cost-re-triage | `47637e9` | Split all 20 rule-derived variable-cost hits into costOptions data-only, paid-parameter effect, and missing spell-level/target-information groups with a one-line reason per occurrence. |
 
 ## 4. Open questions
 
