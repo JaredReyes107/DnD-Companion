@@ -22,6 +22,7 @@ Out of scope: UI, new class data, homebrew CRUD.
 12. **Unblocking:** whenever a row is finished, re-evaluate every BLOCKED row. Change a BLOCKED row to TODO when its blocker is DONE.
 13. **Dependencies are explicit:** every non-DONE row must list its dependencies by row id (for example, `blocked on: 1.6-P-resource-gated-passive-impl`). Do not use prose dependency descriptions.
 14. **Single CURRENT:** the board must contain exactly one CURRENT row at all times. If more than one row qualifies, report the conflict and stop.
+15. **Phase 1 exit criteria:** every inventory hit is tagged `expressible`, `data only`, `needs items`, `needs spells`, `needs targets`, or `out of scope`; the required primitives are implemented with integrity tests; and the inventory is consistent, with no double-counted hits.
 
 Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]** human decision/authoring.
 
@@ -55,24 +56,26 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-resource-gated-passive-design | M | Formalize resource-gated passive design | DONE | - |
 | 1.6-fix-rune-passives | A | Correct Rune Knight passive charge conditions | DONE | - |
 | 1.6-gap-inventory-recount | A | Scope gap collector and recount inventory | DONE | - |
+| 1.6-gap-inventory-hit-list | A+R | Record source evidence and apply classification rules | DONE | 1.6-gap-inventory-recount |
 | 1.6-P-resource-gated-passive-re-triage | A+R | Re-triage resource-gated gap cluster | DONE | - |
-| 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | DONE | - |
+| 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | TODO | 1.6-gap-inventory-hit-list |
 | 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | DONE | 1.6-fix-rune-passives, 1.6-gap-inventory-recount, 1.6-P-resource-gated-passive-re-triage |
 | 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | DONE | 1.6-P-resource-gated-passive-impl |
 | 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | DONE | 1.6-P-accumulating-resources-design |
 | 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | CURRENT | 1.6-P-accumulating-resources-impl |
 | 1.6-P-resource-gated-passive-integrity | A | Validate resource-gated passive references | BLOCKED | blocked on: 1.6-P-resource-gated-passive-data |
-| 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | TODO | 1.6-P-status-bound-effect-re-triage |
+| 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | BLOCKED | blocked on: 1.6-P-status-bound-effect-re-triage |
 | 1.6-P-status-bound-effect-impl | A | Implement status-bound effect primitive | BLOCKED | blocked on: 1.6-P-status-bound-effect-design |
 | 1.6-P-status-bound-effect-data | A | Migrate status-bound effect example | BLOCKED | blocked on: 1.6-P-status-bound-effect-impl |
 | 1.6-P-status-bound-effect-integrity | A | Validate status-bound effect references | BLOCKED | blocked on: 1.6-P-status-bound-effect-data |
-| 1.6-P-variable-cost-design | M | Design variable-cost primitive | TODO | none |
+| 1.6-P-variable-cost-re-triage | A+R | Re-triage variable-cost hits | DONE | - |
+| 1.6-P-variable-cost-design | M | Design variable-cost primitive | TODO | 1.6-P-variable-cost-re-triage |
 | 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | BLOCKED | blocked on: 1.6-P-variable-cost-design |
 | 1.6-P-variable-cost-data | A | Migrate variable-cost example | BLOCKED | blocked on: 1.6-P-variable-cost-impl |
 | 1.6-P-variable-cost-integrity | A | Validate variable-cost references | BLOCKED | blocked on: 1.6-P-variable-cost-data |
 | 1.6-P-unlimited-uses-re-triage | A+R | Re-triage unlimited-uses gap cluster | DONE | none |
 | 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | DONE | 1.6-P-unlimited-uses-re-triage |
-| 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | BLOCKED | blocked on: 1.6-P-unlimited-uses-design |
+| 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | TODO | 1.6-P-unlimited-uses-design |
 | 1.6-P-unlimited-uses-data | A | Migrate Rage level-20 example | BLOCKED | blocked on: 1.6-P-unlimited-uses-impl |
 | 1.6-P-unlimited-uses-integrity | A | Validate unlimited-use references | BLOCKED | blocked on: 1.6-P-unlimited-uses-data |
 | 1.7 | A+R | Docs + exit gate | TODO | 1.6-P-resource-gated-passive-integrity, 1.6-P-status-bound-effect-integrity, 1.6-P-variable-cost-integrity, 1.6-P-unlimited-uses-integrity |
@@ -187,18 +190,63 @@ Death-save advantage remains descriptive until a check node exists.
 - List every changed test in the commit message.
 
 ### 1.6-gap-inventory-recount [A]
-- Restrict the gap collector to `src/core/data`, rerun it, and update the raw inventory and
-  category counts.
-- Confirm each raw hit belongs to exactly one category.
+- Rerun the collector and retain its raw output (711 lines, including the test hit). Derive
+  the curated non-test hit list separately. Historical aggregate cluster counts are
+  superseded by the hit list.
+
+### 1.6-gap-inventory-hit-list [A+R]
+- Exclude `*.test.ts` and `__tests__` hits from the 710-hit inventory.
+- Record only observed facts (`id`, `file`, `line`, `rawText`, and the collector `source`
+  pattern) before applying classification.
+- Apply the ordered rules in `docs/proposals/gap-classification-rules.md`; first match wins.
+  Store its cluster and `ruleId`; use `cluster: "unclassified"` and `ruleId: null` when no
+  rule matches. Do not force old aggregate counts or infer from IDs.
+- Keep hits distinct by `file:line`; report the unclassified count and sample for human review.
 
 ### 1.6-P-resource-gated-passive-re-triage [A+R]
-- Re-triage the 72 resource-gated hits into resource-value-gated passives, fallback payers
-  (migrate to `costOptions`, no primitive), and recharge variants (missing-trigger cluster).
-- Update `gap-inventory.md` cluster counts.
+- The historical 72-hit split (39 resource-value-gated, 20 fallback payer, 13 recharge
+  variants) is superseded by `gap-inventory-hits.json`. Retain the scope distinction:
+  resource-value passives, `costOptions` fallback payers, and recharge variants under Missing
+  trigger.
+- Derive future counts from the hit list, not the historical totals.
 
 ### 1.6-P-status-bound-effect-re-triage [A+R]
-- Re-triage the status-bound cluster before its design row, accounting for overlap with
-  Roll-affecting and Equipment.
+- Re-triage current hit-list rows labeled `Status-bound effect` before its design row,
+  accounting for overlap with Roll-affecting and Equipment. Do not use the historical count
+  of 73 as a target; the current rules label 144 hits for this re-triage.
+- Output mutually exclusive sub-buckets, each with a count and every hit ID:
+  (a) statuses and conditions already supported; (b) damage resistance or immunity;
+  (c) condition immunity; (d) marks or targets; (e) new expiry triggers; (f) other.
+- Assign each hit once; identify occurrences by the `file` and `line` in
+  `gap-inventory-hits.json`.
+
+### 1.6-P-variable-cost-re-triage [A+R]
+- Re-triaged all current `Variable cost` hits using `gap-inventory-hits.json`; the current
+  rule output is 20 hits. Recompute from the hit list rather than treating 20 as a target.
+- **(a) Expressible today with `costOptions` (data only; 2 hits):**
+  - `experimental_elixir_create` (`src/core/data/actions/by-subclass/artificer/alchemist-actions.ts:32`) — any spell slot can be selected as the payer; the selected level does not feed the effect.
+  - `steel_defender_revive` (`src/core/data/actions/by-subclass/artificer/battle-smith-actions.ts:25`) — any spell slot can be selected as the payer; the selected level does not feed the effect.
+- **(b) Needs the paid parameter to feed effects (14 hits):**
+  - `invocation_eldritch_smite` (`src/core/data/actions/by-class/eldritch-invocations-actions.ts:347`) — the chosen slot level scales the smite effect.
+  - `arcane_recovery` (`src/core/data/actions/by-class/wizard-actions.ts:52`) — the chosen conversion amount must feed the slot-recovery effect.
+  - `balm_of_the_summer_court` (`src/core/data/actions/by-subclass/druid/dreams-actions.ts:10`) — the chosen number of dice determines the healing effect.
+  - `combat_wild_shape_heal` (`src/core/data/actions/by-subclass/druid/moon-actions.ts:23`) — the chosen slot level scales healing.
+  - `combat_wild_shape_heal` (`src/core/data/actions/by-subclass/druid/moon-actions.ts:24`) — the chosen slot must be passed to the payment effect.
+  - `elemental_attunement` (`src/core/data/actions/by-subclass/monk/four-elements-actions.ts:13`) — chosen ki expenditure/upcast amount must feed the effect.
+  - `water_whip` (`src/core/data/actions/by-subclass/monk/four-elements-actions.ts:235`) — chosen ki expenditure scales damage.
+  - `sharpen_the_blade` (`src/core/data/actions/by-subclass/monk/kensei-actions.ts:38`) — chosen ki expenditure scales the weapon bonus.
+  - `searing_arc_strike` (`src/core/data/actions/by-subclass/monk/sun-soul-actions.ts:27`) — chosen ki expenditure scales the upcast effect.
+  - `searing_sunburst` (`src/core/data/actions/by-subclass/monk/sun-soul-actions.ts:35`) — chosen ki expenditure scales the upcast effect.
+  - `revelation_in_flesh` (`src/core/data/actions/by-subclass/sorcerer/aberrant-mind-actions.ts:25`) — chosen sorcery-point amount controls the effect.
+  - `bastion_of_law` (`src/core/data/actions/by-subclass/sorcerer/clockwork-soul-actions.ts:28`) — chosen sorcery-point amount controls damage reduction.
+  - `healing_light` (`src/core/data/actions/by-subclass/warlock/celestial-actions.ts:14`) — chosen resource amount controls healing.
+  - `song_of_defense` (`src/core/data/actions/by-subclass/wizard/bladesinging-actions.ts:30`) — chosen slot level controls damage reduction.
+- **(c) Needs spell-level or target information not available yet (4 hits):**
+  - `metamagic_twinned_spell` (`src/core/data/actions/by-class/sorcerer-metamagic-actions.ts:86`) — the action needs the cast spell's level to price the cost.
+  - `metamagic_twinned_spell` (`src/core/data/rules/options/sorcerer-options.ts:53`) — the option data needs the cast spell's level to price the cost.
+  - `metamagic_twinned_spell` (`src/core/data/rules/options/sorcerer-options.ts:54`) — the option data's second cost note also depends on the cast spell's level.
+  - `psionic_sorcery` (`src/core/data/actions/by-subclass/sorcerer/aberrant-mind-actions.ts:17`) — the cost equals the cast spell's level, which is not supplied to the action.
+- The hit occurrences are distinct by `file` and `line`; repeated IDs above are intentional.
 
 ### 1.6-P-resource-gated-passive-impl [A]
 - Require `resolveResource` in stat and advantage condition evaluation contexts so omission
@@ -283,8 +331,9 @@ references in `registry-integrity`.
 | 2026-12-14 | Copilot | 1.6a | `ec67084` | Added optional full/partial/descriptive modeling metadata to `FeatureTemplate` and focused partial/descriptive listing coverage. |
 | 2026-12-15 | Copilot | 1.6-P-resource-gated-passive-design | `0e3c65f` | Formalized the existing condition-based resource-gated passive; recorded Rune correction, inventory re-triage, accumulating-resource, and integrity follow-ups. |
 | 2026-12-15 | Copilot | 1.6-fix-rune-passives | `12a0e75` | Removed Rune Knight charge conditions from five passives and replaced Rune-specific charge-gating assertions with Rune data regression and homebrew fixtures. |
-| 2026-12-15 | Copilot | 1.6-gap-inventory-recount | `10aadaf` | Scoped the inventory collector to `src/core/data`, reran it deterministically, and updated the 711-hit recount with 711/711 category coverage. |
-| 2026-12-15 | Copilot | 1.6-P-resource-gated-passive-re-triage | `724c950` | Split the former resource-gated cluster into 39 resource-value passives and 20 fallback payers, and moved 13 recharge variants into the Missing trigger cluster. |
+| 2026-12-15 | Copilot | 1.6-gap-inventory-recount | `10aadaf` | Historical raw recount: 711 hits including one test hit. Its 711/711 category claim is superseded by the filtered, rule-based hit list. |
+| 2026-12-24 | Copilot | 1.6-gap-inventory-hit-list | `5b6b437` | Added the 710-record non-test hit list, ordered classification rules, and rule-derived inventory; verified source lines and first-match assignments, with 137 hits left unclassified. |
+| 2026-12-15 | Copilot | 1.6-P-resource-gated-passive-re-triage | `724c950` | Historical split: 39 resource-value passives, 20 fallback payers, 13 recharge variants. These counts are superseded by the hit list. |
 | 2026-12-16 | Copilot | 1.6-P-status-bound-effect-re-triage | `094ad38` | Defined primary-capability ownership for status/roll/equipment overlaps; retained 73 status-bound hits with no double counting. |
 | 2026-12-16 | Copilot | 1.6-P-resource-gated-passive-impl | `5db708e` | Required resource resolvers in stat and advantage condition evaluation contexts and kept resource-gated on/off coverage green. |
 | 2026-12-17 | Copilot | 1.6-P-accumulating-resources-design | `0942df7` | Chose explicit held counts for accumulating resources; `soul_trinkets` starts at zero and held quantities remain stable as max changes. |
@@ -317,18 +366,35 @@ Human-answered:
 - Rune Knight passive charge conditions are incorrect: RAW passives persist while the
   inscribed object is worn or carried, even at 0 charges. Correct the data, not the engine;
   equipment gating is deferred to the items phase.
-- The "Unlimited uses" cluster (6) is mislabeled: only Rage at level 20 is a real case;
-  the other five need re-triage into Other or Missing trigger.
-- The gap collector matches outside `src/core/data` (including
-  `feature-collision-detector.test`); restrict its glob and rerun before updating inventory
-  counts.
-- Verify every raw hit belongs to exactly one cluster; examples such as
-  `invocation_armor_of_shadows` currently appear in multiple clusters.
-- The Status-bound cluster (73) overlaps heavily with Roll-affecting and Equipment; re-triage
-  it before its design row.
+- The earlier "Unlimited uses" total of 6 is superseded by the rule-based hit list. The
+  current rules identify the Rage hit; other matches are classified by their raw text or
+  remain unclassified.
+- The collector includes `feature-collision-detector.test` under `src/core/data/__tests__`.
+  The documentation-only recount excludes that one test hit; the collector script and raw
+  output remain unchanged.
+- The initial 708-hit inventory gained three Rune Knight equipment-gating notes in the later
+  raw recount, producing 711 hits. The 711 includes one test-source hit, so the current
+  non-test inventory is 710. The legacy Equipment prose moved from 80 to 83 with those notes;
+  the current rule result is 77. The three added occurrences are in `gap-inventory-hits.json`.
+- Rule-based counts are computed from the 710 hit records, not from earlier aggregate totals.
+  The current rule table leaves 137 hits unclassified. The largest unclassified file groups
+  are `src/core/data/classes/Druid.ts` (16), `src/core/data/rules/options/warlock-options.ts`
+  (16), and `src/core/data/classes/Bard.ts` (14); exact samples are listed in
+  `gap-inventory.md`.
+- Repeated owner IDs can represent distinct hits at separate source locations. Count those
+  occurrences separately by `(file, line)` and assign each occurrence to exactly one cluster;
+  do not count one occurrence in multiple clusters.
+- The historical Status-bound total (73) is superseded by the rule-based hit list. Re-triage
+  its current hits before the design row, accounting for overlap with Roll-affecting and
+  Equipment.
 - Fallback payers ("spend a charge or a slot") belong to `costOptions`; initiative-triggered
   recharge belongs to Missing trigger; equipment-gated passives belong to the items phase.
 - Board repair: reconciled the status board and Session Log against git history, restored
   explicit row-id dependencies for every non-DONE row, re-evaluated BLOCKED dependencies after the three
   resource-gated predecessors were confirmed DONE, moved `1.6-P-status-bound-effect-design`
   back to TODO, and selected `1.6-P-resource-gated-passive-impl` as the sole CURRENT row.
+- Current board check: re-evaluated BLOCKED rows after adding the variable-cost re-triage
+  prerequisite. `1.6-P-unlimited-uses-impl` is now TODO because its design dependency is DONE.
+  The status-bound re-triage row is TODO on the completed hit-list row, so its design row is
+  BLOCKED; the variable-cost design row is TODO because its re-triage is DONE. Exactly one
+  CURRENT row remains: `1.6-P-resource-gated-passive-data` [A].
