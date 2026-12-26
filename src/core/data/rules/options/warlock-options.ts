@@ -1,4 +1,5 @@
 import { OptionTemplate } from "@/core/entities/rules/option-template";
+import { P } from "@/core/entities/rules/predicate/predicate";
 
 const PACT_BOONS: Record<string, OptionTemplate> = {
   pact_of_the_blade: {
@@ -270,7 +271,10 @@ const INVOCATIONS: Record<string, OptionTemplate> = {
     id: "invocation_voice_of_the_chain_master",
     poolIds: ["eldritch_invocations"],
     tags: ["invocation", "utility", "passive"],
-    // TODO: Requirement Option: Pact of the Chain.
+    eligibility: P.all({
+      type: "optionSelected",
+      optionId: "pact_of_the_chain",
+    }),
     grants: [],
   },
   invocation_whispers_of_the_grave: {
@@ -293,7 +297,10 @@ const INVOCATIONS: Record<string, OptionTemplate> = {
     id: "invocation_aspect_of_the_moon",
     poolIds: ["eldritch_invocations"],
     tags: ["invocation", "utility"],
-    // TODO: Requirement Option: Pact of the Tome.
+    eligibility: P.all({
+      type: "optionSelected",
+      optionId: "pact_of_the_tome",
+    }),
     grants: [],
   },
   invocation_cloak_of_flies: {
@@ -310,11 +317,14 @@ const INVOCATIONS: Record<string, OptionTemplate> = {
     id: "invocation_eldritch_smite",
     poolIds: ["eldritch_invocations"],
     tags: ["invocation", "combat", "damage"],
+    eligibility: P.all(
+      { type: "optionSelected", optionId: "pact_of_the_blade" },
+      P.minClassLevel("warlock", 5),
+    ),
     grants: [
       { type: "action", id: "invocation_eldritch_smite" },
       { type: "resource", id: "invocation_eldritch_smite" },
     ],
-    // TODO: Requirement Option: Pact of the Blade + Warlock Lv. 5.
   },
   invocation_ghostly_gaze: {
     id: "invocation_ghostly_gaze",
@@ -339,7 +349,10 @@ const INVOCATIONS: Record<string, OptionTemplate> = {
     id: "invocation_gift_of_the_ever_living_ones",
     poolIds: ["eldritch_invocations"],
     tags: ["invocation", "healing"],
-    // TODO: Requirement Option: Pact of the Chain.
+    eligibility: P.all({
+      type: "optionSelected",
+      optionId: "pact_of_the_chain",
+    }),
     grants: [],
   },
   invocation_grasp_of_hadar: {
@@ -417,11 +430,14 @@ const INVOCATIONS: Record<string, OptionTemplate> = {
     id: "invocation_bond_of_the_talisman",
     poolIds: ["eldritch_invocations"],
     tags: ["invocation", "movement", "utility"],
+    eligibility: P.all(
+      { type: "optionSelected", optionId: "pact_of_the_talisman" },
+      P.minClassLevel("warlock", 12),
+    ),
     grants: [
       { type: "action", id: "invocation_bond_of_the_talisman" },
       { type: "resource", id: "invocation_bond_of_the_talisman" },
     ],
-    // TODO: Requirement Option: Pact of the Talisman + Warlock Lv. 12.
   },
   invocation_eldritch_mind: {
     id: "invocation_eldritch_mind",
@@ -434,18 +450,25 @@ const INVOCATIONS: Record<string, OptionTemplate> = {
     id: "invocation_far_scribe",
     poolIds: ["eldritch_invocations"],
     tags: ["invocation", "spells", "utility"],
+    eligibility: P.all(
+      { type: "optionSelected", optionId: "pact_of_the_tome" },
+      P.minClassLevel("warlock", 5),
+    ),
     grants: [
       { type: "action", id: "invocation_far_scribe_inscribe" },
       { type: "action", id: "invocation_far_scribe_send" },
       { type: "action", id: "invocation_far_scribe_erase" },
       { type: "resource", id: "invocation_far_scribe" },
     ],
-    // TODO: Requirement Option: Pact of the Tome + Warlock Lv. 5.
   },
   invocation_gift_of_the_protectors: {
     id: "invocation_gift_of_the_protectors",
     poolIds: ["eldritch_invocations"],
     tags: ["invocation", "defense", "utility"],
+    eligibility: P.all(
+      { type: "optionSelected", optionId: "pact_of_the_tome" },
+      P.minClassLevel("warlock", 9),
+    ),
     grants: [
       { type: "action", id: "invocation_gift_of_the_protectors_inscribe" },
       { type: "action", id: "invocation_gift_of_the_protectors_trigger" },
@@ -453,7 +476,6 @@ const INVOCATIONS: Record<string, OptionTemplate> = {
       { type: "resource", id: "invocation_gift_of_the_protectors" },
       { type: "resource", id: "invocation_gift_of_the_protectors_trigger" },
     ],
-    // TODO: Requirement Option: Pact of the Tome + Warlock Lv. 9.
   },
   invocation_investment_of_the_chain_master: {
     id: "invocation_investment_of_the_chain_master",
@@ -476,7 +498,10 @@ const INVOCATIONS: Record<string, OptionTemplate> = {
     id: "invocation_protection_of_the_talisman",
     poolIds: ["eldritch_invocations"],
     tags: ["invocation", "defense"],
-    // TODO: Requirement Option: Pact of the Talisman + warlock 7.
+    eligibility: P.all(
+      { type: "optionSelected", optionId: "pact_of_the_talisman" },
+      P.minClassLevel("warlock", 7),
+    ),
     grants: [
       {
         type: "action",
@@ -492,7 +517,10 @@ const INVOCATIONS: Record<string, OptionTemplate> = {
     id: "invocation_rebuke_of_the_talisman",
     poolIds: ["eldritch_invocations"],
     tags: ["invocation", "combat", "reaction", "damage"],
-    // TODO: Requirement Option: Pact of the Talisman + warlock 3.
+    eligibility: P.all(
+      { type: "optionSelected", optionId: "pact_of_the_talisman" },
+      P.minClassLevel("warlock", 3),
+    ),
     // TODO: Self vs Other. when the WEARER (not you) is hit.
     grants: [{ type: "action", id: "invocation_rebuke_of_the_talisman" }],
   },
