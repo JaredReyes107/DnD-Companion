@@ -17,6 +17,8 @@ export type SpellcastingStatKey = "attackModifier" | "saveDC";
 export type StatModel =
   | { type: "ability"; ability: Ability }
   | { type: "check"; nodeId: string }
+  | { type: "movement"; mode: string }
+  | { type: "sense"; sense: string }
   | { type: "spellcasting"; sourceId: string; key: SpellcastingStatKey }
   | {
       type: "spellcastingByAbility";

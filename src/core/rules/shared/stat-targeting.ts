@@ -55,6 +55,10 @@ export function serializeStatModel(statModel: StatModel): string {
       return `ability:${statModel.ability}`;
     case "check":
       return `check:${statModel.nodeId}`;
+    case "movement":
+      return `movement:${statModel.mode}`;
+    case "sense":
+      return `sense:${statModel.sense}`;
     case "spellcasting":
       return `spellcasting:${statModel.sourceId}:${statModel.key}`;
     case "spellcastingByAbility":

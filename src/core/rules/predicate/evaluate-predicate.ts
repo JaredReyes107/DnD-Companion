@@ -20,7 +20,7 @@ export interface ExprContext {
   /** The check node being resolved (Fire Rune, Jack of All Trades). */
   targetNodeId?: string;
   /** Absent inside stat resolution: `stat` leaves become unknown. */
-  resolveStat?: (stat: StatModel) => number;
+  resolveStat?: (stat: StatModel) => number | undefined;
   /** Absent outside resource-aware contexts: `resource` leaves become unknown. */
   resolveResource?: (
     resourceId: string,

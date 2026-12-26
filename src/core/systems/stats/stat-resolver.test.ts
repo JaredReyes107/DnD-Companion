@@ -5,6 +5,10 @@ import {
 } from "../../entities/modifiers/Modifier";
 import { P } from "@/core/entities/rules/predicate/predicate";
 import { Character } from "../../entities/character/Character";
+import {
+  matchesStatTarget,
+  serializeStatModel,
+} from "@/core/rules/shared/stat-targeting";
 
 const withHp = (currentHP: number) => ({
   character: {
@@ -29,6 +33,19 @@ function mod(
 }
 
 describe("StatResolver", () => {
+  it("serializes and matches movement and sense stat models exactly", () => {
+    const fly = { type: "movement" as const, mode: "fly" };
+    const darkvision = { type: "sense" as const, sense: "darkvision" };
+
+    expect(serializeStatModel(fly)).toBe("movement:fly");
+    expect(serializeStatModel(darkvision)).toBe("sense:darkvision");
+    expect(matchesStatTarget(fly, fly, {})).toBe(true);
+    expect(matchesStatTarget(darkvision, darkvision, {})).toBe(true);
+    expect(matchesStatTarget(fly, { type: "movement", mode: "swim" }, {})).toBe(
+      false,
+    );
+  });
+
   it("should return base value when no modifiers exist", () => {
     const result = resolveStat("ac", 10, [], none);
     expect(result.finalValue).toBe(10);

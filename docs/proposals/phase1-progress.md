@@ -64,8 +64,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-hp-effect-impl | A | Implement healing/temp HP action effects | DONE | 1.6-P-hp-effect-design |
 | 1.6-P-hp-effect-data | A | Migrate Wholeness of Body | DONE | 1.6-P-hp-effect-impl |
 | 1.6-P-hp-effect-integrity | A | Validate healing/temp HP effects | DONE | 1.6-P-hp-effect-data |
-| 1.6-P-movement-senses-impl | A | Implement movement and senses stats | CURRENT | 1.6-P-movement-senses-design |
-| 1.6-P-movement-senses-data | A | Migrate Eagle flight and Stone Rune darkvision | BLOCKED | blocked on: 1.6-P-movement-senses-impl |
+| 1.6-P-movement-senses-impl | A | Implement movement and senses stats | DONE | 1.6-P-movement-senses-design |
+| 1.6-P-movement-senses-data | A | Migrate Eagle flight and Stone Rune darkvision | CURRENT | 1.6-P-movement-senses-impl |
 | 1.6-P-movement-senses-integrity | A | Validate movement and senses references | BLOCKED | blocked on: 1.6-P-movement-senses-data |
 | 1.6-fix-action-requires | A | Enforce action requires predicates | TODO | - |
 | 1.6-data-option-prerequisites | A+R | Author option prerequisite requirements | TODO | - |
