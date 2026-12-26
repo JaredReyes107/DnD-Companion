@@ -22,7 +22,7 @@ Out of scope: UI, new class data, homebrew CRUD.
 12. **Unblocking:** whenever a row is finished, re-evaluate every BLOCKED row. Change a BLOCKED row to TODO when its blocker is DONE.
 13. **Dependencies are explicit:** every non-DONE row must list its dependencies by row id (for example, `blocked on: 1.6-P-resource-gated-passive-impl`). Do not use prose dependency descriptions.
 14. **Single CURRENT:** the board must contain exactly one CURRENT row at all times. If more than one row qualifies, report the conflict and stop.
-15. **Phase 1 exit criteria:** every inventory hit is tagged `expressible`, `data only`, `needs items`, `needs spells`, `needs targets`, or `out of scope`; the required primitives are implemented with integrity tests; and the inventory is consistent, with no double-counted hits.
+15. **Phase 1 exit criteria:** close Phase 1 with exactly these primitive decisions: accumulating resources, unbounded uses, variable-cost parameter scope, defenses and status timing triggers, HP effects, and movement/senses. Implement each with integrity tests and keep the inventory consistent without double-counted hits. Newly discovered gaps go in section 7; do not open new Phase 1 design rows.
 
 Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff, **[M]** human decision/authoring.
 
@@ -59,8 +59,11 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-gap-inventory-hit-list | A+R | Record source evidence and apply classification rules | DONE | 1.6-gap-inventory-recount |
 | 1.6-P-resource-gated-passive-re-triage | A+R | Re-triage resource-gated gap cluster | DONE | - |
 | 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | DONE | 1.6-gap-inventory-hit-list |
-| 1.6-P-hp-effect-design | M | Design healing/temp HP effect primitive | CURRENT | 1.6-gap-inventory-hit-list, 1.6-P-status-bound-effect-re-triage |
-| 1.6-P-movement-senses-design | M | Design movement modes and senses primitives | TODO | 1.6-gap-inventory-hit-list |
+| 1.6-P-hp-effect-design | M | Design healing/temp HP effect primitive | DONE | 1.6-gap-inventory-hit-list, 1.6-P-status-bound-effect-re-triage |
+| 1.6-P-movement-senses-design | M | Design movement modes and senses primitives | CURRENT | 1.6-gap-inventory-hit-list |
+| 1.6-P-hp-effect-impl | A | Implement healing/temp HP action effects | TODO | 1.6-P-hp-effect-design |
+| 1.6-P-hp-effect-data | A | Migrate Wholeness of Body | BLOCKED | blocked on: 1.6-P-hp-effect-impl |
+| 1.6-P-hp-effect-integrity | A | Validate healing/temp HP effects | BLOCKED | blocked on: 1.6-P-hp-effect-data |
 | 1.6-data-option-prerequisites | A+R | Author option prerequisite requirements | TODO | - |
 | 1.6-data-ranger-primaryabilities | A | Populate Ranger primary abilities | TODO | - |
 | 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | DONE | 1.6-fix-rune-passives, 1.6-gap-inventory-recount, 1.6-P-resource-gated-passive-re-triage |
@@ -225,9 +228,23 @@ Death-save advantage remains descriptive until a check node exists.
   `gap-inventory-hits.json`.
 
 ### 1.6-P-hp-effect-design [M]
-- Decide the effect representation for the 22 Healing/temp HP hits. Specify the name and
-  type shape, location, replacement behavior, and one example hit to migrate.
-- Stop for human input before implementation or data authoring.
+- Add `ActionEffect` variants `{ type: "heal"; amount: Num }` and
+  `{ type: "gainTempHp"; amount: Num }`, both extending `EffectBase` and therefore
+  accepting an optional key. They affect the owner only; author only self-only actions in
+  this phase. Targeting another creature (including Lay on Hands, Preserve Life, and
+  Inspiring Smite) is deferred to the UI phase; keep heals on others as unmodeled reminders.
+- Model only deterministic `Num` amounts. Rolled amounts (including spell dice, hit dice,
+  and 2d8 + level) remain manual through existing HP controls; the engine does not roll.
+- Healing clamps to max HP, never blocks execution, and reuses `receiveHealing`, including
+  its death-save reset when healing applies at 0 HP. `gainTempHp` uses the maximum of
+  current temp HP and the new amount; temp HP do not stack. Rename the manual setter to
+  `setTempHp` and retain it for the manual modal.
+- Add `E.hp(field)` and resolve its maximum-HP field from resolved max HP, not stored
+  `currentMaximumHP`; verify the max-HP resolution path and wire the leaf to its result.
+- Migrate only `wholeness_of_body` as the example. Do not migrate `unearthly_recovery`
+  until `requires` is enforced.
+- Follow-up rows cover implementation/tests (clamp, max-not-stack, 0-HP reset), the
+  Wholeness of Body data migration, and finite-number / other-target integrity checks.
 
 ### 1.6-P-movement-senses-design [M]
 - Decide the effect representations for Movement modes and Senses. Specify names and type
@@ -365,6 +382,7 @@ references in `registry-integrity`.
 | 2026-12-25 | Copilot | 1.6-gap-inventory-hit-list | `a45449b` | Merged consecutive comments into 634 non-test hits, applied ordered text/ID rules, and tagged 8 unmatched occurrences deferred. |
 | 2026-12-25 | Copilot | 1.6-P-resource-gated-passive-re-triage | `a45449b` | Recomputed the merged inventory split: 0 resource-value passives, 22 fallback payers, and 8 recharge variants. |
 | 2026-12-25 | Copilot | 1.6-P-status-bound-effect-re-triage | `a45449b` | Triaged 125 status-bound hits into six exclusive buckets with every hit ID and location. |
+| 2026-12-26 | Copilot | 1.6-P-hp-effect-design | `ae66e65` | Chose owner-only deterministic healing/temp HP effects, resolved max HP expressions, and Wholeness of Body as the sole example. |
 
 ## 4. Open questions
 
