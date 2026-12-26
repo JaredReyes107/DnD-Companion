@@ -236,7 +236,9 @@ function resolveAllStats(
     context: StatTargetContext = {},
   ) => {
     const id = serializeStatModel(model);
+    const targetTier = getStatTier(model);
     const resolveDependency = (dependency: StatModel) => {
+      if (getStatTier(dependency) >= targetTier) return undefined;
       const resolved = stats.get(serializeStatModel(dependency));
       return resolved?.finalValue;
     };

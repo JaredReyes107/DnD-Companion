@@ -149,6 +149,54 @@ it("effect keys are unique within each action", () => {
   expect(bad).toEqual([]);
 });
 
+describe("movement and sense references", () => {
+  const hasNonFiniteNumber = (value: unknown): boolean => {
+    if (typeof value === "number") return !Number.isFinite(value);
+    if (Array.isArray(value))
+      return value.some((entry) => hasNonFiniteNumber(entry));
+    if (value && typeof value === "object") {
+      return Object.values(value).some((entry) => hasNonFiniteNumber(entry));
+    }
+    return false;
+  };
+
+  it("movement and sense targets are named and have finite values", () => {
+    const bad = Object.entries(getModifierRegistry()).flatMap(
+      ([id, modifier]) => {
+        if (modifier.statModel.type === "movement") {
+          if (
+            !modifier.statModel.mode.trim() ||
+            hasNonFiniteNumber(modifier.value)
+          )
+            return [id];
+        }
+        if (modifier.statModel.type === "sense") {
+          if (
+            !modifier.statModel.sense.trim() ||
+            hasNonFiniteNumber(modifier.value)
+          )
+            return [id];
+        }
+        return [];
+      },
+    );
+
+    expect(bad).toEqual([]);
+  });
+
+  it("Eagle flight and Stone Rune darkvision use the migrated targets", () => {
+    const modifiers = getModifierRegistry();
+    expect(modifiers.attunement_eagle_fly).toMatchObject({
+      statModel: { type: "movement", mode: "fly" },
+      sourceId: "attunement_eagle",
+    });
+    expect(modifiers.stone_rune_darkvision).toMatchObject({
+      statModel: { type: "sense", sense: "darkvision" },
+      sourceId: "stone_rune",
+    });
+  });
+});
+
 describe("healing and temporary HP effects", () => {
   const hasFiniteNumbers = (value: unknown): boolean => {
     if (typeof value === "number") return Number.isFinite(value);

@@ -1,4 +1,4 @@
-import { resolveStat } from "./stat-resolver";
+import { resolveInCombat, resolveStat } from "./stat-resolver";
 import {
   ModifierInstance,
   ModifierType,
@@ -71,6 +71,74 @@ describe("StatResolver", () => {
     expect(matchesStatTarget(fly, { type: "movement", mode: "swim" }, {})).toBe(
       false,
     );
+  });
+
+  it("resolves open movement targets independently and defaults them to zero", () => {
+    const character = {
+      id: "tier-test",
+      baseAbilityScores: {
+        STR: 10,
+        DEX: 10,
+        CON: 10,
+        INT: 10,
+        WIS: 10,
+        CHA: 10,
+      },
+      baseMaximumHP: 10,
+      baseSpeed: 30,
+      hitPoints: { currentHP: 10, currentMaximumHP: 10, temporalHP: 0 },
+      classes: { order: [], byId: {} },
+      checks: {
+        proficiencies: new Set<string>(),
+        derivedProficiencies: new Set<string>(),
+        abilityOverrides: {},
+        advantageStackingRule: "raw",
+        passiveAdvantageInstances: {},
+      },
+      languages: {},
+      resources: {},
+      statModifiers: {},
+      featureChoices: {},
+      combatState: {
+        runtimeModifiers: {
+          swim: {
+            modifier: mod({
+              id: "swim",
+              statModel: { type: "movement", mode: "swim" },
+              type: ModifierType.SET,
+              value: 20,
+            }),
+          },
+          fly: {
+            modifier: mod({
+              id: "fly",
+              statModel: { type: "movement", mode: "fly" },
+              type: ModifierType.SET,
+              value: 0,
+              templateId: "fly-template",
+            }),
+          },
+          flyDependsOnSwim: {
+            modifier: mod({
+              id: "flyDependsOnSwim",
+              statModel: { type: "movement", mode: "fly" },
+              type: ModifierType.ADDITIVE,
+              value: 5,
+            }),
+          },
+        },
+      },
+    } as unknown as Character;
+
+    const combatState = character.combatState!;
+    const resolved = resolveInCombat(character, {
+      id: "encounter",
+      currentRound: 1,
+      currentTurnIndex: 0,
+      participants: { [character.id]: combatState },
+    });
+
+    expect(resolved.stats.get("movement:fly")?.finalValue).toBe(5);
   });
 
   it("should return base value when no modifiers exist", () => {
