@@ -40,6 +40,11 @@ import {
   isSatisfied,
 } from "@/core/rules/predicate/evaluate-predicate";
 import { Num } from "@/core/entities/rules/expr/expr";
+import { StatModel } from "@/core/entities/rules/stats.types";
+import {
+  receiveHealing,
+  setTempHp,
+} from "@/core/rules/combat/damage-and-healing";
 
 /** undefined = no duration given; null = given but unresolvable. */
 function resolveRounds(
@@ -49,6 +54,13 @@ function resolveRounds(
   if (n === undefined) return undefined;
   const v = evalNum(n, ctx);
   return v === undefined ? null : Math.max(0, Math.floor(v));
+}
+
+function buildActionEffectContext(character: Character): ResourceContext {
+  return {
+    ...buildResourceContext(character),
+    resolveStat: (stat: StatModel) => resolveStatValue(character, stat),
+  };
 }
 
 export function applyRuntimeModifier(
@@ -193,6 +205,27 @@ export function executeAction(
           effect.resourceId,
           Math.trunc(amount),
           rc(),
+        );
+        break;
+      }
+      case "heal": {
+        const amount = evalNum(
+          effect.amount,
+          buildActionEffectContext(updatedCharacter),
+        );
+        if (amount === undefined) break;
+        updatedCharacter = receiveHealing(amount, updatedCharacter);
+        break;
+      }
+      case "gainTempHp": {
+        const amount = evalNum(
+          effect.amount,
+          buildActionEffectContext(updatedCharacter),
+        );
+        if (amount === undefined) break;
+        updatedCharacter = setTempHp(
+          Math.max(updatedCharacter.hitPoints.temporalHP, amount),
+          updatedCharacter,
         );
         break;
       }

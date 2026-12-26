@@ -34,15 +34,15 @@ export function takeDamage(
   };
 }
 
-export function gainTempHp(
-  tempHpGained: number,
+export function setTempHp(
+  tempHpValue: number,
   character: Character,
 ): Character {
   return {
     ...character,
     hitPoints: {
       ...character.hitPoints,
-      temporalHP: tempHpGained,
+      temporalHP: tempHpValue,
     },
   };
 }

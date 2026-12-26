@@ -52,6 +52,7 @@ export const E = {
     resourceId,
     field,
   }),
+  hp: (field: "current" | "max" | "temp"): Expr => ({ type: "hp", field }),
   add: (...of: Expr[]): Expr => ({ type: "add", of }),
   sub: (left: Expr, right: Expr): Expr => ({ type: "sub", left, right }),
   mul: (...of: Expr[]): Expr => ({ type: "mul", of }),

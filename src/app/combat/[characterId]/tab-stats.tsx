@@ -21,8 +21,8 @@ import {
   getMaximumHitDice,
 } from "@/core/rules/character/hit-dice-helper";
 import {
-  gainTempHp,
   receiveHealing,
+  setTempHp,
   recoverHitDie,
   takeDamage,
   spendHitDie,
@@ -184,7 +184,7 @@ const TabStats = () => {
               <Button
                 title={ui("button.confirm")}
                 onPress={() => {
-                  saveCharacter(gainTempHp(changeTempHpValue, character));
+                  saveCharacter(setTempHp(changeTempHpValue, character));
                   setChangeTempHpValue(0);
                   setChangeTempHpWindow(false);
                 }}

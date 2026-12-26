@@ -61,8 +61,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | DONE | 1.6-gap-inventory-hit-list |
 | 1.6-P-hp-effect-design | M | Design healing/temp HP effect primitive | DONE | 1.6-gap-inventory-hit-list, 1.6-P-status-bound-effect-re-triage |
 | 1.6-P-movement-senses-design | M | Design movement modes and senses primitives | DONE | 1.6-gap-inventory-hit-list |
-| 1.6-P-hp-effect-impl | A | Implement healing/temp HP action effects | CURRENT | 1.6-P-hp-effect-design |
-| 1.6-P-hp-effect-data | A | Migrate Wholeness of Body | BLOCKED | blocked on: 1.6-P-hp-effect-impl |
+| 1.6-P-hp-effect-impl | A | Implement healing/temp HP action effects | DONE | 1.6-P-hp-effect-design |
+| 1.6-P-hp-effect-data | A | Migrate Wholeness of Body | CURRENT | 1.6-P-hp-effect-impl |
 | 1.6-P-hp-effect-integrity | A | Validate healing/temp HP effects | BLOCKED | blocked on: 1.6-P-hp-effect-data |
 | 1.6-P-movement-senses-impl | A | Implement movement and senses stats | TODO | 1.6-P-movement-senses-design |
 | 1.6-P-movement-senses-data | A | Migrate Eagle flight and Stone Rune darkvision | BLOCKED | blocked on: 1.6-P-movement-senses-impl |
@@ -458,6 +458,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-design | `c6fb93b` | Chose owner-only deterministic healing/temp HP effects, resolved max HP expressions, and Wholeness of Body as the sole example. |
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-design | `377a4e0` | Scoped payment parameters to the chosen cost option and assigned the Balm migration and group (a)/fallback-payer data rows. |
 | 2026-12-26 | Copilot | 1.6-P-status-bound-effect-design | `aa0940d` | Chose informational defense grants, status start/end triggers, and a separate closed-policy requires fix; mapped uncovered hits to existing support or Phase 2. |
+| 2026-12-26 | Copilot | 1.6-P-movement-senses-design | `caae43b` | Chose movement/sense stat models, dependency tiers, open localized IDs, speed-zero targets, and example migrations. |
 
 ## 4. Open questions
 
@@ -499,6 +500,9 @@ Human-answered:
 - Confirmed reconciliation is 711 raw hits, 710 after excluding the one test hit, and 634
   after merging comment blocks. The outputs `gap-inventory.raw.md`, `gap-inventory.md`,
   `gap-inventory-hits.json`, and `gap-classification-rules.md` all decode as valid UTF-8.
+- `1.6-P-resource-gated-passive-data` is eligible because its implementation dependency is
+  DONE; it remains TODO behind earlier eligible rows. After the HP-effect implementation,
+  `1.6-P-hp-effect-data` is the sole CURRENT row.
 - Repeated owner IDs can represent distinct merged comments at separate source locations.
   Assign each `file:first-line` occurrence once; do not count one occurrence in multiple
   clusters. ID triage rules scope duplicate IDs by file where necessary.

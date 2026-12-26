@@ -1,6 +1,7 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
 import { Character } from "@/core/entities/character/Character";
 import { E } from "@/core/entities/rules/expr/expr";
+import { ModifierType } from "@/core/entities/modifiers/Modifier";
 import {
   executeAction,
   isActionAvailable,
@@ -91,6 +92,93 @@ describe("explicit cost options", () => {
     expect(run(two, c, { optionId: "b", params: {} }).result).toEqual({
       ok: true,
     });
+  });
+});
+
+describe("healing and temporary HP action effects", () => {
+  it("clamps healing to max HP", () => {
+    const character = makeChar([["fighter", 5]]);
+    character.hitPoints = {
+      currentHP: 8,
+      currentMaximumHP: 10,
+      temporalHP: 0,
+    };
+
+    const { dispatch } = run(
+      act({ effects: [{ type: "heal", amount: 5 }] }),
+      character,
+    );
+
+    expect((dispatch.mock.calls[0][0] as Character).hitPoints.currentHP).toBe(
+      10,
+    );
+  });
+
+  it("resets death saves when healing applies at 0 HP", () => {
+    const character = makeChar([["fighter", 5]], {}, true);
+    character.hitPoints = {
+      currentHP: 0,
+      currentMaximumHP: 10,
+      temporalHP: 0,
+    };
+    character.combatState!.deathSaves = { successes: 1, failures: 2 };
+
+    const { dispatch } = run(
+      act({ effects: [{ type: "heal", amount: 1 }] }),
+      character,
+    );
+    const updated = dispatch.mock.calls[0][0] as Character;
+
+    expect(updated.hitPoints.currentHP).toBe(1);
+    expect(updated.combatState!.deathSaves).toEqual({
+      successes: 0,
+      failures: 0,
+    });
+  });
+
+  it("keeps the larger temp HP value rather than stacking", () => {
+    const character = makeChar([["fighter", 5]]);
+    character.hitPoints.temporalHP = 8;
+
+    const lowerGrant = run(
+      act({ effects: [{ type: "gainTempHp", amount: 5 }] }),
+      character,
+    );
+    const higherGrant = run(
+      act({ effects: [{ type: "gainTempHp", amount: 12 }] }),
+      character,
+    );
+
+    expect(
+      (lowerGrant.dispatch.mock.calls[0][0] as Character).hitPoints.temporalHP,
+    ).toBe(8);
+    expect(
+      (higherGrant.dispatch.mock.calls[0][0] as Character).hitPoints.temporalHP,
+    ).toBe(12);
+  });
+
+  it("evaluates max HP effects from the resolved max HP stat", () => {
+    const character = makeChar([["fighter", 5]]);
+    character.statModifiers = {
+      resolved_max_hp: {
+        id: "resolved_max_hp",
+        templateId: "unregistered_test_modifier",
+        sourceId: "test",
+        statModel: { type: "derived", key: "maxHp" },
+        type: ModifierType.ADDITIVE,
+        value: 5,
+        priority: 300,
+      },
+    };
+
+    const { dispatch } = run(
+      act({ effects: [{ type: "gainTempHp", amount: E.hp("max") }] }),
+      character,
+    );
+
+    expect((dispatch.mock.calls[0][0] as Character).hitPoints.temporalHP).toBe(
+      15,
+    );
   });
 });
 

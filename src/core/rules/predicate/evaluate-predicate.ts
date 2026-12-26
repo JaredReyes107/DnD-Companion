@@ -106,7 +106,7 @@ export function evaluateExpr(e: Expr, ctx: ExprContext): number | undefined {
       return e.field === "current"
         ? h.currentHP
         : e.field === "max"
-          ? h.currentMaximumHP
+          ? ctx.resolveStat?.({ type: "derived", key: "maxHp" })
           : h.temporalHP;
     }
     case "stat":
