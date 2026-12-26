@@ -460,7 +460,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-status-bound-effect-design | `aa0940d` | Chose informational defense grants, status start/end triggers, and a separate closed-policy requires fix; mapped uncovered hits to existing support or Phase 2. |
 | 2026-12-26 | Copilot | 1.6-P-movement-senses-design | `caae43b` | Chose movement/sense stat models, dependency tiers, open localized IDs, speed-zero targets, and example migrations. |
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-impl | `7948f01` | Added owner-only heal/temp HP action effects, setTempHp for the manual control, resolved E.hp("max"), and clamp/non-stack/death-save tests. |
-| 2026-12-26 | Copilot | 1.6-P-hp-effect-data | `4a3f0af` | Migrated only Wholeness of Body to a heal effect for three times Monk level. |
+| 2026-12-26 | Copilot | 1.6-P-hp-effect-data | `fc65735` | Migrated only Wholeness of Body to a heal effect for three times Monk level. |
 
 ## 4. Open questions
 
