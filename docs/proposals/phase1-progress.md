@@ -464,6 +464,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-integrity | `f4e8609` | Added finite healing/temp HP amount validation and exact Wholeness of Body cost/heal migration integrity coverage. |
 | 2026-12-26 | Copilot | 1.6-P-movement-senses-impl | `55ef71f` | Added movement/sense stat models, exact serialization and targeting, tiered stat resolution, and focused coverage. |
 | 2026-12-26 | Copilot | 1.6-P-movement-senses-data | `129d0e7` | Migrated Eagle flight equal to walking speed while raging and Stone Rune 120-foot darkvision; updated the option-grant golden snapshot. |
+| 2026-12-26 | Copilot | 1.6-P-movement-senses-integrity | `a3e84d8` | Added movement/sense registry integrity checks and enforced dependency tiers in the full stat-resolution pass. |
 
 ## 4. Open questions
 
