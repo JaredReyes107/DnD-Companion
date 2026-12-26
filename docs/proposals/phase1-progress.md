@@ -76,10 +76,12 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-status-bound-effect-data | A | Migrate status-bound effect example | BLOCKED | blocked on: 1.6-P-status-bound-effect-impl |
 | 1.6-P-status-bound-effect-integrity | A | Validate status-bound effect references | BLOCKED | blocked on: 1.6-P-status-bound-effect-data |
 | 1.6-P-variable-cost-re-triage | A+R | Re-triage variable-cost hits | DONE | - |
-| 1.6-P-variable-cost-design | M | Design variable-cost primitive | TODO | 1.6-P-variable-cost-re-triage |
-| 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | BLOCKED | blocked on: 1.6-P-variable-cost-design |
+| 1.6-P-variable-cost-design | M | Design variable-cost primitive | DONE | 1.6-P-variable-cost-re-triage |
+| 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | TODO | 1.6-P-variable-cost-design |
 | 1.6-P-variable-cost-data | A | Migrate variable-cost example | BLOCKED | blocked on: 1.6-P-variable-cost-impl |
 | 1.6-P-variable-cost-integrity | A | Validate variable-cost references | BLOCKED | blocked on: 1.6-P-variable-cost-data |
+| 1.6-data-variable-cost-migrate | A+R | Migrate costOptions-expressible variable costs | TODO | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
+| 1.6-data-fallback-payers | A+R | Migrate fallback payer cluster to costOptions | TODO | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
 | 1.6-P-unlimited-uses-re-triage | A+R | Re-triage unlimited-uses gap cluster | DONE | none |
 | 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | DONE | 1.6-P-unlimited-uses-re-triage |
 | 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | TODO | 1.6-P-unlimited-uses-design |
@@ -286,6 +288,24 @@ Death-save advantage remains descriptive until a check node exists.
   - `psionic_sorcery` (`src/core/data/actions/by-subclass/sorcerer/aberrant-mind-actions.ts:17`) — the cost equals the cast spell's level, which is not supplied to the action.
 - The hit occurrences are distinct by `file` and `line`; repeated IDs above are intentional.
 
+### 1.6-P-variable-cost-design [M] — decided
+- Keep group (a), the two costOptions-expressible hits, as data migration. Move group (c),
+  which needs spell-level or target information, to Spell integration; add no primitive for
+  it.
+- The group (b) primitive makes `PaymentChoice.params` available while evaluating action
+  effects. Inject `resolveParam` into the `ExprContext` for `Num` fields in
+  `modifyResource.amount`, `applyStatus.durationRounds`, `heal.amount`, and
+  `gainTempHp.amount`. Parameters are scoped to the selected cost option. Phase 1 has no
+  separate cost-free action-level inputs; backlog any such need.
+- `balm_of_the_summer_court` is the example: a `dice` range parameter has minimum 1 and
+  maximum `min(current resource, half druid level)`, a spend line consumes the pool, and
+  `gainTempHp.amount` is `E.param("dice")`. Healing stays manual because it is rolled.
+- Integrity must ensure an effect referencing `E.param(id)` is reachable only from actions
+  whose every cost option declares that parameter.
+- Follow-up rows implement the parameter scope, migrate Balm only, and retain the existing
+  variable-cost integrity row. Separate data rows mechanically migrate group (a) and the
+  fallback payer cluster.
+
 ### 1.6-P-resource-gated-passive-impl [A]
 - Require `resolveResource` in stat and advantage condition evaluation contexts so omission
   is a compile error.
@@ -382,7 +402,7 @@ references in `registry-integrity`.
 | 2026-12-25 | Copilot | 1.6-gap-inventory-hit-list | `a45449b` | Merged consecutive comments into 634 non-test hits, applied ordered text/ID rules, and tagged 8 unmatched occurrences deferred. |
 | 2026-12-25 | Copilot | 1.6-P-resource-gated-passive-re-triage | `a45449b` | Recomputed the merged inventory split: 0 resource-value passives, 22 fallback payers, and 8 recharge variants. |
 | 2026-12-25 | Copilot | 1.6-P-status-bound-effect-re-triage | `a45449b` | Triaged 125 status-bound hits into six exclusive buckets with every hit ID and location. |
-| 2026-12-26 | Copilot | 1.6-P-hp-effect-design | `ae66e65` | Chose owner-only deterministic healing/temp HP effects, resolved max HP expressions, and Wholeness of Body as the sole example. |
+| 2026-12-26 | Copilot | 1.6-P-hp-effect-design | `c6fb93b` | Chose owner-only deterministic healing/temp HP effects, resolved max HP expressions, and Wholeness of Body as the sole example. |
 
 ## 4. Open questions
 
