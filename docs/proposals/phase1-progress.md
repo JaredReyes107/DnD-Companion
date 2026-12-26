@@ -60,10 +60,13 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-resource-gated-passive-re-triage | A+R | Re-triage resource-gated gap cluster | DONE | - |
 | 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | DONE | 1.6-gap-inventory-hit-list |
 | 1.6-P-hp-effect-design | M | Design healing/temp HP effect primitive | DONE | 1.6-gap-inventory-hit-list, 1.6-P-status-bound-effect-re-triage |
-| 1.6-P-movement-senses-design | M | Design movement modes and senses primitives | CURRENT | 1.6-gap-inventory-hit-list |
-| 1.6-P-hp-effect-impl | A | Implement healing/temp HP action effects | TODO | 1.6-P-hp-effect-design |
+| 1.6-P-movement-senses-design | M | Design movement modes and senses primitives | DONE | 1.6-gap-inventory-hit-list |
+| 1.6-P-hp-effect-impl | A | Implement healing/temp HP action effects | CURRENT | 1.6-P-hp-effect-design |
 | 1.6-P-hp-effect-data | A | Migrate Wholeness of Body | BLOCKED | blocked on: 1.6-P-hp-effect-impl |
 | 1.6-P-hp-effect-integrity | A | Validate healing/temp HP effects | BLOCKED | blocked on: 1.6-P-hp-effect-data |
+| 1.6-P-movement-senses-impl | A | Implement movement and senses stats | TODO | 1.6-P-movement-senses-design |
+| 1.6-P-movement-senses-data | A | Migrate Eagle flight and Stone Rune darkvision | BLOCKED | blocked on: 1.6-P-movement-senses-impl |
+| 1.6-P-movement-senses-integrity | A | Validate movement and senses references | BLOCKED | blocked on: 1.6-P-movement-senses-data |
 | 1.6-fix-action-requires | A | Enforce action requires predicates | TODO | - |
 | 1.6-data-option-prerequisites | A+R | Author option prerequisite requirements | TODO | - |
 | 1.6-data-ranger-primaryabilities | A | Populate Ranger primary abilities | TODO | - |
@@ -89,7 +92,7 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | TODO | 1.6-P-unlimited-uses-design |
 | 1.6-P-unlimited-uses-data | A | Migrate Rage level-20 example | BLOCKED | blocked on: 1.6-P-unlimited-uses-impl |
 | 1.6-P-unlimited-uses-integrity | A | Validate unlimited-use references | BLOCKED | blocked on: 1.6-P-unlimited-uses-data |
-| 1.7 | A+R | Docs + exit gate | TODO | 1.6-P-resource-gated-passive-integrity, 1.6-P-status-bound-effect-integrity, 1.6-P-variable-cost-integrity, 1.6-P-unlimited-uses-integrity |
+| 1.7 | A+R | Docs + exit gate | TODO | 1.6-P-resource-gated-passive-integrity, 1.6-P-status-bound-effect-integrity, 1.6-P-status-timing-triggers-impl, 1.6-P-variable-cost-integrity, 1.6-P-unlimited-uses-integrity, 1.6-P-hp-effect-integrity, 1.6-P-movement-senses-integrity, 1.6-fix-action-requires |
 
 Primitive rows template (add after 1.1c), per primitive `P`:
 `1.6-P-design` [M], `1.6-P-impl` [A], `1.6-P-data` [A], `1.6-P-integrity` [A].
@@ -284,10 +287,24 @@ Death-save advantage remains descriptive until a check node exists.
 - Follow-up rows cover implementation/tests (clamp, max-not-stack, 0-HP reset), the
   Wholeness of Body data migration, and finite-number / other-target integrity checks.
 
-### 1.6-P-movement-senses-design [M]
-- Decide the effect representations for Movement modes and Senses. Specify names and type
-  shapes, locations, replacement behavior, and one example hit for each.
-- Stop for human input before implementation or data authoring.
+### 1.6-P-movement-senses-design [M] — decided
+- Add `StatModel` variants `{ type: "movement"; mode: string }` and
+  `{ type: "sense"; sense: string }`; values are feet and default to 0. Walking remains the
+  derived `speed` stat. Existing FLOOR, ADDITIVE, and SET modifier types cover fixed floors,
+  additions, and values equal to walking speed.
+- Resolve stat dependencies in tiers: tier 0 abilities and proficiency bonus, tier 1 walking
+  speed, tier 2 other movement modes and senses, tier 3 all remaining stats. A `stat` leaf
+  may reference only an earlier tier; same-tier and later-tier references evaluate unknown,
+  as they do today. Document and enforce these tiers in the resolver.
+- Movement mode and sense IDs are open string registries with localization so homebrew can
+  add values. Include the variants in `serializeStatModel`, `matchesStatTarget` (exact match
+  is sufficient), and the stat resolver's model list. Status speed-zero caps must target
+  each movement mode; data adds one zero-speed grant per mode.
+- Migrate `attunement_eagle` with fly speed equal to walking speed while raging, and
+  `stone_rune` with 120-foot darkvision using FLOOR.
+- Tag jump distance, travel pace, hover, and special senses without range as
+  `descriptive-only`. Defer ability-score maximum increases (such as Primal Champion 24) to
+  Phase 2; retain the existing clamp-in-formula workaround.
 
 ### 1.6-data-option-prerequisites [A+R]
 - Author the nine `Option prerequisite` records using existing `requires` support. No engine
@@ -440,6 +457,7 @@ references in `registry-integrity`.
 | 2026-12-25 | Copilot | 1.6-P-status-bound-effect-re-triage | `a45449b` | Triaged 125 status-bound hits into six exclusive buckets with every hit ID and location. |
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-design | `c6fb93b` | Chose owner-only deterministic healing/temp HP effects, resolved max HP expressions, and Wholeness of Body as the sole example. |
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-design | `377a4e0` | Scoped payment parameters to the chosen cost option and assigned the Balm migration and group (a)/fallback-payer data rows. |
+| 2026-12-26 | Copilot | 1.6-P-status-bound-effect-design | `aa0940d` | Chose informational defense grants, status start/end triggers, and a separate closed-policy requires fix; mapped uncovered hits to existing support or Phase 2. |
 
 ## 4. Open questions
 
@@ -478,6 +496,9 @@ Human-answered:
   Those 8 retain `cluster: "unclassified"` and `ruleId: null` and have
   `manualTag: "deferred"`. Rule-derived counts and hit records are in
   `gap-inventory.md` and `gap-inventory-hits.json`.
+- Confirmed reconciliation is 711 raw hits, 710 after excluding the one test hit, and 634
+  after merging comment blocks. The outputs `gap-inventory.raw.md`, `gap-inventory.md`,
+  `gap-inventory-hits.json`, and `gap-classification-rules.md` all decode as valid UTF-8.
 - Repeated owner IDs can represent distinct merged comments at separate source locations.
   Assign each `file:first-line` occurrence once; do not count one occurrence in multiple
   clusters. ID triage rules scope duplicate IDs by file where necessary.
@@ -501,3 +522,6 @@ Human-answered:
 - Other status-bound hits in the "new expiry triggers" and "other" buckets that are not
   expressible through existing status mechanics or the phase 1 status timing triggers remain
   `phase2-backlog`; do not open new Phase 1 design rows for them.
+- `descriptive-only`: jump distance, travel pace, hover, and special senses without a range.
+- `phase2-backlog`: ability-score maximum increases (such as Primal Champion 24); retain the
+  existing clamp-in-formula workaround.
