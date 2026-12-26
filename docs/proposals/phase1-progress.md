@@ -63,8 +63,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-movement-senses-design | M | Design movement modes and senses primitives | DONE | 1.6-gap-inventory-hit-list |
 | 1.6-P-hp-effect-impl | A | Implement healing/temp HP action effects | DONE | 1.6-P-hp-effect-design |
 | 1.6-P-hp-effect-data | A | Migrate Wholeness of Body | DONE | 1.6-P-hp-effect-impl |
-| 1.6-P-hp-effect-integrity | A | Validate healing/temp HP effects | CURRENT | 1.6-P-hp-effect-data |
-| 1.6-P-movement-senses-impl | A | Implement movement and senses stats | TODO | 1.6-P-movement-senses-design |
+| 1.6-P-hp-effect-integrity | A | Validate healing/temp HP effects | DONE | 1.6-P-hp-effect-data |
+| 1.6-P-movement-senses-impl | A | Implement movement and senses stats | CURRENT | 1.6-P-movement-senses-design |
 | 1.6-P-movement-senses-data | A | Migrate Eagle flight and Stone Rune darkvision | BLOCKED | blocked on: 1.6-P-movement-senses-impl |
 | 1.6-P-movement-senses-integrity | A | Validate movement and senses references | BLOCKED | blocked on: 1.6-P-movement-senses-data |
 | 1.6-fix-action-requires | A | Enforce action requires predicates | TODO | - |
@@ -461,6 +461,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-movement-senses-design | `caae43b` | Chose movement/sense stat models, dependency tiers, open localized IDs, speed-zero targets, and example migrations. |
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-impl | `7948f01` | Added owner-only heal/temp HP action effects, setTempHp for the manual control, resolved E.hp("max"), and clamp/non-stack/death-save tests. |
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-data | `fc65735` | Migrated only Wholeness of Body to a heal effect for three times Monk level. |
+| 2026-12-26 | Copilot | 1.6-P-hp-effect-integrity | `f4e8609` | Added finite healing/temp HP amount validation and exact Wholeness of Body cost/heal migration integrity coverage. |
 
 ## 4. Open questions
 
