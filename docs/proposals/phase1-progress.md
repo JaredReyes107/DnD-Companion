@@ -459,6 +459,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-design | `377a4e0` | Scoped payment parameters to the chosen cost option and assigned the Balm migration and group (a)/fallback-payer data rows. |
 | 2026-12-26 | Copilot | 1.6-P-status-bound-effect-design | `aa0940d` | Chose informational defense grants, status start/end triggers, and a separate closed-policy requires fix; mapped uncovered hits to existing support or Phase 2. |
 | 2026-12-26 | Copilot | 1.6-P-movement-senses-design | `caae43b` | Chose movement/sense stat models, dependency tiers, open localized IDs, speed-zero targets, and example migrations. |
+| 2026-12-26 | Copilot | 1.6-P-hp-effect-impl | `7948f01` | Added owner-only heal/temp HP action effects, setTempHp for the manual control, resolved E.hp("max"), and clamp/non-stack/death-save tests. |
 
 ## 4. Open questions
 
