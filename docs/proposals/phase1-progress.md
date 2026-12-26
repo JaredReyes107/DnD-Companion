@@ -62,8 +62,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-hp-effect-design | M | Design healing/temp HP effect primitive | DONE | 1.6-gap-inventory-hit-list, 1.6-P-status-bound-effect-re-triage |
 | 1.6-P-movement-senses-design | M | Design movement modes and senses primitives | DONE | 1.6-gap-inventory-hit-list |
 | 1.6-P-hp-effect-impl | A | Implement healing/temp HP action effects | DONE | 1.6-P-hp-effect-design |
-| 1.6-P-hp-effect-data | A | Migrate Wholeness of Body | CURRENT | 1.6-P-hp-effect-impl |
-| 1.6-P-hp-effect-integrity | A | Validate healing/temp HP effects | BLOCKED | blocked on: 1.6-P-hp-effect-data |
+| 1.6-P-hp-effect-data | A | Migrate Wholeness of Body | DONE | 1.6-P-hp-effect-impl |
+| 1.6-P-hp-effect-integrity | A | Validate healing/temp HP effects | CURRENT | 1.6-P-hp-effect-data |
 | 1.6-P-movement-senses-impl | A | Implement movement and senses stats | TODO | 1.6-P-movement-senses-design |
 | 1.6-P-movement-senses-data | A | Migrate Eagle flight and Stone Rune darkvision | BLOCKED | blocked on: 1.6-P-movement-senses-impl |
 | 1.6-P-movement-senses-integrity | A | Validate movement and senses references | BLOCKED | blocked on: 1.6-P-movement-senses-data |
@@ -460,6 +460,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-status-bound-effect-design | `aa0940d` | Chose informational defense grants, status start/end triggers, and a separate closed-policy requires fix; mapped uncovered hits to existing support or Phase 2. |
 | 2026-12-26 | Copilot | 1.6-P-movement-senses-design | `caae43b` | Chose movement/sense stat models, dependency tiers, open localized IDs, speed-zero targets, and example migrations. |
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-impl | `7948f01` | Added owner-only heal/temp HP action effects, setTempHp for the manual control, resolved E.hp("max"), and clamp/non-stack/death-save tests. |
+| 2026-12-26 | Copilot | 1.6-P-hp-effect-data | `4a3f0af` | Migrated only Wholeness of Body to a heal effect for three times Monk level. |
 
 ## 4. Open questions
 
@@ -516,7 +517,7 @@ Human-answered:
   `1.6-P-resource-gated-passive-re-triage` was refreshed and remains DONE; and
   `1.6-P-status-bound-effect-re-triage` is DONE. The HP-effect, variable-cost,
   status-bound-effect, and movement/senses design rows are DONE. With HP-effect implementation
-  complete, `1.6-P-hp-effect-data` is the sole CURRENT row. Option-prerequisite and Ranger
+  and data migration complete, `1.6-P-hp-effect-integrity` is the sole CURRENT row. Option-prerequisite and Ranger
   primary-ability rows remain data-only and are not exit-gate blockers.
 
 ## 7. Phase 2 backlog
