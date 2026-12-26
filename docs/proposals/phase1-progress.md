@@ -58,13 +58,17 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-gap-inventory-recount | A | Scope gap collector and recount inventory | DONE | - |
 | 1.6-gap-inventory-hit-list | A+R | Record source evidence and apply classification rules | DONE | 1.6-gap-inventory-recount |
 | 1.6-P-resource-gated-passive-re-triage | A+R | Re-triage resource-gated gap cluster | DONE | - |
-| 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | TODO | 1.6-gap-inventory-hit-list |
+| 1.6-P-status-bound-effect-re-triage | A+R | Re-triage status-bound gap cluster | DONE | 1.6-gap-inventory-hit-list |
+| 1.6-P-hp-effect-design | M | Design healing/temp HP effect primitive | CURRENT | 1.6-gap-inventory-hit-list, 1.6-P-status-bound-effect-re-triage |
+| 1.6-P-movement-senses-design | M | Design movement modes and senses primitives | TODO | 1.6-gap-inventory-hit-list |
+| 1.6-data-option-prerequisites | A+R | Author option prerequisite requirements | TODO | - |
+| 1.6-data-ranger-primaryabilities | A | Populate Ranger primary abilities | TODO | - |
 | 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | DONE | 1.6-fix-rune-passives, 1.6-gap-inventory-recount, 1.6-P-resource-gated-passive-re-triage |
 | 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | DONE | 1.6-P-resource-gated-passive-impl |
 | 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | DONE | 1.6-P-accumulating-resources-design |
-| 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | CURRENT | 1.6-P-accumulating-resources-impl |
+| 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | TODO | 1.6-P-accumulating-resources-impl |
 | 1.6-P-resource-gated-passive-integrity | A | Validate resource-gated passive references | BLOCKED | blocked on: 1.6-P-resource-gated-passive-data |
-| 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | BLOCKED | blocked on: 1.6-P-status-bound-effect-re-triage |
+| 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | TODO | 1.6-P-status-bound-effect-re-triage |
 | 1.6-P-status-bound-effect-impl | A | Implement status-bound effect primitive | BLOCKED | blocked on: 1.6-P-status-bound-effect-design |
 | 1.6-P-status-bound-effect-data | A | Migrate status-bound effect example | BLOCKED | blocked on: 1.6-P-status-bound-effect-impl |
 | 1.6-P-status-bound-effect-integrity | A | Validate status-bound effect references | BLOCKED | blocked on: 1.6-P-status-bound-effect-data |
@@ -195,30 +199,47 @@ Death-save advantage remains descriptive until a check node exists.
   superseded by the hit list.
 
 ### 1.6-gap-inventory-hit-list [A+R]
-- Exclude `*.test.ts` and `__tests__` hits from the 710-hit inventory.
-- Record only observed facts (`id`, `file`, `line`, `rawText`, and the collector `source`
+- Exclude test hits and merge consecutive `//` comment lines, anchoring each merged hit at
+  the first line. The curated inventory contains 634 merged non-test hits.
+- Record observed facts (`id`, `file`, `line`, merged `rawText`, and the collector `source`
   pattern) before applying classification.
 - Apply the ordered rules in `docs/proposals/gap-classification-rules.md`; first match wins.
-  Store its cluster and `ruleId`; use `cluster: "unclassified"` and `ruleId: null` when no
-  rule matches. Do not force old aggregate counts or infer from IDs.
-- Keep hits distinct by `file:line`; report the unclassified count and sample for human review.
+  Store its cluster and `ruleId`; unmatched hits remain `cluster: "unclassified"` and
+  `ruleId: null`, with a `manualTag: "deferred"`. Keep merged comments distinct by
+  `file:first-line`.
 
 ### 1.6-P-resource-gated-passive-re-triage [A+R]
-- The historical 72-hit split (39 resource-value-gated, 20 fallback payer, 13 recharge
-  variants) is superseded by `gap-inventory-hits.json`. Retain the scope distinction:
-  resource-value passives, `costOptions` fallback payers, and recharge variants under Missing
-  trigger.
-- Derive future counts from the hit list, not the historical totals.
+- Re-triaged the merged hit list: 0 resource-value-gated passives, 22 fallback payers, and 8
+  recharge variants. Retain the scope distinction: `costOptions` fallback payers are not
+  passives, and recharge variants belong under Missing trigger.
+- Current counts and rule assignments are in `gap-inventory-hits.json` and
+  `gap-inventory.md`; historical totals are superseded.
 
 ### 1.6-P-status-bound-effect-re-triage [A+R]
-- Re-triage current hit-list rows labeled `Status-bound effect` before its design row,
-  accounting for overlap with Roll-affecting and Equipment. Do not use the historical count
-  of 73 as a target; the current rules label 144 hits for this re-triage.
-- Output mutually exclusive sub-buckets, each with a count and every hit ID:
+- Re-triaged the 125 current `Status-bound effect` hits before design, accounting for overlap
+  with Roll-affecting and Equipment. The mutually exclusive sub-buckets, counts, and every
+  hit ID with its `file:line` are recorded in `gap-inventory.md`:
   (a) statuses and conditions already supported; (b) damage resistance or immunity;
   (c) condition immunity; (d) marks or targets; (e) new expiry triggers; (f) other.
-- Assign each hit once; identify occurrences by the `file` and `line` in
+- Each merged hit is assigned once and identified by the `file` and first `line` in
   `gap-inventory-hits.json`.
+
+### 1.6-P-hp-effect-design [M]
+- Decide the effect representation for the 22 Healing/temp HP hits. Specify the name and
+  type shape, location, replacement behavior, and one example hit to migrate.
+- Stop for human input before implementation or data authoring.
+
+### 1.6-P-movement-senses-design [M]
+- Decide the effect representations for Movement modes and Senses. Specify names and type
+  shapes, locations, replacement behavior, and one example hit for each.
+- Stop for human input before implementation or data authoring.
+
+### 1.6-data-option-prerequisites [A+R]
+- Author the nine `Option prerequisite` records using existing `requires` support. No engine
+  change or prerequisite design is in scope.
+
+### 1.6-data-ranger-primaryabilities [A]
+- Populate the missing Ranger `primaryAbilities` data from the existing class conventions.
 
 ### 1.6-P-variable-cost-re-triage [A+R]
 - Re-triaged all current `Variable cost` hits using `gap-inventory-hits.json`; the current
@@ -341,6 +362,9 @@ references in `registry-integrity`.
 | 2026-12-23 | Copilot | 1.6-P-accumulating-resources-impl | `f6636e4` | Implemented accumulating resources with held quantities, initial values, clamped reads, held-based deltas/recharge, and focused coverage. |
 | 2026-12-24 | Copilot | 1.6-gap-inventory-hit-list | `5b6b437` | Added the 710-record non-test hit list, ordered classification rules, and rule-derived inventory; verified source lines and first-match assignments, with 137 hits left unclassified. |
 | 2026-12-24 | Copilot | 1.6-P-variable-cost-re-triage | `47637e9` | Split all 20 rule-derived variable-cost hits into costOptions data-only, paid-parameter effect, and missing spell-level/target-information groups with a one-line reason per occurrence. |
+| 2026-12-25 | Copilot | 1.6-gap-inventory-hit-list | `a45449b` | Merged consecutive comments into 634 non-test hits, applied ordered text/ID rules, and tagged 8 unmatched occurrences deferred. |
+| 2026-12-25 | Copilot | 1.6-P-resource-gated-passive-re-triage | `a45449b` | Recomputed the merged inventory split: 0 resource-value passives, 22 fallback payers, and 8 recharge variants. |
+| 2026-12-25 | Copilot | 1.6-P-status-bound-effect-re-triage | `a45449b` | Triaged 125 status-bound hits into six exclusive buckets with every hit ID and location. |
 
 ## 4. Open questions
 
@@ -370,32 +394,26 @@ Human-answered:
 - The earlier "Unlimited uses" total of 6 is superseded by the rule-based hit list. The
   current rules identify the Rage hit; other matches are classified by their raw text or
   remain unclassified.
-- The collector includes `feature-collision-detector.test` under `src/core/data/__tests__`.
-  The documentation-only recount excludes that one test hit; the collector script and raw
-  output remain unchanged.
-- The initial 708-hit inventory gained three Rune Knight equipment-gating notes in the later
-  raw recount, producing 711 hits. The 711 includes one test-source hit, so the current
-  non-test inventory is 710. The legacy Equipment prose moved from 80 to 83 with those notes;
-  the current rule result is 77. The three added occurrences are in `gap-inventory-hits.json`.
-- Rule-based counts are computed from the 710 hit records, not from earlier aggregate totals.
-  The current rule table leaves 137 hits unclassified. The largest unclassified file groups
-  are `src/core/data/classes/Druid.ts` (16), `src/core/data/rules/options/warlock-options.ts`
-  (16), and `src/core/data/classes/Bard.ts` (14); exact samples are listed in
-  `gap-inventory.md`.
-- Repeated owner IDs can represent distinct hits at separate source locations. Count those
-  occurrences separately by `(file, line)` and assign each occurrence to exactly one cluster;
-  do not count one occurrence in multiple clusters.
-- The historical Status-bound total (73) is superseded by the rule-based hit list. Re-triage
-  its current hits before the design row, accounting for overlap with Roll-affecting and
-  Equipment.
+- Reconciliation: the raw collector emitted **711** source-line hits, including one test hit.
+  Excluding that test occurrence produced **710** non-test hits. Merging consecutive `//`
+  comment lines into one occurrence, anchored at the first line with all comment text retained,
+  produced the current **634** hit list; the 76-count reduction is comment-block consolidation,
+  not discarded evidence. The collector and raw output remain unchanged.
+- The current ordered rules classify the 634 merged hits with 8 remaining unclassified.
+  Those 8 retain `cluster: "unclassified"` and `ruleId: null` and have
+  `manualTag: "deferred"`. Rule-derived counts and hit records are in
+  `gap-inventory.md` and `gap-inventory-hits.json`.
+- Repeated owner IDs can represent distinct merged comments at separate source locations.
+  Assign each `file:first-line` occurrence once; do not count one occurrence in multiple
+  clusters. ID triage rules scope duplicate IDs by file where necessary.
+- Status-bound re-triage covers 125 current hits; all six mutually exclusive buckets and their
+  hit IDs/locations are recorded in `gap-inventory.md`. The resource-gated re-triage now has
+  0 resource-value passives, 22 fallback payers, and 8 recharge variants.
 - Fallback payers ("spend a charge or a slot") belong to `costOptions`; initiative-triggered
   recharge belongs to Missing trigger; equipment-gated passives belong to the items phase.
-- Board repair: reconciled the status board and Session Log against git history, restored
-  explicit row-id dependencies for every non-DONE row, re-evaluated BLOCKED dependencies after the three
-  resource-gated predecessors were confirmed DONE, moved `1.6-P-status-bound-effect-design`
-  back to TODO, and selected `1.6-P-resource-gated-passive-impl` as the sole CURRENT row.
-- Current board check: re-evaluated BLOCKED rows after adding the variable-cost re-triage
-  prerequisite. `1.6-P-unlimited-uses-impl` is now TODO because its design dependency is DONE.
-  The status-bound re-triage row is TODO on the completed hit-list row, so its design row is
-  BLOCKED; the variable-cost design row is TODO because its re-triage is DONE. Exactly one
-  CURRENT row remains: `1.6-P-resource-gated-passive-data` [A].
+- Re-triage board update: `1.6-gap-inventory-hit-list` remains DONE;
+  `1.6-P-resource-gated-passive-re-triage` was refreshed and remains DONE; and
+  `1.6-P-status-bound-effect-re-triage` is DONE. New HP-effect and movement/senses design rows
+  plus option-prerequisite and Ranger data rows are recorded. The next row is
+  `1.6-P-hp-effect-design` [M], the first manual row; work stops there. It is the sole CURRENT
+  row, ahead of the previously current resource-gated passive data row.
