@@ -148,3 +148,52 @@ it("effect keys are unique within each action", () => {
     .map(([id, d]) => `${id}: ${d.join(",")}`);
   expect(bad).toEqual([]);
 });
+
+describe("healing and temporary HP effects", () => {
+  const hasFiniteNumbers = (value: unknown): boolean => {
+    if (typeof value === "number") return Number.isFinite(value);
+    if (Array.isArray(value))
+      return value.every((entry) => hasFiniteNumbers(entry));
+    if (value && typeof value === "object") {
+      return Object.values(value).every((entry) => hasFiniteNumbers(entry));
+    }
+    return true;
+  };
+
+  it("use finite numeric or expression amounts", () => {
+    const bad = Object.entries(getActionRegistry()).flatMap(
+      ([actionId, action]) =>
+        action.effects
+          .filter(
+            (effect) => effect.type === "heal" || effect.type === "gainTempHp",
+          )
+          .filter((effect) => !hasFiniteNumbers(effect.amount))
+          .map((effect) => `${actionId}:${effect.type}`),
+    );
+    expect(bad).toEqual([]);
+  });
+
+  it("Wholeness of Body spends its resource and heals three times Monk level", () => {
+    const action = getActionRegistry().wholeness_of_body;
+    expect(action).toBeDefined();
+    expect(action.effects).toHaveLength(1);
+    expect(action.effects[0]).toMatchObject({
+      type: "heal",
+      amount: {
+        type: "mul",
+        of: [
+          { type: "classLevel", classId: "monk" },
+          { type: "const", value: 3 },
+        ],
+      },
+    });
+    expect(
+      action.costOptions?.flatMap((option) => option.lines),
+    ).toContainEqual(
+      expect.objectContaining({
+        resource: { resourceId: "wholeness_of_body" },
+        delta: -1,
+      }),
+    );
+  });
+});
