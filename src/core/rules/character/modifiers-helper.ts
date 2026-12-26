@@ -15,6 +15,7 @@ import * as Crypto from "expo-crypto";
 import { ResolvedBase } from "@/core/entities/rules/resolved-base";
 import { getRawBase } from "./abilities-modifiers";
 import { ExprContext, evaluateExpr } from "../predicate/evaluate-predicate";
+import { StatModel } from "@/core/entities/rules/stats.types";
 import {
   OverrideContext,
   buildOverrideContext,
@@ -84,6 +85,7 @@ export function refreshModifierInstance(
   resolved: ResolvedBase,
   targetNodeId?: string,
   overrideContext: OverrideContext = buildOverrideContext(character),
+  resolveStat?: (stat: StatModel) => number | undefined,
 ): ModifierInstance {
   const template = lookupModifierTemplate(instance.templateId);
   if (!template) return instance;
@@ -92,7 +94,12 @@ export function refreshModifierInstance(
     template.id,
     overrideContext,
   ).template;
-  const ctx: ExprContext = { character, resolved, targetNodeId };
+  const ctx: ExprContext = {
+    character,
+    resolved,
+    targetNodeId,
+    resolveStat,
+  };
   return {
     ...instance,
     value: evaluateValue(resolvedTemplate.value, ctx, resolvedTemplate.type),

@@ -5,6 +5,14 @@ import {
 import { E } from "@/core/entities/rules/expr/expr";
 
 export const RUNE_KNIGHT_MODIFIERS: Record<string, ModifierTemplate> = {
+  stone_rune_darkvision: {
+    id: "stone_rune_darkvision",
+    sourceId: "stone_rune",
+    statModel: { type: "sense", sense: "darkvision" },
+    type: ModifierType.FLOOR,
+    value: 120,
+  },
+
   // Fire Rune passive; equipment gating is deferred to the items phase.
   fire_rune_tool_pb: {
     id: "fire_rune_tool_pb",

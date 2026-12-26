@@ -99,8 +99,7 @@ export const TOTEM_WARRIOR_OPTIONS: Record<string, OptionTemplate> = {
     id: "attunement_eagle",
     poolIds: ["totemic_attunement"],
     tags: ["passive", "movement", "rage"],
-    grants: [],
-    // TODO: Movement. Flight, while raging
+    grants: [{ type: "modifier", id: "attunement_eagle_fly" }],
   },
 
   attunement_wolf: {

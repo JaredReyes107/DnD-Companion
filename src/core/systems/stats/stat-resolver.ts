@@ -162,6 +162,7 @@ type StatTargetContext = {
   character?: Character;
   base?: ResolvedBase;
   overrideContext?: OverrideContext;
+  resolveStat?: (stat: StatModel) => number | undefined;
 };
 
 /** Single place that decides what a stat needs in order to be matched/refreshed. */
@@ -179,7 +180,7 @@ function contextFor(
       overrideContext,
     };
   }
-  return { overrideContext };
+  return { character, base, overrideContext };
 }
 
 function gatherModifiersFor(
@@ -191,15 +192,24 @@ function gatherModifiersFor(
     matchesStatTarget(m.statModel, statModel, context),
   );
 
-  if (statModel.type === "check" && context.character && context.base) {
+  if (
+    (statModel.type === "check" ||
+      statModel.type === "movement" ||
+      statModel.type === "sense") &&
+    context.character &&
+    context.base
+  ) {
     const { character, base } = context;
+    const targetNodeId =
+      statModel.type === "check" ? statModel.nodeId : undefined;
     return matched.map((m) =>
       refreshModifierInstance(
         m,
         character,
         base,
-        statModel.nodeId,
+        targetNodeId,
         context.overrideContext,
+        context.resolveStat,
       ),
     );
   }
@@ -226,16 +236,18 @@ function resolveAllStats(
     context: StatTargetContext = {},
   ) => {
     const id = serializeStatModel(model);
+    const resolveDependency = (dependency: StatModel) => {
+      const resolved = stats.get(serializeStatModel(dependency));
+      return resolved?.finalValue;
+    };
+    const resolutionContext = { ...context, resolveStat: resolveDependency };
     stats.set(
       id,
       resolveStat(
         id,
         baseValue,
-        gatherModifiersFor(model, pool, context),
-        buildEvaluationContext(character, (dependency) => {
-          const resolved = stats.get(serializeStatModel(dependency));
-          return resolved?.finalValue;
-        }),
+        gatherModifiersFor(model, pool, resolutionContext),
+        buildEvaluationContext(character, resolveDependency),
       ),
     );
   };

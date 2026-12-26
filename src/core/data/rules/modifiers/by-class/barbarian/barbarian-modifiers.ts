@@ -7,6 +7,15 @@ import { P } from "@/core/entities/rules/predicate/predicate";
 
 const SUBCLASS_MODIFIERS: Record<string, ModifierTemplate> = {
   // Totem Warrior
+  attunement_eagle_fly: {
+    id: "attunement_eagle_fly",
+    sourceId: "attunement_eagle",
+    statModel: { type: "movement", mode: "fly" },
+    type: ModifierType.SET,
+    condition: P.status("raging"),
+    value: E.stat({ type: "derived", key: "speed" }),
+  },
+
   // Totem Spirit: Elk (while raging)
   totem_elk_speed: {
     id: "totem_elk_speed",

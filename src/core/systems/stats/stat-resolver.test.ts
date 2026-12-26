@@ -9,6 +9,10 @@ import {
   matchesStatTarget,
   serializeStatModel,
 } from "@/core/rules/shared/stat-targeting";
+import { BARBARIAN_MODIFIERS } from "@/core/data/rules/modifiers/by-class/barbarian/barbarian-modifiers";
+import { RUNE_KNIGHT_MODIFIERS } from "@/core/data/rules/modifiers/by-class/fighter/rune-knight-modifiers";
+import { TOTEM_WARRIOR_OPTIONS } from "@/core/data/rules/options/barbarian/totem-warrior-options";
+import { RUNE_KNIGHT_OPTIONS } from "@/core/data/rules/options/fighter/rune-knight-options";
 
 const withHp = (currentHP: number) => ({
   character: {
@@ -33,6 +37,29 @@ function mod(
 }
 
 describe("StatResolver", () => {
+  it("migrates Eagle flight and Stone Rune darkvision", () => {
+    const eagle = BARBARIAN_MODIFIERS.attunement_eagle_fly;
+    expect(eagle.statModel).toEqual({ type: "movement", mode: "fly" });
+    expect(eagle.type).toBe(ModifierType.SET);
+    expect(eagle.condition).toEqual(P.status("raging"));
+    expect(TOTEM_WARRIOR_OPTIONS.attunement_eagle.grants).toContainEqual({
+      type: "modifier",
+      id: "attunement_eagle_fly",
+    });
+
+    const darkvision = RUNE_KNIGHT_MODIFIERS.stone_rune_darkvision;
+    expect(darkvision.statModel).toEqual({
+      type: "sense",
+      sense: "darkvision",
+    });
+    expect(darkvision.type).toBe(ModifierType.FLOOR);
+    expect(darkvision.value).toBe(120);
+    expect(RUNE_KNIGHT_OPTIONS.stone_rune.grants).toContainEqual({
+      type: "modifier",
+      id: "stone_rune_darkvision",
+    });
+  });
+
   it("serializes and matches movement and sense stat models exactly", () => {
     const fly = { type: "movement" as const, mode: "fly" };
     const darkvision = { type: "sense" as const, sense: "darkvision" };
