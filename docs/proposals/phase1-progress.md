@@ -64,6 +64,7 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-hp-effect-impl | A | Implement healing/temp HP action effects | TODO | 1.6-P-hp-effect-design |
 | 1.6-P-hp-effect-data | A | Migrate Wholeness of Body | BLOCKED | blocked on: 1.6-P-hp-effect-impl |
 | 1.6-P-hp-effect-integrity | A | Validate healing/temp HP effects | BLOCKED | blocked on: 1.6-P-hp-effect-data |
+| 1.6-fix-action-requires | A | Enforce action requires predicates | TODO | - |
 | 1.6-data-option-prerequisites | A+R | Author option prerequisite requirements | TODO | - |
 | 1.6-data-ranger-primaryabilities | A | Populate Ranger primary abilities | TODO | - |
 | 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | DONE | 1.6-fix-rune-passives, 1.6-gap-inventory-recount, 1.6-P-resource-gated-passive-re-triage |
@@ -71,10 +72,11 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | DONE | 1.6-P-accumulating-resources-design |
 | 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | TODO | 1.6-P-accumulating-resources-impl |
 | 1.6-P-resource-gated-passive-integrity | A | Validate resource-gated passive references | BLOCKED | blocked on: 1.6-P-resource-gated-passive-data |
-| 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | TODO | 1.6-P-status-bound-effect-re-triage |
-| 1.6-P-status-bound-effect-impl | A | Implement status-bound effect primitive | BLOCKED | blocked on: 1.6-P-status-bound-effect-design |
-| 1.6-P-status-bound-effect-data | A | Migrate status-bound effect example | BLOCKED | blocked on: 1.6-P-status-bound-effect-impl |
+| 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | DONE | 1.6-P-status-bound-effect-re-triage |
+| 1.6-P-status-bound-effect-impl | A | Implement status-bound effect primitive | TODO | 1.6-P-status-bound-effect-design |
+| 1.6-P-status-bound-effect-data | A | Migrate Rage resistance defense | BLOCKED | blocked on: 1.6-P-status-bound-effect-impl, 1.6-fix-action-requires |
 | 1.6-P-status-bound-effect-integrity | A | Validate status-bound effect references | BLOCKED | blocked on: 1.6-P-status-bound-effect-data |
+| 1.6-P-status-timing-triggers-impl | A | Implement status timing triggers | TODO | 1.6-P-status-bound-effect-design |
 | 1.6-P-variable-cost-re-triage | A+R | Re-triage variable-cost hits | DONE | - |
 | 1.6-P-variable-cost-design | M | Design variable-cost primitive | DONE | 1.6-P-variable-cost-re-triage |
 | 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | TODO | 1.6-P-variable-cost-design |
@@ -228,6 +230,40 @@ Death-save advantage remains descriptive until a check node exists.
   (c) condition immunity; (d) marks or targets; (e) new expiry triggers; (f) other.
 - Each merged hit is assigned once and identified by the `file` and first `line` in
   `gap-inventory-hits.json`.
+
+### 1.6-P-status-bound-effect-design [M] — decided
+- Add a `defense` grant `{ type: "defense"; id }` referencing a `DefenseTemplate` with
+  `id`, `kind` (`resistance`, `immunity`, `vulnerability`, or `conditionImmunity`),
+  optional `damageTypes`, `statusIds`, and `condition?: Predicate`. Permit this grant in
+  `FeatureGrant`, `OptionGrant`, and `StatusGrant`.
+- `resolveDefenses(character)` reports informational per-damage-type effectiveness using
+  the 5e combination rules: same-kind defenses do not stack, resistance and vulnerability
+  cancel, and immunity wins. Reuse `DamageType` and `EffectivenessType` from
+  `entities/rules/damage-types.ts`; correct the `Inmune` spelling and migrate its usages.
+  Do not automate damage calculation or block conditions; the DM remains authoritative.
+- Add `statusStart` and `statusEnd` `TimingTrigger` variants carrying `statusId`. Fire them
+  in `applyTimingTriggers` when `applyStatus` adds the status and when
+  `removeStatusInstance` removes it; make `findRule` match by `statusId`. Use this for
+  `fanatical_focus` ("once per rage").
+- The existing status, condition, `endEffects`, `dependsOn`, `bindsSourceEffects`, and
+  status-grant mechanisms remain the solution for already expressible cases; do not add a
+  general status-bound effect primitive.
+- Sub-bucket dispositions: (a) remains on existing status/condition support; (b) and (c)
+  use defense grants; (d) is `deferred-encounter-phase`; in (e), only actual status start/end
+  cases use the new triggers and the rest are `phase2-backlog` unless already expressible;
+  in (f), use `data-only` when existing mechanisms suffice and otherwise
+  `phase2-backlog`. Do not add a primitive row for those residual hits.
+- The data example is rage granting bludgeoning, piercing, and slashing resistance through
+  a defense grant on the `raging` status. Integrity checks must ensure defense IDs resolve,
+  damage types are valid, status IDs exist, and condition predicates reference known
+  resources.
+- `barbarian.relentless_rage` is outside these status-bound buckets and remains a Phase 2
+  backlog item: an accumulating held count can represent DC increases and reset on rest, but
+  incrementing only after a successful save needs a check-result trigger not included here.
+- This design adds the separate `1.6-fix-action-requires` bug-fix row with no dependencies.
+  `isActionAvailable` must evaluate `action.requires` through `isSatisfied` using the
+  character and closed policy, with raging-gated action tests. Complete it before data rows
+  that rely on `requires`.
 
 ### 1.6-P-hp-effect-design [M]
 - Add `ActionEffect` variants `{ type: "heal"; amount: Num }` and
@@ -403,6 +439,7 @@ references in `registry-integrity`.
 | 2026-12-25 | Copilot | 1.6-P-resource-gated-passive-re-triage | `a45449b` | Recomputed the merged inventory split: 0 resource-value passives, 22 fallback payers, and 8 recharge variants. |
 | 2026-12-25 | Copilot | 1.6-P-status-bound-effect-re-triage | `a45449b` | Triaged 125 status-bound hits into six exclusive buckets with every hit ID and location. |
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-design | `c6fb93b` | Chose owner-only deterministic healing/temp HP effects, resolved max HP expressions, and Wholeness of Body as the sole example. |
+| 2026-12-26 | Copilot | 1.6-P-variable-cost-design | `377a4e0` | Scoped payment parameters to the chosen cost option and assigned the Balm migration and group (a)/fallback-payer data rows. |
 
 ## 4. Open questions
 
@@ -452,6 +489,15 @@ Human-answered:
 - Re-triage board update: `1.6-gap-inventory-hit-list` remains DONE;
   `1.6-P-resource-gated-passive-re-triage` was refreshed and remains DONE; and
   `1.6-P-status-bound-effect-re-triage` is DONE. New HP-effect and movement/senses design rows
-  plus option-prerequisite and Ranger data rows are recorded. The next row is
-  `1.6-P-hp-effect-design` [M], the first manual row; work stops there. It is the sole CURRENT
-  row, ahead of the previously current resource-gated passive data row.
+  plus option-prerequisite and Ranger data rows are recorded. The manual HP-effect decision
+  is recorded; the movement/senses design row remains CURRENT until its decision is recorded.
+
+## 7. Phase 2 backlog
+
+- `deferred-encounter-phase`: per-target marks and target state, including Hunter's Mark,
+  Hexblade's Curse targets, and Unwavering Mark.
+- `phase2-backlog`: `barbarian.relentless_rage`. Its accumulating state can count DC increases
+  and reset on rest, but the engine needs a successful-saving-throw trigger to increment it.
+- Other status-bound hits in the "new expiry triggers" and "other" buckets that are not
+  expressible through existing status mechanics or the phase 1 status timing triggers remain
+  `phase2-backlog`; do not open new Phase 1 design rows for them.
