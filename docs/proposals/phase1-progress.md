@@ -462,6 +462,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-impl | `7948f01` | Added owner-only heal/temp HP action effects, setTempHp for the manual control, resolved E.hp("max"), and clamp/non-stack/death-save tests. |
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-data | `fc65735` | Migrated only Wholeness of Body to a heal effect for three times Monk level. |
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-integrity | `f4e8609` | Added finite healing/temp HP amount validation and exact Wholeness of Body cost/heal migration integrity coverage. |
+| 2026-12-26 | Copilot | 1.6-P-movement-senses-impl | `55ef71f` | Added movement/sense stat models, exact serialization and targeting, tiered stat resolution, and focused coverage. |
 
 ## 4. Open questions
 
