@@ -514,9 +514,10 @@ Human-answered:
   recharge belongs to Missing trigger; equipment-gated passives belong to the items phase.
 - Re-triage board update: `1.6-gap-inventory-hit-list` remains DONE;
   `1.6-P-resource-gated-passive-re-triage` was refreshed and remains DONE; and
-  `1.6-P-status-bound-effect-re-triage` is DONE. New HP-effect and movement/senses design rows
-  plus option-prerequisite and Ranger data rows are recorded. The manual HP-effect decision
-  is recorded; the movement/senses design row remains CURRENT until its decision is recorded.
+  `1.6-P-status-bound-effect-re-triage` is DONE. The HP-effect, variable-cost,
+  status-bound-effect, and movement/senses design rows are DONE. With HP-effect implementation
+  complete, `1.6-P-hp-effect-data` is the sole CURRENT row. Option-prerequisite and Ranger
+  primary-ability rows remain data-only and are not exit-gate blockers.
 
 ## 7. Phase 2 backlog
 
