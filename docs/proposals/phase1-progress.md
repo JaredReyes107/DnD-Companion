@@ -65,8 +65,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-hp-effect-data | A | Migrate Wholeness of Body | DONE | 1.6-P-hp-effect-impl |
 | 1.6-P-hp-effect-integrity | A | Validate healing/temp HP effects | DONE | 1.6-P-hp-effect-data |
 | 1.6-P-movement-senses-impl | A | Implement movement and senses stats | DONE | 1.6-P-movement-senses-design |
-| 1.6-P-movement-senses-data | A | Migrate Eagle flight and Stone Rune darkvision | CURRENT | 1.6-P-movement-senses-impl |
-| 1.6-P-movement-senses-integrity | A | Validate movement and senses references | BLOCKED | blocked on: 1.6-P-movement-senses-data |
+| 1.6-P-movement-senses-data | A | Migrate Eagle flight and Stone Rune darkvision | DONE | 1.6-P-movement-senses-impl |
+| 1.6-P-movement-senses-integrity | A | Validate movement and senses references | CURRENT | 1.6-P-movement-senses-data |
 | 1.6-fix-action-requires | A | Enforce action requires predicates | TODO | - |
 | 1.6-data-option-prerequisites | A+R | Author option prerequisite requirements | TODO | - |
 | 1.6-data-ranger-primaryabilities | A | Populate Ranger primary abilities | TODO | - |
@@ -463,6 +463,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-data | `fc65735` | Migrated only Wholeness of Body to a heal effect for three times Monk level. |
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-integrity | `f4e8609` | Added finite healing/temp HP amount validation and exact Wholeness of Body cost/heal migration integrity coverage. |
 | 2026-12-26 | Copilot | 1.6-P-movement-senses-impl | `55ef71f` | Added movement/sense stat models, exact serialization and targeting, tiered stat resolution, and focused coverage. |
+| 2026-12-26 | Copilot | 1.6-P-movement-senses-data | `129d0e7` | Migrated Eagle flight equal to walking speed while raging and Stone Rune 120-foot darkvision; updated the option-grant golden snapshot. |
 
 ## 4. Open questions
 
