@@ -67,8 +67,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-movement-senses-impl | A | Implement movement and senses stats | DONE | 1.6-P-movement-senses-design |
 | 1.6-P-movement-senses-data | A | Migrate Eagle flight and Stone Rune darkvision | DONE | 1.6-P-movement-senses-impl |
 | 1.6-P-movement-senses-integrity | A | Validate movement and senses references | DONE | 1.6-P-movement-senses-data |
-| 1.6-fix-action-requires | A | Enforce action requires predicates | CURRENT | - |
-| 1.6-data-option-prerequisites | A+R | Author option prerequisite requirements | TODO | - |
+| 1.6-fix-action-requires | A | Enforce action requires predicates | DONE | - |
+| 1.6-data-option-prerequisites | A+R | Author option prerequisite requirements | CURRENT | - |
 | 1.6-data-ranger-primaryabilities | A | Populate Ranger primary abilities | TODO | - |
 | 1.6-P-resource-gated-passive-impl | A | Require resource resolvers for passive conditions | DONE | 1.6-fix-rune-passives, 1.6-gap-inventory-recount, 1.6-P-resource-gated-passive-re-triage |
 | 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | DONE | 1.6-P-resource-gated-passive-impl |
@@ -465,6 +465,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-movement-senses-impl | `55ef71f` | Added movement/sense stat models, exact serialization and targeting, tiered stat resolution, and focused coverage. |
 | 2026-12-26 | Copilot | 1.6-P-movement-senses-data | `129d0e7` | Migrated Eagle flight equal to walking speed while raging and Stone Rune 120-foot darkvision; updated the option-grant golden snapshot. |
 | 2026-12-26 | Copilot | 1.6-P-movement-senses-integrity | `a3e84d8` | Added movement/sense registry integrity checks and enforced dependency tiers in the full stat-resolution pass. |
+| 2026-12-26 | Copilot | 1.6-fix-action-requires | `89f1327` | Enforced action `requires` predicates in availability through `isSatisfied`; added Rage, Frenzy, Storm Rune, and target-dependent coverage. |
 
 ## 4. Open questions
 
