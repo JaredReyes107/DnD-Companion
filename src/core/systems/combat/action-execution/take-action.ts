@@ -45,6 +45,7 @@ import {
   receiveHealing,
   setTempHp,
 } from "@/core/rules/combat/damage-and-healing";
+import { withParams } from "@/core/rules/costs/payment-context";
 
 /** undefined = no duration given; null = given but unresolvable. */
 function resolveRounds(
@@ -192,7 +193,11 @@ export function executeAction(
   }
 
   let resourceCtx: ResourceContext | undefined;
-  const rc = () => (resourceCtx ??= buildResourceContext(updatedCharacter));
+  const rc = () =>
+    (resourceCtx ??= withParams(
+      buildActionEffectContext(updatedCharacter),
+      ctx.payment?.params ?? {},
+    ));
 
   for (const effect of action.effects) {
     switch (effect.type) {
@@ -209,19 +214,13 @@ export function executeAction(
         break;
       }
       case "heal": {
-        const amount = evalNum(
-          effect.amount,
-          buildActionEffectContext(updatedCharacter),
-        );
+        const amount = evalNum(effect.amount, rc());
         if (amount === undefined) break;
         updatedCharacter = receiveHealing(amount, updatedCharacter);
         break;
       }
       case "gainTempHp": {
-        const amount = evalNum(
-          effect.amount,
-          buildActionEffectContext(updatedCharacter),
-        );
+        const amount = evalNum(effect.amount, rc());
         if (amount === undefined) break;
         updatedCharacter = setTempHp(
           Math.max(updatedCharacter.hitPoints.temporalHP, amount),

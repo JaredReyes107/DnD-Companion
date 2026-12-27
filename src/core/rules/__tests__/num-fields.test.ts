@@ -8,6 +8,7 @@ import { registerHomebrewResource } from "@/core/data/registries/resources.regis
 import { takeShortRest } from "@/core/rules/character/resting";
 import { executeAction } from "@/core/systems/combat/action-execution/take-action";
 import { makeChar } from "./fixtures";
+import { CostOption } from "@/core/entities/actions/cost-option";
 
 const homebrew = (id: string, recharge: object[]) =>
   registerHomebrewResource({
@@ -87,5 +88,129 @@ describe("durationRounds as a formula", () => {
     expect(out!.combatState!.statuses).toEqual([]);
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();
+  });
+});
+
+describe("paid parameters in action effects", () => {
+  const quantityOption: CostOption = {
+    id: "quantity",
+    params: [
+      {
+        id: "amount",
+        kind: "range",
+        min: E.n(1),
+        max: E.resource("lay_on_hands"),
+      },
+    ],
+    lines: [
+      {
+        resource: { resourceId: "lay_on_hands" },
+        delta: E.sub(E.n(0), E.param("amount")),
+      },
+    ],
+  };
+
+  it("feeds the selected range value into heal and temp HP amounts", () => {
+    const healAction = {
+      id: "param_heal",
+      sourceId: "test",
+      boards: [],
+      duration: { kind: "instantaneous" },
+      costOptions: [quantityOption],
+      effects: [{ type: "heal", amount: E.param("amount") }],
+    } as ActionInstance;
+    const tempHpAction = {
+      ...healAction,
+      id: "param_temp_hp",
+      effects: [{ type: "gainTempHp", amount: E.param("amount") }],
+    } as ActionInstance;
+    const character = makeChar([["paladin", 5]], { lay_on_hands: 5 }, true);
+    character.hitPoints = { ...character.hitPoints, currentHP: 5 };
+
+    const healDispatch = jest.fn();
+    executeAction(healAction, {
+      character,
+      dispatch: healDispatch,
+      payment: {
+        optionId: "quantity",
+        params: { amount: { kind: "range", value: 3 } },
+      },
+    });
+    expect(healDispatch.mock.calls[0]?.[0].hitPoints.currentHP).toBe(8);
+
+    const tempDispatch = jest.fn();
+    executeAction(tempHpAction, {
+      character,
+      dispatch: tempDispatch,
+      payment: {
+        optionId: "quantity",
+        params: { amount: { kind: "range", value: 3 } },
+      },
+    });
+    expect(tempDispatch.mock.calls[0]?.[0].hitPoints.temporalHP).toBe(3);
+  });
+
+  it("feeds the selected range value into gains and status durations", () => {
+    const gainAction = {
+      id: "param_gain",
+      sourceId: "test",
+      boards: [],
+      duration: { kind: "instantaneous" },
+      costOptions: [quantityOption],
+      effects: [
+        {
+          type: "modifyResource",
+          resourceId: "sorcery_points",
+          amount: E.param("amount"),
+        },
+      ],
+    } as ActionInstance;
+    const statusAction = {
+      id: "param_status",
+      sourceId: "test",
+      boards: [],
+      duration: { kind: "instantaneous" },
+      costOptions: [quantityOption],
+      effects: [
+        {
+          type: "applyStatus",
+          statusId: "prone",
+          durationRounds: E.param("amount"),
+        },
+      ],
+    } as ActionInstance;
+    const character = makeChar(
+      [["paladin", 5]],
+      { lay_on_hands: 5, sorcery_points: 3 },
+      true,
+    );
+
+    const gainDispatch = jest.fn();
+    executeAction(gainAction, {
+      character,
+      dispatch: gainDispatch,
+      payment: {
+        optionId: "quantity",
+        params: { amount: { kind: "range", value: 3 } },
+      },
+    });
+    expect(gainDispatch.mock.calls[0]?.[0].resources.sorcery_points.spent).toBe(
+      0,
+    );
+
+    const statusDispatch = jest.fn();
+    executeAction(statusAction, {
+      character,
+      dispatch: statusDispatch,
+      payment: {
+        optionId: "quantity",
+        params: { amount: { kind: "range", value: 3 } },
+      },
+    });
+    expect(
+      statusDispatch.mock.calls[0]?.[0].combatState.statuses[0],
+    ).toMatchObject({
+      statusId: "prone",
+    });
   });
 });
