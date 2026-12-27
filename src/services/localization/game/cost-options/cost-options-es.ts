@@ -2,6 +2,8 @@ import { GameLocalization } from "../../game-localization.types";
 
 export const cost_options_es: GameLocalization = {
   costOptions: {
+    experimental_elixir_create_slot: { name: "Espacio de Conjuro" },
+    steel_defender_revive_slot: { name: "Espacio de Conjuro" },
     star_map_guiding_bolt_charge: { name: "Mapa Estelar" },
     star_map_guiding_bolt_slot: { name: "Espacio de Conjuro" },
     divine_smite_slot: { name: "Espacio de Conjuro" },

@@ -1,4 +1,5 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
+import { anySlot, spendSlot } from "@/core/data/actions/cost-builders";
 
 export const BATTLE_SMITH_ACTIONS: Record<string, ActionInstance> = {
   steel_defender_create: {
@@ -21,14 +22,14 @@ export const BATTLE_SMITH_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "battle_smith",
     boards: ["exploration"],
     duration: { kind: "instantaneous" },
-    effects: [
-      // TODO: Variable resource. Any spell slot
+    costOptions: [
       {
-        type: "modifyResource",
-        resourceId: "spell_slot_1",
-        amount: -1,
+        id: "steel_defender_revive_slot",
+        params: [anySlot()],
+        lines: [spendSlot],
       },
     ],
+    effects: [],
   },
 
   arcane_jolt_burst: {

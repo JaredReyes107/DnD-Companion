@@ -85,8 +85,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | DONE | 1.6-P-variable-cost-design |
 | 1.6-P-variable-cost-data | A | Migrate variable-cost example | DONE | 1.6-P-variable-cost-impl |
 | 1.6-P-variable-cost-integrity | A | Validate variable-cost references | DONE | 1.6-P-variable-cost-data |
-| 1.6-data-variable-cost-migrate | A+R | Migrate costOptions-expressible variable costs | CURRENT | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
-| 1.6-data-fallback-payers | A+R | Migrate fallback payer cluster to costOptions | TODO | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
+| 1.6-data-variable-cost-migrate | A+R | Migrate costOptions-expressible variable costs | DONE | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
+| 1.6-data-fallback-payers | A+R | Migrate fallback payer cluster to costOptions | CURRENT | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
 | 1.6-P-unlimited-uses-re-triage | A+R | Re-triage unlimited-uses gap cluster | DONE | none |
 | 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | DONE | 1.6-P-unlimited-uses-re-triage |
 | 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | TODO | 1.6-P-unlimited-uses-design |
@@ -477,6 +477,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-impl | `ca68cb8` | Scoped selected payment params into action effect expression contexts and added heal, temporary HP, resource gain, and status-duration coverage. |
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-data | `2549ece` | Migrated Balm of the Summer Court to a range cost capped by remaining dice and half druid level, with parameter-fed temporary HP. |
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-integrity | `068adb9` | Added action-effect parameter integrity so every cost option declares each E.param referenced by supported Num effect fields. |
+| 2026-12-26 | Copilot | 1.6-data-variable-cost-migrate | `0eefa00` | Migrated Experimental Elixir creation and Steel Defender revival to any-spell-slot cost options with localized labels. |
 
 ## 4. Open questions
 
