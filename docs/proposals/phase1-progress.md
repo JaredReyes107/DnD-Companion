@@ -478,7 +478,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-data | `2549ece` | Migrated Balm of the Summer Court to a range cost capped by remaining dice and half druid level, with parameter-fed temporary HP. |
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-integrity | `068adb9` | Added action-effect parameter integrity so every cost option declares each E.param referenced by supported Num effect fields. |
 | 2026-12-26 | Copilot | 1.6-data-variable-cost-migrate | `0eefa00` | Migrated Experimental Elixir creation and Steel Defender revival to any-spell-slot cost options with localized labels. |
-| 2026-12-26 | Copilot | 1.6-data-fallback-payers | `PENDING` | Migrated fallback-payer actions to alternate `costOptions`, moved spending out of effects, and added localized labels and integrity coverage. |
+| 2026-12-26 | Copilot | 1.6-data-fallback-payers | `1c847ae` | Migrated fallback-payer actions to alternate `costOptions`, moved spending out of effects, and added localized labels and integrity coverage. |
 
 ## 4. Open questions
 
