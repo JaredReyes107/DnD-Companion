@@ -1,6 +1,12 @@
 import { DefenseTemplate } from "@/core/entities/rules/defense-template";
 
-const BASE_DEFENSES: Record<string, DefenseTemplate> = {};
+export const BASE_DEFENSES: Record<string, DefenseTemplate> = {
+  rage_resistance: {
+    id: "rage_resistance",
+    kind: "resistance",
+    damageTypes: ["Bludgeoning", "Piercing", "Slashing"],
+  },
+};
 const homebrewDefenses: Record<string, DefenseTemplate> = {};
 
 export function registerHomebrewDefense(template: DefenseTemplate): void {
