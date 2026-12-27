@@ -476,7 +476,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-status-timing-triggers-impl | `42317c3` | Added action/combat lifecycle expiry conditions and sweep events, with damage/healing trigger integration and focused matching coverage. |
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-impl | `ca68cb8` | Scoped selected payment params into action effect expression contexts and added heal, temporary HP, resource gain, and status-duration coverage. |
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-data | `2549ece` | Migrated Balm of the Summer Court to a range cost capped by remaining dice and half druid level, with parameter-fed temporary HP. |
-| 2026-12-26 | Copilot | 1.6-P-variable-cost-integrity | `dd31409` | Added action-effect parameter integrity so every cost option declares each E.param referenced by supported Num effect fields. |
+| 2026-12-26 | Copilot | 1.6-P-variable-cost-integrity | `068adb9` | Added action-effect parameter integrity so every cost option declares each E.param referenced by supported Num effect fields. |
 
 ## 4. Open questions
 
