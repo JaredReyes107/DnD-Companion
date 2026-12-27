@@ -141,6 +141,47 @@ describe("resource templates", () => {
   });
 });
 
+describe("resource references", () => {
+  const collectResourceIds = (value: unknown, found: Set<string>): void => {
+    if (Array.isArray(value)) {
+      for (const entry of value) collectResourceIds(entry, found);
+      return;
+    }
+    if (!value || typeof value !== "object") return;
+
+    for (const [key, entry] of Object.entries(value)) {
+      if (key === "resourceId" && typeof entry === "string") found.add(entry);
+      collectResourceIds(entry, found);
+    }
+  };
+
+  it("all nested resource references resolve to registered resources", () => {
+    const references = new Set<string>();
+    const roots: unknown[] = [
+      getResourceRegistry(),
+      getActionRegistry(),
+      getModifierRegistry(),
+      getOptionRegistry(),
+      getChoicePoolRegistry(),
+      getFeatureRegistry(),
+      getSubclassRegistry(),
+      getAllClassTemplates(),
+    ];
+
+    for (const root of roots) collectResourceIds(root, references);
+
+    const registered = new Set(Object.keys(getResourceRegistry()));
+    const missing = [...references].filter((id) => !registered.has(id)).sort();
+    expect(missing).toEqual([]);
+  });
+
+  it("Tokens of the Departed uses a registered accumulating resource", () => {
+    const resource = getResourceRegistry().soul_trinkets;
+    expect(resource).toBeDefined();
+    expect(resource.mode).toBe("accumulating");
+  });
+});
+
 it("effect keys are unique within each action", () => {
   const bad = Object.entries(getActionRegistry())
     .map(([id, a]) => [id, duplicateEffectKeys(a)] as const)
