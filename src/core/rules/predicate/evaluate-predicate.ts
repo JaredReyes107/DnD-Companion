@@ -81,6 +81,8 @@ export function evaluateExpr(e: Expr, ctx: ExprContext): number | undefined {
   switch (e.type) {
     case "const":
       return e.value;
+    case "unbounded":
+      return Infinity;
     case "abilityScore":
       return base().abilityScores[e.ability];
     case "abilityMod":
@@ -118,7 +120,11 @@ export function evaluateExpr(e: Expr, ctx: ExprContext): number | undefined {
     }
     case "mul": {
       const v = many(e.of);
-      return v && v.reduce((a, b) => a * b, 1);
+      if (!v) return undefined;
+      if (v.some((n) => n === 0) && v.some((n) => n === Infinity)) {
+        return undefined;
+      }
+      return v.reduce((a, b) => a * b, 1);
     }
     case "min": {
       const v = many(e.of);
