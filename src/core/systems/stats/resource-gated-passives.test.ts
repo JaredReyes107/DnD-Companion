@@ -12,6 +12,8 @@ import {
   buildEvaluationContext,
   resolveStat,
 } from "@/core/systems/stats/stat-resolver";
+import { getResourceById } from "@/core/data/registries/resources.registry";
+import { getAdvantageTemplateById } from "@/core/data/registries/advantage.registry";
 
 const makeCharacter = (cloudSpent: number, fireSpent: number): Character =>
   ({
@@ -43,6 +45,19 @@ const makeCharacter = (cloudSpent: number, fireSpent: number): Character =>
   }) as unknown as Character;
 
 describe("resource-gated passives", () => {
+  it("migrates Tokens of the Departed as an accumulating resource and CON advantage", () => {
+    const resource = getResourceById("soul_trinkets");
+    expect(resource.mode).toBe("accumulating");
+    expect(resource.initial).toBe(0);
+    expect(resource.recharge).toEqual([]);
+
+    const advantage = getAdvantageTemplateById(
+      "tokens_of_the_departed_soul_trinkets",
+    );
+    expect(advantage.nodeIds).toEqual(["savingThrow.CON"]);
+    expect(advantage.condition).toEqual(P.resourceAtLeast("soul_trinkets", 1));
+  });
+
   it("Rune Knight passives remain active at 0 charges", () => {
     expect(RUNE_KNIGHT_ADVANTAGES.cloud_rune_passive.condition).toBeUndefined();
     expect(RUNE_KNIGHT_ADVANTAGES.frost_rune_passive.condition).toBeUndefined();

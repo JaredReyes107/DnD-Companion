@@ -4173,6 +4173,9 @@ exports[`golden: subclasses (additions over the class) rogue/phantom 1`] = `
       "tokens_of_the_departed_retribution": 9,
       "wails_from_the_grave": 3,
     },
+    "advantage": {
+      "tokens_of_the_departed_soul_trinkets": 9,
+    },
     "resource": {
       "ghost_walk": 13,
       "soul_trinkets": 9,

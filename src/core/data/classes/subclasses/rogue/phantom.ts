@@ -42,6 +42,10 @@ export const PHANTOM: SubclassTemplate = {
         level: 9,
         grants: [
           { type: "resource", id: "soul_trinkets" },
+          {
+            type: "advantage",
+            id: "tokens_of_the_departed_soul_trinkets",
+          },
           { type: "action", id: "tokens_of_the_departed_capture" },
           { type: "action", id: "tokens_of_the_departed_retribution" },
           { type: "action", id: "tokens_of_the_departed_interrogate" },
