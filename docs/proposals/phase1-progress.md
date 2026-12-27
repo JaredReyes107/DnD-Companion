@@ -89,8 +89,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-data-fallback-payers | A+R | Migrate fallback payer cluster to costOptions | DONE | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
 | 1.6-P-unlimited-uses-re-triage | A+R | Re-triage unlimited-uses gap cluster | DONE | none |
 | 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | DONE | 1.6-P-unlimited-uses-re-triage |
-| 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | CURRENT | 1.6-P-unlimited-uses-design |
-| 1.6-P-unlimited-uses-data | A | Migrate Rage level-20 example | BLOCKED | blocked on: 1.6-P-unlimited-uses-impl |
+| 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | DONE | 1.6-P-unlimited-uses-design |
+| 1.6-P-unlimited-uses-data | A | Migrate Rage level-20 example | CURRENT | 1.6-P-unlimited-uses-impl |
 | 1.6-P-unlimited-uses-integrity | A | Validate unlimited-use references | BLOCKED | blocked on: 1.6-P-unlimited-uses-data |
 | 1.7 | A+R | Docs + exit gate | TODO | 1.6-P-resource-gated-passive-integrity, 1.6-P-status-bound-effect-integrity, 1.6-P-status-timing-triggers-impl, 1.6-P-variable-cost-integrity, 1.6-P-unlimited-uses-integrity, 1.6-P-hp-effect-integrity, 1.6-P-movement-senses-integrity, 1.6-fix-action-requires |
 
@@ -458,6 +458,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-design | `c6fb93b` | Chose owner-only deterministic healing/temp HP effects, resolved max HP expressions, and Wholeness of Body as the sole example. |
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-design | `377a4e0` | Scoped payment parameters to the chosen cost option and assigned the Balm migration and group (a)/fallback-payer data rows. |
 | 2026-12-26 | Copilot | 1.6-P-status-bound-effect-design | `aa0940d` | Chose informational defense grants, status start/end triggers, and a separate closed-policy requires fix; mapped uncovered hits to existing support or Phase 2. |
+| 2026-12-26 | Copilot | 1.6-P-unlimited-uses-impl | `70d182f` | Added JSON-safe `{ type: "unbounded" }` Expr support, Infinity runtime evaluation, and 0-times-Infinity guards with focused coverage. |
 | 2026-12-26 | Copilot | 1.6-P-movement-senses-design | `caae43b` | Chose movement/sense stat models, dependency tiers, open localized IDs, speed-zero targets, and example migrations. |
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-impl | `7948f01` | Added owner-only heal/temp HP action effects, setTempHp for the manual control, resolved E.hp("max"), and clamp/non-stack/death-save tests. |
 | 2026-12-26 | Copilot | 1.6-P-hp-effect-data | `fc65735` | Migrated only Wholeness of Body to a heal effect for three times Monk level. |
