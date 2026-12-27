@@ -74,10 +74,10 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-accumulating-resources-design | M | Decide accumulating resource representation | DONE | 1.6-P-resource-gated-passive-impl |
 | 1.6-P-accumulating-resources-impl | A | Implement accumulating resource representation | DONE | 1.6-P-accumulating-resources-design |
 | 1.6-P-resource-gated-passive-data | A | Migrate resource-gated passive example | DONE | 1.6-P-accumulating-resources-impl |
-| 1.6-P-resource-gated-passive-integrity | A | Validate resource-gated passive references | CURRENT | 1.6-P-resource-gated-passive-data |
+| 1.6-P-resource-gated-passive-integrity | A | Validate resource-gated passive references | DONE | 1.6-P-resource-gated-passive-data |
 | 1.6-P-status-bound-effect-design | M | Design status-bound effect primitive | DONE | 1.6-P-status-bound-effect-re-triage |
-| 1.6-P-status-bound-effect-impl | A | Implement status-bound effect primitive | TODO | 1.6-P-status-bound-effect-design |
-| 1.6-P-status-bound-effect-data | A | Migrate Rage resistance defense | BLOCKED | blocked on: 1.6-P-status-bound-effect-impl, 1.6-fix-action-requires |
+| 1.6-P-status-bound-effect-impl | A | Implement status-bound effect primitive | CURRENT | 1.6-P-status-bound-effect-design |
+| 1.6-P-status-bound-effect-data | A | Migrate Rage resistance defense | TODO | 1.6-P-status-bound-effect-impl, 1.6-fix-action-requires |
 | 1.6-P-status-bound-effect-integrity | A | Validate status-bound effect references | BLOCKED | blocked on: 1.6-P-status-bound-effect-data |
 | 1.6-P-status-timing-triggers-impl | A | Implement status timing triggers | TODO | 1.6-P-status-bound-effect-design |
 | 1.6-P-variable-cost-re-triage | A+R | Re-triage variable-cost hits | DONE | - |
@@ -469,6 +469,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-data-option-prerequisites | `3d74ca6` | Added existing predicate-based eligibility requirements for the nine Warlock pact and level invocation prerequisites. |
 | 2026-12-26 | Copilot | 1.6-data-ranger-primaryabilities | `06b6b83` | Populated Ranger primary abilities as Dexterity and Wisdom. |
 | 2026-12-26 | Copilot | 1.6-P-resource-gated-passive-data | `a33b8f0` | Migrated Tokens of the Departed to an accumulating soul trinket resource and a resource-gated Constitution save advantage. |
+| 2026-12-26 | Copilot | 1.6-P-resource-gated-passive-integrity | `80e3655` | Added nested resource-reference registry integrity and verified the Tokens of the Departed accumulating resource. |
 
 ## 4. Open questions
 
