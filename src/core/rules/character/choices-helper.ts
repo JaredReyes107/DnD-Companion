@@ -5,18 +5,42 @@ import {
   OptionGrant,
   OptionTemplate,
 } from "@/core/entities/rules/option-template";
+import { GrantorRef, ResolvedGrant } from "@/core/entities/rules/grantor";
 import {
   getOptionById,
   getOptionsForPool,
 } from "@/core/data/registries/options.registry";
 import { getChoicePoolById } from "@/core/data/registries/choice-pools.registry";
-import { getActiveFeatures } from "./features-helper";
-import { grantsOfType, optionGrantsOfType } from "../shared/grant-filters";
+import {
+  optionGrantsOfType,
+  resolvedGrantsWithSources,
+} from "../shared/grant-filters";
 import { evaluateEligibility } from "./eligibility-helper";
 import {
   ExpandedAdvantage,
   expandAdvantageTemplate,
 } from "@/core/data/registries/advantage.registry";
+import { resolveGrants } from "./resolve-grants";
+
+export function getScopeKey(chain: ResolvedGrant["chain"]): string | undefined {
+  const classSlot = chain.find(
+    (ref): ref is Extract<GrantorRef, { kind: "class-slot" }> =>
+      ref.kind === "class-slot",
+  );
+  return classSlot ? `class:${classSlot.instanceId}` : undefined;
+}
+
+function parseChoiceKey(key: string): { scopeKey?: string; poolId: string } {
+  const slashIndex = key.indexOf("/");
+  if (slashIndex === -1) {
+    return { poolId: key };
+  }
+
+  return {
+    scopeKey: key.slice(0, slashIndex),
+    poolId: key.slice(slashIndex + 1),
+  };
+}
 
 /**
  * Returns all OptionGrants earned by the character's current selections,
@@ -63,12 +87,12 @@ export function getAdvantageGrantsFromChoices(
 // Grant resolution — consumed by build functions
 // ---------------------------------------------------------------------------
 
-export function getResourcesFromChoices(character: Character): Set<string> {
-  return getGrantsFromChoices(character, "resource");
+export function getResourcesFromChoices(grants: ResolvedGrant[]) {
+  return resolvedGrantsWithSources(grants, "resource", true);
 }
 
-export function getActionsFromChoices(character: Character): Set<string> {
-  return getGrantsFromChoices(character, "action");
+export function getActionsFromChoices(grants: ResolvedGrant[]) {
+  return resolvedGrantsWithSources(grants, "action", true);
 }
 
 export function getModifiersFromChoices(character: Character): Set<string> {
@@ -88,21 +112,26 @@ export const getProficienciesFromChoices = (c: Character) =>
 
 export function getTotalPicksForPool(
   character: Character,
-  poolId: string,
+  scopeKeyOrPoolId: string,
+  poolIdArg?: string,
 ): number {
-  const pool = getChoicePoolById(poolId);
+  const poolId = poolIdArg ?? scopeKeyOrPoolId;
 
-  const classInstance = Object.values(character.classes.byId).find(
-    (c) => c.classId === pool.classId,
-  );
-
-  if (!classInstance) return 0;
-
-  const currentLevel = classInstance.level;
-
-  return Object.entries(pool.picksAtLevel)
-    .filter(([level]) => Number(level) <= currentLevel)
-    .reduce((max, [, picks]) => Math.max(max, picks), 0);
+  return resolveGrants(character)
+    .filter(
+      (resolved) =>
+        resolved.grant.type === "choice" &&
+        resolved.grant.id === poolId &&
+        (!poolIdArg || getScopeKey(resolved.chain) === scopeKeyOrPoolId),
+    )
+    .reduce(
+      (sum, resolved) =>
+        resolved.grant.type === "choice" &&
+        typeof resolved.grant.picks === "number"
+          ? sum + resolved.grant.picks
+          : sum,
+      0,
+    );
 }
 
 export function getUnfilledChoices(
@@ -114,14 +143,19 @@ export function getUnfilledChoices(
     currentPicks: number;
   }> = [];
 
-  for (const [poolId, instance] of Object.entries(character.featureChoices)) {
+  const choices = bootstrapFeatureChoices(character);
+
+  for (const [choiceKey, instance] of Object.entries(choices)) {
+    const { scopeKey, poolId } = parseChoiceKey(choiceKey);
     const pool = getChoicePoolById(poolId);
 
     // Only surface onLevelUp pools here — rest and activation pools
     // are handled by their respective flows
     if (pool.selectionTrigger.type !== "levelUp") continue;
 
-    const totalPicks = getTotalPicksForPool(character, poolId);
+    const totalPicks = scopeKey
+      ? getTotalPicksForPool(character, scopeKey, poolId)
+      : 0;
     const currentPicks = instance.selectedOptionIds.length;
 
     if (currentPicks < totalPicks) {
@@ -148,35 +182,45 @@ export function getUnfilledChoices(
 export function bootstrapFeatureChoices(
   character: Character,
 ): Record<string, ChoiceInstance> {
-  const features = getActiveFeatures(character);
+  const next: Record<string, ChoiceInstance> = {};
+  const grantedKeys = new Set<string>();
+  const firstScopeByPool = new Map<string, string>();
 
-  // Collect all pool IDs currently granted by active features
-  const grantedPoolIds = new Set<string>();
+  for (const resolved of resolveGrants(character)) {
+    if (resolved.grant.type !== "choice") continue;
 
-  for (const feature of features) {
-    grantsOfType(feature.grants, "choice").forEach((g) =>
-      grantedPoolIds.add(g.id),
-    );
+    const scopeKey = getScopeKey(resolved.chain);
+    if (!scopeKey) continue;
+
+    const choiceKey = `${scopeKey}/${resolved.grant.id}`;
+    grantedKeys.add(choiceKey);
+    if (!firstScopeByPool.has(resolved.grant.id)) {
+      firstScopeByPool.set(resolved.grant.id, scopeKey);
+    }
   }
 
-  const next: Record<string, ChoiceInstance> = {};
+  for (const choiceKey of grantedKeys) {
+    const { scopeKey, poolId } = parseChoiceKey(choiceKey);
+    const existing = character.featureChoices[choiceKey];
+    const legacy =
+      existing ??
+      (firstScopeByPool.get(poolId) === scopeKey
+        ? character.featureChoices[poolId]
+        : undefined);
 
-  for (const poolId of grantedPoolIds) {
-    const existing = character.featureChoices[poolId];
-
-    if (existing) {
+    if (legacy) {
       // Preserve existing selections — never overwrite
-      next[poolId] = existing;
+      next[choiceKey] = legacy;
     } else {
       // New pool unlocked — seed with empty selections
-      next[poolId] = {
+      next[choiceKey] = {
         poolId,
         selectedOptionIds: [],
       };
     }
   }
 
-  // Pools not in grantedPoolIds are intentionally omitted —
+  // Pools not in grantedKeys are intentionally omitted —
   // this removes pools whose granting feature was removed.
 
   return next;
@@ -192,12 +236,13 @@ export function resetChoicesForTrigger(
 ): Record<string, ChoiceInstance> {
   const next = { ...character.featureChoices };
 
-  for (const poolId of Object.keys(next)) {
+  for (const choiceKey of Object.keys(next)) {
+    const { poolId } = parseChoiceKey(choiceKey);
     const pool = getChoicePoolById(poolId);
 
     if (pool.selectionTrigger.type === trigger) {
-      next[poolId] = {
-        ...next[poolId],
+      next[choiceKey] = {
+        ...next[choiceKey],
         selectedOptionIds: [],
       };
     }

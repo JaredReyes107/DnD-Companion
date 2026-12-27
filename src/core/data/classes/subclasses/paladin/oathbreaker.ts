@@ -3,17 +3,26 @@ import { SubclassTemplate } from "@/core/entities/rules/subclass-template";
 export const OATHBREAKER: SubclassTemplate = {
   id: "oathbreaker",
   classId: "paladin",
+  progression: {
+    3: [
+      "paladin.oathbreaker.oath_spells_oathbreaker",
+      "paladin.oathbreaker.channel_divinity_oathbreaker",
+    ],
+    7: ["paladin.oathbreaker.aura_of_hate"],
+    15: ["paladin.oathbreaker.supernatural_resistance"],
+    20: ["paladin.oathbreaker.dread_lord"],
+  },
 
   featuresByLevel: {
     3: [
       {
-        id: "oath_spells_oathbreaker",
+        id: "paladin.oathbreaker.oath_spells_oathbreaker",
         source: "subclass" as const,
         level: 3,
         tags: ["spells"],
       },
       {
-        id: "channel_divinity_oathbreaker",
+        id: "paladin.oathbreaker.channel_divinity_oathbreaker",
         source: "subclass" as const,
         level: 3,
         grants: [
@@ -26,7 +35,7 @@ export const OATHBREAKER: SubclassTemplate = {
 
     7: [
       {
-        id: "aura_of_hate",
+        id: "paladin.oathbreaker.aura_of_hate",
         source: "subclass" as const,
         level: 7,
         // TODO: Modifier. +CHA to melee weapon attack rolls
@@ -36,7 +45,7 @@ export const OATHBREAKER: SubclassTemplate = {
 
     15: [
       {
-        id: "supernatural_resistance",
+        id: "paladin.oathbreaker.supernatural_resistance",
         source: "subclass" as const,
         level: 15,
         // TODO: Modifier passive. Resistante to IPS non-magical
@@ -46,7 +55,7 @@ export const OATHBREAKER: SubclassTemplate = {
 
     20: [
       {
-        id: "dread_lord",
+        id: "paladin.oathbreaker.dread_lord",
         source: "subclass" as const,
         level: 20,
         grants: [

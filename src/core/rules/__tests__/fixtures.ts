@@ -25,7 +25,7 @@ export function makeChar(
         { resourceId: id, spent: s },
       ]),
     ),
-    features: {},
+    acquisitions: {},
     featureChoices: {},
     statModifiers: {},
     checks: { passiveAdvantageInstances: {} },

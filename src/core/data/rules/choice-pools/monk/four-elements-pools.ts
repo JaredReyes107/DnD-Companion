@@ -3,8 +3,6 @@ import { ChoicePoolTemplate } from "@/core/entities/rules/choice-pool-template";
 export const FOUR_ELEMENTS_POOLS: Record<string, ChoicePoolTemplate> = {
   four_elements_disciplines: {
     id: "four_elements_disciplines",
-    sourceId: "four_elements",
-    classId: "monk",
     selectionTrigger: { type: "levelUp" },
     optionIds: [
       "breath_of_winter",
@@ -24,7 +22,6 @@ export const FOUR_ELEMENTS_POOLS: Record<string, ChoicePoolTemplate> = {
       "water_whip",
       "wave_of_rolling_earth",
     ],
-    picksAtLevel: { 3: 1, 6: 2, 11: 3, 17: 4 },
     allowDuplicates: false,
   },
 };

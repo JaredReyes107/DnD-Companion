@@ -184,7 +184,7 @@ const CharacterForm = ({ initialCharacter, onSubmit, submitLabel }: Props) => {
       encounterId:
         initialCharacter?.encounterId ?? defaultScalarFields.encounterId!,
 
-      features: initialCharacter?.features ?? {},
+      acquisitions: initialCharacter?.acquisitions ?? {},
       featureChoices: initialCharacter?.featureChoices ?? {},
       resources: {},
       statModifiers: initialCharacter?.statModifiers ?? {},

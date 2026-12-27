@@ -4,18 +4,24 @@ export const WAR_MAGIC: SubclassTemplate = {
   id: "war_magic",
   classId: "wizard",
   source: "Xanathar's Guide to Everything",
+  progression: {
+    2: ["wizard.war_magic.arcane_deflection", "wizard.war_magic.tactical_wit"],
+    6: ["wizard.war_magic.power_surge"],
+    10: ["wizard.war_magic.durable_magic"],
+    14: ["wizard.war_magic.deflecting_shroud"],
+  },
 
   featuresByLevel: {
     2: [
       {
-        id: "arcane_deflection",
+        id: "wizard.war_magic.arcane_deflection",
         source: "subclass" as const,
         level: 2,
         grants: [{ type: "action", id: "arcane_deflection" }],
         tags: ["defense", "reaction"],
       },
       {
-        id: "tactical_wit",
+        id: "wizard.war_magic.tactical_wit",
         source: "subclass" as const,
         level: 2,
         tags: ["initiative"],
@@ -25,7 +31,7 @@ export const WAR_MAGIC: SubclassTemplate = {
 
     6: [
       {
-        id: "power_surge",
+        id: "wizard.war_magic.power_surge",
         source: "subclass" as const,
         level: 6,
         grants: [
@@ -40,7 +46,7 @@ export const WAR_MAGIC: SubclassTemplate = {
 
     10: [
       {
-        id: "durable_magic",
+        id: "wizard.war_magic.durable_magic",
         source: "subclass" as const,
         level: 10,
         tags: ["defense", "ac", "concentration"],
@@ -50,7 +56,7 @@ export const WAR_MAGIC: SubclassTemplate = {
 
     14: [
       {
-        id: "deflecting_shroud",
+        id: "wizard.war_magic.deflecting_shroud",
         source: "subclass" as const,
         level: 14,
         tags: ["combat", "damage", "aoe"],

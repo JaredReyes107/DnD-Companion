@@ -20,7 +20,7 @@ const mkOverride = (id: string): OverrideTemplate =>
 const baseCharacter = (extra: Partial<Record<string, unknown>> = {}) =>
   ({
     classes: { order: [], byId: {} },
-    features: {},
+    acquisitions: {},
     featureChoices: {},
     ...extra,
   }) as unknown as Character;
@@ -48,7 +48,15 @@ describe("buildOverrideContext", () => {
   });
 
   it("collects overrides granted by active features", () => {
-    const c = baseCharacter({ features: { f: { featureId: "t_feature" } } });
+    const c = baseCharacter({
+      acquisitions: {
+        f: {
+          id: "f",
+          grantor: { kind: "feature", id: "t_feature" },
+          reason: { kind: "innate" },
+        },
+      },
+    });
     expect(buildOverrideContext(c).active.map((o) => o.id)).toEqual([
       "t_ov_feature",
     ]);
@@ -67,7 +75,13 @@ describe("buildOverrideContext", () => {
 
   it("appends extra (table-wide) ids after feature and option ones, in first-seen order", () => {
     const c = baseCharacter({
-      features: { f: { featureId: "t_feature" } },
+      acquisitions: {
+        f: {
+          id: "f",
+          grantor: { kind: "feature", id: "t_feature" },
+          reason: { kind: "innate" },
+        },
+      },
       featureChoices: {
         t_pool: { poolId: "t_pool", selectedOptionIds: ["t_option"] },
       },
@@ -78,7 +92,15 @@ describe("buildOverrideContext", () => {
   });
 
   it("de-duplicates an id granted by several sources", () => {
-    const c = baseCharacter({ features: { f: { featureId: "t_feature" } } });
+    const c = baseCharacter({
+      acquisitions: {
+        f: {
+          id: "f",
+          grantor: { kind: "feature", id: "t_feature" },
+          reason: { kind: "innate" },
+        },
+      },
+    });
     expect(buildOverrideContext(c, ["t_ov_feature"]).active).toHaveLength(1);
   });
 

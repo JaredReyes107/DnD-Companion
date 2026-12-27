@@ -27,7 +27,7 @@ classDiagram
         +CharacterLanguageState languages
         +ActionLimits actionLimits
         +String encounterId
-        +Record~String, FeatureInstance~ features
+        +Record~String, Acquisition~ acquisitions
         +Record~String, ChoiceInstance~ featureChoices
         +Record~String, ResourceInstance~ resources // { resourceId, spent }
         +Record~String, ModifierInstance~ statModifiers
@@ -61,9 +61,10 @@ classDiagram
         +Record~String, AdvantageInstance~ passiveAdvantageInstances
     }
 
-    class FeatureInstance {
-        +String featureId
-        +String sourceId
+    class Acquisition {
+        +String id
+        +FeatureGrantor grantor
+        +AcquisitionReason reason
     }
 
     class ChoiceInstance {
@@ -75,23 +76,20 @@ classDiagram
     Character *-- AbilityScores
     Character *-- CharacterClasses
     Character *-- CharacterCheckState : checks
-    Character *-- FeatureInstance : features
+    Character *-- Acquisition : acquisitions
     Character *-- ChoiceInstance : featureChoices
     Character *-- CombatState : optional, injected at runtime
 ```
 
-### Feature Pipeline
+### Grant Pipeline
 
-A character's active capabilities (actions, resources, modifiers, proficiencies, languages, advantages) derive from two sources merged before resolution:
+`resolveGrants(character)` derives every active grant from class/subclass schedules and persisted acquisitions. It also traverses selected choice options and nested feature grants. Each result has a grant and a `GrantorRef[]` chain from the root to the immediate grantor.
 
-1. **Class/subclass levels** — features from `CharacterClasses` walked up to current level via `getFeaturesFromClasses()`.
-2. **Direct character features** — `character.features` holds `FeatureInstance` records for homebrew feats, racial features, training features, or any capability granted outside the class level pipeline.
-
-Both sources produce `FeatureTemplate[]` which feed the same `grants` resolution pipeline. A homebrew feature is resolved identically to a class feature. `getActiveFeatures(character)` is the single entry point.
+Acquisitions replace direct legacy features. An acquisition identifies a feature grantor and records whether it is innate or homebrew with free-text reason data. `hydrateCharacter()` migrates legacy `features` records during reads.
 
 ### Choice Pipeline
 
-`character.featureChoices` records which options the character has selected from each pool, keyed by `poolId`. The `choices-helper.ts` functions resolve these selections into the same ID sets (resources, actions, modifiers, proficiencies, advantages) that feed the build pipeline. All selections are always editable regardless of the pool's `selectionTrigger`.
+`character.featureChoices` records which options the character has selected from each pool. Keys use `${scopeKey}/${poolId}` for slot-scoped choices. The resolved `picks` total is the sum of choice grants in the matching scope. Legacy pool-id keys are migrated lazily to the first resolved scope that grants the pool.
 
 ### Check & Proficiency Model
 
@@ -172,9 +170,6 @@ Features are the mechanism by which classes, subclasses, races, feats, and homeb
 classDiagram
     class FeatureTemplate {
         +String id
-        +FeatureSource source
-        +String? classId
-        +int? level
         +String[] tags
         +FeatureGrant[] grants
     }
@@ -187,7 +182,7 @@ classDiagram
     FeatureTemplate *-- FeatureGrant
 ```
 
-`source` is `"class" | "subclass" | "race" | "feat" | "background" | "other"`.
+Owner schedules live separately on class/subclass templates as `progression: Record<number, FeatureRef[]>`. A feature template has no stored level or source.
 
 Always use `grantsOfType(feature.grants, "x")` from `src/core/rules/shared/grant-filters.ts` when filtering grants — it provides proper TypeScript narrowing for the full union including `proficiency` (which has `nodeId` instead of `id`).
 
@@ -238,11 +233,8 @@ For features that offer a pool of selectable options (Fighter Runes/Maneuvers, E
 classDiagram
     class ChoicePoolTemplate {
         +String id
-        +String sourceId
-        +String classId
         +ChoiceSelectionTrigger selectionTrigger
         +String[] optionIds
-        +Record~int, int~ picksAtLevel
         +boolean allowDuplicates
     }
 
@@ -287,7 +279,7 @@ classDiagram
 
 **Key design decisions:**
 
-- `OptionGrant` is `Exclude<FeatureGrant, { type: "choice" }>` — options can grant resources, actions, modifiers, proficiencies, languages, and advantages, but **cannot** grant further choice pools. This prevents circular resolution.
+- `OptionGrant` is `Exclude<FeatureGrant, { type: "choice" }>` — options can grant resources, actions, modifiers, features, proficiencies, languages, advantages, and overrides, but cannot grant further choice pools. This prevents circular resolution.
 - `OptionTemplate.poolIds` is a string array — an option can belong to multiple pools (e.g. `fighting_style_defense` is valid for Fighter, Paladin, Ranger, and Swords Bard). Each class defines its own pool restricting which options it includes.
 - `OptionTemplate.eligibility` is an optional `EligibilityCondition` gate. `getEligibleOptionsForPool(character, poolId)` filters the pool's options by this condition automatically.
 - Shared options (fighting styles, etc.) live in `src/core/data/rules/options/shared/` and are imported only by the root `options.ts` aggregator.

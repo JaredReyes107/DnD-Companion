@@ -3,23 +3,33 @@ import { SubclassTemplate } from "@/core/entities/rules/subclass-template";
 export const CONQUEST: SubclassTemplate = {
   id: "conquest",
   classId: "paladin",
+  progression: {
+    3: [
+      "paladin.conquest.tenets_of_conquest",
+      "paladin.conquest.oath_spells_conquest",
+      "paladin.conquest.channel_divinity_conquest",
+    ],
+    7: ["paladin.conquest.aura_of_conquest"],
+    15: ["paladin.conquest.scornful_rebuke"],
+    20: ["paladin.conquest.invincible_conqueror"],
+  },
 
   featuresByLevel: {
     3: [
       {
-        id: "tenets_of_conquest",
+        id: "paladin.conquest.tenets_of_conquest",
         source: "subclass" as const,
         level: 3,
         tags: ["flavour"],
       },
       {
-        id: "oath_spells_conquest",
+        id: "paladin.conquest.oath_spells_conquest",
         source: "subclass" as const,
         level: 3,
         tags: ["spells"],
       },
       {
-        id: "channel_divinity_conquest",
+        id: "paladin.conquest.channel_divinity_conquest",
         source: "subclass" as const,
         level: 3,
         grants: [
@@ -32,7 +42,7 @@ export const CONQUEST: SubclassTemplate = {
 
     7: [
       {
-        id: "aura_of_conquest",
+        id: "paladin.conquest.aura_of_conquest",
         source: "subclass" as const,
         level: 7,
         //TODO: Aura modifier. Purely descriptive.
@@ -42,7 +52,7 @@ export const CONQUEST: SubclassTemplate = {
 
     15: [
       {
-        id: "scornful_rebuke",
+        id: "paladin.conquest.scornful_rebuke",
         source: "subclass" as const,
         level: 15,
         grants: [{ type: "action", id: "scornful_rebuke" }],
@@ -52,7 +62,7 @@ export const CONQUEST: SubclassTemplate = {
 
     20: [
       {
-        id: "invincible_conqueror",
+        id: "paladin.conquest.invincible_conqueror",
         source: "subclass" as const,
         level: 20,
         grants: [{ type: "action", id: "invincible_conqueror" }],

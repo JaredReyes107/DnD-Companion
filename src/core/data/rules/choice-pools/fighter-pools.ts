@@ -10,9 +10,7 @@ export const FIGHTER_POOLS: Record<string, ChoicePoolTemplate> = {
   ...RUNE_KNIGHT_POOLS,
 
   fighting_style_fighter: {
-    id: "maneuvers",
-    sourceId: "fighter",
-    classId: "fighter",
+    id: "fighting_style_fighter",
     selectionTrigger: { type: "levelUp" },
     optionIds: [
       "fighting_style_archery",
@@ -22,7 +20,6 @@ export const FIGHTER_POOLS: Record<string, ChoicePoolTemplate> = {
       "fighting_style_protection",
       "fighting_style_two_weapon_fighting",
     ],
-    picksAtLevel: { 3: 1 },
     allowDuplicates: false,
   },
 };

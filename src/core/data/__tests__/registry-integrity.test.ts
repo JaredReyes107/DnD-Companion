@@ -5,8 +5,16 @@ import { getModifierRegistry } from "@/core/data/registries/modifiers.registry";
 import { getOptionRegistry } from "@/core/data/registries/options.registry";
 import { getChoicePoolRegistry } from "@/core/data/registries/choice-pools.registry";
 import { getAllClassTemplates } from "@/core/data/registries/classes.registry";
+import {
+  getFeatureRegistry,
+  getFeatureTemplateById,
+  validateFeatureGraph,
+} from "@/core/data/registries/features.registry";
 import { getSubclassRegistry } from "@/core/data/registries/subclasses.registry";
-import { FeatureGrant } from "@/core/entities/rules/feature-template";
+import {
+  FeatureGrant,
+  FeatureTemplate,
+} from "@/core/entities/rules/feature-template";
 
 import { duplicateEffectKeys } from "@/core/rules/validation/action-effects";
 
@@ -28,20 +36,61 @@ type Granter = { owner: string; grants: FeatureGrant[] };
 
 function collectGranters(): Granter[] {
   const out: Granter[] = [];
-  for (const c of getAllClassTemplates())
-    for (const feats of Object.values(c.featuresByLevel))
-      for (const f of feats)
-        out.push({ owner: `${c.id}:${f.id}`, grants: f.grants ?? [] });
-  for (const s of Object.values(getSubclassRegistry()))
-    for (const feats of Object.values(s.featuresByLevel))
-      for (const f of feats)
-        out.push({ owner: `${s.id}:${f.id}`, grants: f.grants ?? [] });
+
+  const collectFromProgression = (
+    owner: string,
+    progression: Record<number, Array<string | { id: string }>> | undefined,
+    legacyFeaturesByLevel: Record<number, FeatureTemplate[]> | undefined,
+  ) => {
+    if (!progression) return;
+
+    for (const refs of Object.values(progression)) {
+      for (const ref of refs) {
+        const id = typeof ref === "string" ? ref : ref.id;
+        const feature =
+          Object.values(legacyFeaturesByLevel ?? {})
+            .flat()
+            .find((legacyFeature) => legacyFeature.id === id) ??
+          getFeatureRegistry()[id] ??
+          getFeatureTemplateById(id);
+        out.push({
+          owner: `${owner}:${feature.id}`,
+          grants: feature.grants ?? [],
+        });
+      }
+    }
+  };
+
+  for (const c of getAllClassTemplates()) {
+    collectFromProgression(c.id, c.progression, c.featuresByLevel);
+  }
+  for (const s of Object.values(getSubclassRegistry())) {
+    collectFromProgression(s.id, s.progression, s.featuresByLevel);
+  }
   for (const o of Object.values(getOptionRegistry()))
     out.push({
       owner: `option:${o.id}`,
       grants: (o.grants ?? []) as FeatureGrant[],
     });
   return out;
+}
+
+function collectFeatureTemplates(): Record<string, FeatureTemplate> {
+  const features = { ...getFeatureRegistry() };
+  const addFeatures = (templates: FeatureTemplate[] = []) => {
+    for (const feature of templates) {
+      features[feature.id] ??= feature;
+    }
+  };
+
+  for (const classTemplate of getAllClassTemplates()) {
+    addFeatures(Object.values(classTemplate.featuresByLevel ?? {}).flat());
+  }
+  for (const subclass of Object.values(getSubclassRegistry())) {
+    addFeatures(Object.values(subclass.featuresByLevel ?? {}).flat());
+  }
+
+  return features;
 }
 
 describe("every grant points at something that exists", () => {
@@ -51,9 +100,16 @@ describe("every grant points at something that exists", () => {
     action: getActionRegistry(),
     modifier: getModifierRegistry(),
     choice: getChoicePoolRegistry(),
+    feature: collectFeatureTemplates(),
   } as const;
 
-  for (const type of ["resource", "action", "modifier", "choice"] as const) {
+  for (const type of [
+    "resource",
+    "action",
+    "modifier",
+    "choice",
+    "feature",
+  ] as const) {
     it(`${type} grants resolve`, () => {
       const missing = granters.flatMap((g) =>
         g.grants
@@ -66,6 +122,12 @@ describe("every grant points at something that exists", () => {
       expect(missing).toEqual([]);
     });
   }
+
+  it("feature grant graph is acyclic and option feature grants resolve", () => {
+    expect(() =>
+      validateFeatureGraph(collectFeatureTemplates(), getOptionRegistry()),
+    ).not.toThrow();
+  });
 });
 
 describe("resource templates", () => {

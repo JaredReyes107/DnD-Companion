@@ -4,30 +4,39 @@ export const ALCHEMIST: SubclassTemplate = {
   id: "alchemist",
   classId: "artificer",
   source: "Tasha's Cauldron of Everything",
+  progression: {
+    3: [
+      "artificer.alchemist.tool_proficiency_alchemist",
+      "artificer.alchemist.alchemist_spells",
+      "artificer.alchemist.experimental_elixir",
+    ],
+    5: ["artificer.alchemist.alchemical_savant"],
+    9: ["artificer.alchemist.restorative_reagents"],
+    15: ["artificer.alchemist.chemical_mastery"],
+  },
 
   featuresByLevel: {
     3: [
       {
-        id: "tool_proficiency_alchemist",
+        id: "artificer.alchemist.tool_proficiency_alchemist",
         source: "subclass" as const,
         level: 3,
         tags: ["proficiency", "tool"],
         // TODO: Choice. Tool. Grant proficiency
       },
       {
-        id: "alchemist_spells",
+        id: "artificer.alchemist.alchemist_spells",
         source: "subclass" as const,
         level: 3,
         tags: ["spells"],
       },
       {
-        id: "experimental_elixir",
+        id: "artificer.alchemist.experimental_elixir",
         source: "subclass" as const,
         level: 3,
         grants: [
           { type: "action", id: "experimental_elixir_fabricate" },
           { type: "action", id: "experimental_elixir_create" },
-          { type: "resource", id: "experimental_elixir" },
         ],
         tags: ["utility", "healing", "combat"],
       },
@@ -35,7 +44,7 @@ export const ALCHEMIST: SubclassTemplate = {
 
     5: [
       {
-        id: "alchemical_savant",
+        id: "artificer.alchemist.alchemical_savant",
         source: "subclass" as const,
         level: 5,
         tags: ["combat", "healing"],
@@ -44,7 +53,7 @@ export const ALCHEMIST: SubclassTemplate = {
 
     9: [
       {
-        id: "restorative_reagents",
+        id: "artificer.alchemist.restorative_reagents",
         source: "subclass" as const,
         level: 9,
         grants: [
@@ -57,7 +66,7 @@ export const ALCHEMIST: SubclassTemplate = {
 
     15: [
       {
-        id: "chemical_mastery",
+        id: "artificer.alchemist.chemical_mastery",
         source: "subclass" as const,
         level: 15,
         grants: [

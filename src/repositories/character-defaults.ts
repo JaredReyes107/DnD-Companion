@@ -47,7 +47,7 @@ export const defaultCharacterClasses: CharacterClasses = {
  * - identity fields (id, name, race, icon, alignment) — no safe default,
  *   a missing value there indicates real corruption, not staleness
  * - classes — needs shape-aware migration, handled separately
- * - dynamic maps (features, featureChoices, resources, actions,
+ * - dynamic maps (acquisitions, featureChoices, resources, actions,
  *   statModifiers, skills) — default to {} directly in the hydrator,
  *   never merged key-by-key since keys are runtime-assigned IDs
  * - combatState — live runtime data, out of persistence scope

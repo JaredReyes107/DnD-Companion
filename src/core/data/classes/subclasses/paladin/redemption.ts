@@ -3,23 +3,33 @@ import { SubclassTemplate } from "@/core/entities/rules/subclass-template";
 export const REDEMPTION: SubclassTemplate = {
   id: "redemption",
   classId: "paladin",
+  progression: {
+    3: [
+      "paladin.redemption.tenets_of_redemption",
+      "paladin.redemption.oath_spells_redemption",
+      "paladin.redemption.channel_divinity_redemption",
+    ],
+    7: ["paladin.redemption.aura_of_the_guardian"],
+    15: ["paladin.redemption.protective_spirit"],
+    20: ["paladin.redemption.emissary_of_redemption"],
+  },
 
   featuresByLevel: {
     3: [
       {
-        id: "tenets_of_redemption",
+        id: "paladin.redemption.tenets_of_redemption",
         source: "subclass" as const,
         level: 3,
         tags: ["flavour"],
       },
       {
-        id: "oath_spells_redemption",
+        id: "paladin.redemption.oath_spells_redemption",
         source: "subclass" as const,
         level: 3,
         tags: ["spells"],
       },
       {
-        id: "channel_divinity_redemption",
+        id: "paladin.redemption.channel_divinity_redemption",
         source: "subclass" as const,
         level: 3,
         grants: [
@@ -32,7 +42,7 @@ export const REDEMPTION: SubclassTemplate = {
 
     7: [
       {
-        id: "aura_of_the_guardian",
+        id: "paladin.redemption.aura_of_the_guardian",
         source: "subclass" as const,
         level: 7,
         /// TODO: Aura modifier. Purely descriptive
@@ -42,7 +52,7 @@ export const REDEMPTION: SubclassTemplate = {
 
     15: [
       {
-        id: "protective_spirit",
+        id: "paladin.redemption.protective_spirit",
         source: "subclass" as const,
         level: 15,
         // TODO: Passive conditional modifier.
@@ -53,7 +63,7 @@ export const REDEMPTION: SubclassTemplate = {
 
     20: [
       {
-        id: "emissary_of_redemption",
+        id: "paladin.redemption.emissary_of_redemption",
         source: "subclass" as const,
         level: 20,
         grants: [],

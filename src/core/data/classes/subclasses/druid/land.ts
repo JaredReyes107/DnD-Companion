@@ -4,17 +4,24 @@ export const LAND: SubclassTemplate = {
   id: "land",
   classId: "druid",
   source: "phb",
+  progression: {
+    2: ["druid.land.bonus_cantrip", "druid.land.natural_recovery"],
+    3: ["druid.land.circle_spells_land"],
+    6: ["druid.land.lands_stride"],
+    10: ["druid.land.natures_ward"],
+    14: ["druid.land.natures_sanctuary"],
+  },
 
   featuresByLevel: {
     2: [
       {
-        id: "bonus_cantrip",
+        id: "druid.land.bonus_cantrip",
         source: "subclass" as const,
         level: 2,
         tags: ["spells"],
       },
       {
-        id: "natural_recovery",
+        id: "druid.land.natural_recovery",
         source: "subclass" as const,
         level: 2,
         grants: [
@@ -28,7 +35,7 @@ export const LAND: SubclassTemplate = {
 
     3: [
       {
-        id: "circle_spells_land",
+        id: "druid.land.circle_spells_land",
         source: "subclass" as const,
         level: 3,
         tags: ["spells", "build-choice"],
@@ -39,7 +46,7 @@ export const LAND: SubclassTemplate = {
 
     6: [
       {
-        id: "lands_stride",
+        id: "druid.land.lands_stride",
         source: "subclass" as const,
         level: 6,
         tags: ["movement", "defense"],
@@ -50,7 +57,7 @@ export const LAND: SubclassTemplate = {
 
     10: [
       {
-        id: "natures_ward",
+        id: "druid.land.natures_ward",
         source: "subclass" as const,
         level: 10,
         tags: ["defense"],
@@ -61,7 +68,7 @@ export const LAND: SubclassTemplate = {
 
     14: [
       {
-        id: "natures_sanctuary",
+        id: "druid.land.natures_sanctuary",
         source: "subclass" as const,
         level: 14,
         tags: ["defense"],

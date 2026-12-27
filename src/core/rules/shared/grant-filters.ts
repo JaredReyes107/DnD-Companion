@@ -1,5 +1,38 @@
 import { FeatureGrant } from "@/core/entities/rules/feature-template";
 import { OptionGrant } from "@/core/entities/rules/option-template";
+import { GrantWithSources, ResolvedGrant } from "@/core/entities/rules/grantor";
+
+export function resolvedGrantsWithSources<T extends FeatureGrant["type"]>(
+  resolvedGrants: ResolvedGrant[],
+  type: T,
+  fromChoice?: boolean,
+): GrantWithSources[] {
+  const byId = new Map<string, GrantWithSources>();
+
+  for (const resolved of resolvedGrants) {
+    if (
+      resolved.grant.type !== type ||
+      (fromChoice !== undefined &&
+        resolved.chain.some((ref) => ref.kind === "option") !== fromChoice)
+    ) {
+      continue;
+    }
+
+    const id =
+      "nodeId" in resolved.grant ? resolved.grant.nodeId : resolved.grant.id;
+    const existing = byId.get(id);
+    if (existing) {
+      existing.sources.push(resolved.chain);
+    } else {
+      byId.set(id, {
+        id,
+        sources: [resolved.chain],
+      });
+    }
+  }
+
+  return [...byId.values()];
+}
 
 /**
  * Filters a grants array down to one variant, with a real type guard —

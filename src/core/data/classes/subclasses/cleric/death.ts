@@ -3,18 +3,25 @@ import { SubclassTemplate } from "@/core/entities/rules/subclass-template";
 export const DEATH: SubclassTemplate = {
   id: "death",
   classId: "cleric",
+  progression: {
+    1: ["cleric.death.bonus_proficiencies_death", "cleric.death.reaper"],
+    2: ["cleric.death.channel_divinity_touch_of_death"],
+    6: ["cleric.death.inescapable_destruction"],
+    8: ["cleric.death.divine_strike"],
+    17: ["cleric.death.improved_reaper"],
+  },
 
   featuresByLevel: {
     1: [
       {
-        id: "bonus_proficiencies_death",
+        id: "cleric.death.bonus_proficiencies_death",
         source: "subclass" as const,
         level: 1,
         tags: [],
         // TODO: resources, actions
       },
       {
-        id: "reaper",
+        id: "cleric.death.reaper",
         source: "subclass" as const,
         level: 1,
         tags: [],
@@ -23,7 +30,7 @@ export const DEATH: SubclassTemplate = {
 
     2: [
       {
-        id: "channel_divinity_touch_of_death",
+        id: "cleric.death.channel_divinity_touch_of_death",
         source: "subclass" as const,
         level: 2,
         grants: [{ type: "action", id: "channel_divinity_touch_of_death" }],
@@ -33,7 +40,7 @@ export const DEATH: SubclassTemplate = {
 
     6: [
       {
-        id: "inescapable_destruction",
+        id: "cleric.death.inescapable_destruction",
         source: "subclass" as const,
         level: 6,
         tags: [],
@@ -42,7 +49,7 @@ export const DEATH: SubclassTemplate = {
 
     8: [
       {
-        id: "divine_strike",
+        id: "cleric.death.divine_strike",
         source: "subclass" as const,
         level: 8,
         tags: [],
@@ -51,7 +58,7 @@ export const DEATH: SubclassTemplate = {
 
     17: [
       {
-        id: "improved_reaper",
+        id: "cleric.death.improved_reaper",
         source: "subclass" as const,
         level: 17,
         tags: [],

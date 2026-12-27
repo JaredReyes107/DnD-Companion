@@ -3,11 +3,18 @@ import { SubclassTemplate } from "@/core/entities/rules/subclass-template";
 export const CHAMPION: SubclassTemplate = {
   id: "champion",
   classId: "fighter",
+  progression: {
+    3: ["fighter.champion.improved_critical"],
+    7: ["fighter.champion.remarkable_athlete"],
+    10: ["fighter.champion.additional_fighting_style"],
+    15: ["fighter.champion.superior_critical"],
+    18: ["fighter.champion.survivor"],
+  },
 
   featuresByLevel: {
     3: [
       {
-        id: "improved_critical",
+        id: "fighter.champion.improved_critical",
         source: "subclass" as const,
         level: 3,
         tags: ["critical"],
@@ -16,7 +23,7 @@ export const CHAMPION: SubclassTemplate = {
 
     7: [
       {
-        id: "remarkable_athlete",
+        id: "fighter.champion.remarkable_athlete",
         source: "subclass" as const,
         level: 7,
         tags: ["skill", "ability-check"],
@@ -25,7 +32,7 @@ export const CHAMPION: SubclassTemplate = {
 
     10: [
       {
-        id: "additional_fighting_style",
+        id: "fighter.champion.additional_fighting_style",
         source: "subclass" as const,
         level: 10,
         grants: [],
@@ -36,7 +43,7 @@ export const CHAMPION: SubclassTemplate = {
 
     15: [
       {
-        id: "superior_critical",
+        id: "fighter.champion.superior_critical",
         source: "subclass" as const,
         level: 15,
         tags: ["critical"],
@@ -45,7 +52,7 @@ export const CHAMPION: SubclassTemplate = {
 
     18: [
       {
-        id: "survivor",
+        id: "fighter.champion.survivor",
         source: "subclass" as const,
         level: 18,
         // TODO: Passive self-healing on turn

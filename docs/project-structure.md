@@ -74,8 +74,6 @@ src/
 │   │   │   ├── encounter-state.ts   # Persistence-layer EncounterState
 │   │   │   ├── initiative.ts
 │   │   │   └── status-instance.ts
-│   │   ├── features/
-│   │   │   └── feature-instance.ts
 │   │   ├── modifiers/
 │   │   │   ├── Condition.ts         # Condition discriminated union (runtime gates)
 │   │   │   ├── Effect.ts
@@ -95,6 +93,7 @@ src/
 │   │       ├── choice-pool-template.ts
 │   │       ├── class-template.ts
 │   │       ├── feature-template.ts  # FeatureTemplate + FeatureGrant union (7 variants)
+│   │       ├── grantor.ts           # GrantorRef, ResolvedGrant, Acquisition
 │   │       ├── option-template.ts   # OptionTemplate + OptionGrant = Exclude<FeatureGrant,"choice">
 │   │       ├── resolved-base.ts     # ResolvedBase + resolveBase() — Phase 1 stat resolution
 │   │       ├── resource-template.ts
@@ -113,13 +112,14 @@ src/
 │   │   │   ├── checks-helper.ts         # resolveCheckAbility, resolveCheckProficiency, buildCharacterCheckProficiencies
 │   │   │   ├── choices-helper.ts        # bootstrapFeatureChoices, resetChoicesForTrigger, getEligibleOptionsForPool
 │   │   │   ├── eligibility-helper.ts    # evaluateEligibility
-│   │   │   ├── features-helper.ts       # getActiveFeatures (merges class + direct features)
+│   │   │   ├── features-helper.ts       # feature derivation consumers
 │   │   │   ├── hit-dice-helper.ts
 │   │   │   ├── languages-helper.ts      # resolveLanguageMode, buildCharacterLanguageState
 │   │   │   ├── leveling.ts
 │   │   │   ├── modifiers-helper.ts      # instantiateModifier, refreshModifierInstance, buildCharacterPassiveModifiers
 │   │   │   ├── modifiers-pool.ts        # collectModifierPool, refreshModifierPool
 │   │   │   ├── resources-helper.ts
+│   │   │   ├── resolve-grants.ts        # sole feature/option/choice graph traversal
 │   │   │   ├── resting.ts
 │   │   │   ├── status-effects-helper.ts # getStatusModifierInstances, getStatusAdvantageInstances
 │   │   │   └── subclass-helper.ts

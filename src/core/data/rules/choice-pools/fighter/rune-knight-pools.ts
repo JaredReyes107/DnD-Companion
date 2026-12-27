@@ -3,8 +3,6 @@ import { ChoicePoolTemplate } from "@/core/entities/rules/choice-pool-template";
 export const RUNE_KNIGHT_POOLS: Record<string, ChoicePoolTemplate> = {
   rune_knight_runes: {
     id: "rune_knight_runes",
-    sourceId: "rune_carver",
-    classId: "fighter",
     selectionTrigger: { type: "levelUp" },
     optionIds: [
       "cloud_rune",
@@ -14,7 +12,6 @@ export const RUNE_KNIGHT_POOLS: Record<string, ChoicePoolTemplate> = {
       "hill_rune",
       "storm_rune",
     ],
-    picksAtLevel: { 3: 2, 7: 3, 10: 4, 15: 5 },
     allowDuplicates: false,
   },
 };

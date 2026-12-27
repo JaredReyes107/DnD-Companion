@@ -2,8 +2,6 @@ import { buildProficiencyPool } from "../proficiency-pools";
 
 const { pool, options } = buildProficiencyPool({
   id: "barbarian_skills",
-  sourceId: "barbarian",
-  classId: "barbarian",
   picks: 2,
   nodeIds: [
     "animal_handling",

@@ -14,10 +14,30 @@ export const PALADIN: ClassTemplate = {
     kind: "standard",
     progression: "half",
   },
+  progression: {
+    1: ["paladin.divine_sense", "paladin.lay_on_hands"],
+    2: [
+      "paladin.fighting_style_paladin",
+      "paladin.spellcasting_paladin",
+      "paladin.divine_smite",
+    ],
+    3: ["paladin.divine_health", "paladin.sacred_oath"],
+    4: ["ability_score_improvement"],
+    5: ["extra_attack"],
+    6: ["paladin.aura_of_protection"],
+    8: ["ability_score_improvement"],
+    10: ["paladin.aura_of_courage"],
+    11: ["paladin.improved_divine_smite"],
+    12: ["ability_score_improvement"],
+    14: ["paladin.cleansing_touch"],
+    15: ["paladin.sacred_oath_feature_paladin"],
+    19: ["ability_score_improvement"],
+  },
+
   featuresByLevel: {
     1: [
       {
-        id: "divine_sense",
+        id: "paladin.divine_sense",
         source: "class" as const,
         level: 1,
         grants: [
@@ -27,7 +47,7 @@ export const PALADIN: ClassTemplate = {
         tags: ["senses"],
       },
       {
-        id: "lay_on_hands",
+        id: "paladin.lay_on_hands",
         source: "class" as const,
         level: 1,
         grants: [
@@ -40,20 +60,20 @@ export const PALADIN: ClassTemplate = {
 
     2: [
       {
-        id: "fighting_style_paladin",
+        id: "paladin.fighting_style_paladin",
         source: "class" as const,
         level: 2,
-        grants: [{ type: "choice", id: "fighting_style_paladin" }],
+        grants: [{ type: "choice", id: "fighting_style_paladin", picks: 1 }],
         tags: ["build-choice"],
       },
       {
-        id: "spellcasting_paladin",
+        id: "paladin.spellcasting_paladin",
         source: "class" as const,
         level: 2,
         tags: ["spellcasting"],
       },
       {
-        id: "divine_smite",
+        id: "paladin.divine_smite",
         source: "class" as const,
         level: 2,
         grants: [{ type: "action", id: "divine_smite" }],
@@ -63,13 +83,13 @@ export const PALADIN: ClassTemplate = {
 
     3: [
       {
-        id: "divine_health",
+        id: "paladin.divine_health",
         source: "class" as const,
         level: 3,
         tags: ["inmunity", "disease"],
       },
       {
-        id: "sacred_oath",
+        id: "paladin.sacred_oath",
         source: "class" as const,
         level: 3,
         grants: [{ type: "resource", id: "channel_divinity" }],
@@ -97,7 +117,7 @@ export const PALADIN: ClassTemplate = {
 
     6: [
       {
-        id: "aura_of_protection",
+        id: "paladin.aura_of_protection",
         source: "class" as const,
         level: 6,
         tags: ["saving-throw", "bonus"],
@@ -115,7 +135,7 @@ export const PALADIN: ClassTemplate = {
 
     10: [
       {
-        id: "aura_of_courage",
+        id: "paladin.aura_of_courage",
         source: "class" as const,
         level: 10,
         tags: ["inmunity", "frightened"],
@@ -124,7 +144,7 @@ export const PALADIN: ClassTemplate = {
 
     11: [
       {
-        id: "improved_divine_smite",
+        id: "paladin.improved_divine_smite",
         source: "class" as const,
         level: 11,
         grants: [{ type: "action", id: "improved_divine_smite" }],
@@ -143,7 +163,7 @@ export const PALADIN: ClassTemplate = {
 
     14: [
       {
-        id: "cleansing_touch",
+        id: "paladin.cleansing_touch",
         source: "class" as const,
         level: 14,
         grants: [
@@ -156,7 +176,7 @@ export const PALADIN: ClassTemplate = {
 
     15: [
       {
-        id: "sacred_oath_feature_paladin",
+        id: "paladin.sacred_oath_feature_paladin",
         source: "class" as const,
         level: 15,
         tags: ["subclass"],

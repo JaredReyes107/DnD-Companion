@@ -4,17 +4,26 @@ export const ARCHFEY: SubclassTemplate = {
   id: "archfey",
   classId: "warlock",
   source: "Player's Handbook",
+  progression: {
+    1: [
+      "warlock.archfey.archfey_expanded_spells",
+      "warlock.archfey.fey_presence",
+    ],
+    6: ["warlock.archfey.misty_escape"],
+    10: ["warlock.archfey.beguiling_defenses"],
+    14: ["warlock.archfey.dark_delirium"],
+  },
 
   featuresByLevel: {
     1: [
       {
-        id: "archfey_expanded_spells",
+        id: "warlock.archfey.archfey_expanded_spells",
         source: "subclass" as const,
         level: 1,
         tags: ["spells"],
       },
       {
-        id: "fey_presence",
+        id: "warlock.archfey.fey_presence",
         source: "subclass" as const,
         level: 1,
         grants: [
@@ -27,7 +36,7 @@ export const ARCHFEY: SubclassTemplate = {
 
     6: [
       {
-        id: "misty_escape",
+        id: "warlock.archfey.misty_escape",
         source: "subclass" as const,
         level: 6,
         grants: [
@@ -40,7 +49,7 @@ export const ARCHFEY: SubclassTemplate = {
 
     10: [
       {
-        id: "beguiling_defenses",
+        id: "warlock.archfey.beguiling_defenses",
         source: "subclass" as const,
         level: 10,
         grants: [{ type: "action", id: "beguiling_defenses" }],
@@ -51,7 +60,7 @@ export const ARCHFEY: SubclassTemplate = {
 
     14: [
       {
-        id: "dark_delirium",
+        id: "warlock.archfey.dark_delirium",
         source: "subclass" as const,
         level: 14,
         grants: [

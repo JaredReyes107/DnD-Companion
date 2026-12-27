@@ -13,17 +13,27 @@ export const WARLOCK: ClassTemplate = {
     ability: "CHA",
     kind: "pact",
   },
+  progression: {
+    1: ["warlock.otherworldly_patron", "warlock.pact_magic"],
+    2: ["warlock.eldritch_invocations"],
+    3: ["warlock.pact_boon"],
+    11: ["warlock.mystic_arcanum_6"],
+    13: ["warlock.mystic_arcanum_7"],
+    15: ["warlock.mystic-arcanum_8"],
+    17: ["warlock.mystic_arcanum_9"],
+    20: ["warlock.eldritch_master"],
+  },
 
   featuresByLevel: {
     1: [
       {
-        id: "otherworldly_patron",
+        id: "warlock.otherworldly_patron",
         source: "class",
         level: 1,
         tags: ["subclass"],
       },
       {
-        id: "pact_magic",
+        id: "warlock.pact_magic",
         source: "class",
         level: 1,
         tags: ["spellcasting"],
@@ -32,27 +42,27 @@ export const WARLOCK: ClassTemplate = {
 
     2: [
       {
-        id: "eldritch_invocations",
+        id: "warlock.eldritch_invocations",
         source: "class" as const,
         level: 2,
-        grants: [{ type: "choice", id: "eldritch_invocations" }],
+        grants: [{ type: "choice", id: "eldritch_invocations", picks: 2 }],
         tags: ["build-choice"],
       },
     ],
 
     3: [
       {
-        id: "pact_boon",
+        id: "warlock.pact_boon",
         source: "class" as const,
         level: 3,
-        grants: [{ type: "choice", id: "pact_boon" }],
+        grants: [{ type: "choice", id: "pact_boon", picks: 1 }],
         tags: ["build-choice"],
       },
     ],
 
     11: [
       {
-        id: "mystic_arcanum_6",
+        id: "warlock.mystic_arcanum_6",
         source: "class",
         level: 11,
         tags: ["spellcasting"],
@@ -62,7 +72,7 @@ export const WARLOCK: ClassTemplate = {
 
     13: [
       {
-        id: "mystic_arcanum_7",
+        id: "warlock.mystic_arcanum_7",
         source: "class",
         level: 13,
         tags: ["spellcasting"],
@@ -71,7 +81,7 @@ export const WARLOCK: ClassTemplate = {
 
     15: [
       {
-        id: "mystic-arcanum_8",
+        id: "warlock.mystic-arcanum_8",
         source: "class",
         level: 15,
         tags: ["spellcasting"],
@@ -80,7 +90,7 @@ export const WARLOCK: ClassTemplate = {
 
     17: [
       {
-        id: "mystic_arcanum_9",
+        id: "warlock.mystic_arcanum_9",
         source: "class",
         level: 17,
         tags: ["spellcasting"],
@@ -89,7 +99,7 @@ export const WARLOCK: ClassTemplate = {
 
     20: [
       {
-        id: "eldritch_master",
+        id: "warlock.eldritch_master",
         source: "class" as const,
         level: 20,
         grants: [

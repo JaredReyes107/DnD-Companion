@@ -4,23 +4,32 @@ export const SWARMKEEPER: SubclassTemplate = {
   id: "swarmkeeper",
   classId: "ranger",
   source: "Tasha's Cauldron of Everything",
+  progression: {
+    3: [
+      "ranger.swarmkeeper.gathered_swarm",
+      "ranger.swarmkeeper.swarmkeeper_magic",
+    ],
+    7: ["ranger.swarmkeeper.writhing_tide"],
+    11: ["ranger.swarmkeeper.mighty_swarm"],
+    15: ["ranger.swarmkeeper.swarming_dispersal"],
+  },
 
   featuresByLevel: {
     3: [
       {
-        id: "gathered_swarm",
+        id: "ranger.swarmkeeper.gathered_swarm",
         source: "subclass" as const,
         level: 3,
         grants: [
           { type: "resource", id: "gathered_swarm" },
-          { type: "action", id: "gathered_swarm_attack" },
+          { type: "action", id: "gathered_swarm_damage" },
           { type: "action", id: "gathered_swarm_push" },
-          { type: "action", id: "gathered_swarm_move" },
+          { type: "action", id: "gathered_swarm_self_move" },
         ],
         tags: ["combat"],
       },
       {
-        id: "swarmkeeper_magic",
+        id: "ranger.swarmkeeper.swarmkeeper_magic",
         source: "subclass" as const,
         level: 3,
         tags: ["spells"],
@@ -29,7 +38,7 @@ export const SWARMKEEPER: SubclassTemplate = {
 
     7: [
       {
-        id: "writhing_tide",
+        id: "ranger.swarmkeeper.writhing_tide",
         source: "subclass" as const,
         level: 7,
         grants: [
@@ -42,7 +51,7 @@ export const SWARMKEEPER: SubclassTemplate = {
 
     11: [
       {
-        id: "mighty_swarm",
+        id: "ranger.swarmkeeper.mighty_swarm",
         source: "subclass" as const,
         level: 11,
         tags: ["combat"],
@@ -52,7 +61,7 @@ export const SWARMKEEPER: SubclassTemplate = {
 
     15: [
       {
-        id: "swarming_dispersal",
+        id: "ranger.swarmkeeper.swarming_dispersal",
         source: "subclass" as const,
         level: 15,
         grants: [

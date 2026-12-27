@@ -5,23 +5,35 @@ export const ARMORER: SubclassTemplate = {
   classId: "artificer",
   source: "Tasha's Cauldron of Everything",
 
+  progression: {
+    3: [
+      "artificer.armorer.tools_of_the_trade",
+      "artificer.armorer.armorer_spells",
+      "artificer.armorer.arcane_armor",
+      "artificer.armorer.armor_model",
+    ],
+    5: ["extra_attack"],
+    9: ["artificer.armorer.armor_modifications"],
+    15: ["artificer.armorer.perfected_armor"],
+  },
+
   featuresByLevel: {
     3: [
       {
-        id: "tools_of_the_trade",
+        id: "artificer.armorer.tools_of_the_trade",
         source: "subclass" as const,
         level: 3,
         tags: ["proficiency"],
         // TODO: Grant. heavy armor + smith's tools
       },
       {
-        id: "armorer_spells",
+        id: "artificer.armorer.armorer_spells",
         source: "subclass" as const,
         level: 3,
         tags: ["spells"],
       },
       {
-        id: "arcane_armor",
+        id: "artificer.armorer.arcane_armor",
         source: "subclass" as const,
         level: 3,
         grants: [
@@ -32,7 +44,7 @@ export const ARMORER: SubclassTemplate = {
         // TODO: Equipment. Item modifier
       },
       {
-        id: "armor_model",
+        id: "artificer.armorer.armor_model",
         source: "subclass" as const,
         level: 3,
         grants: [{ type: "action", id: "change_armor_model" }],
@@ -53,7 +65,7 @@ export const ARMORER: SubclassTemplate = {
 
     9: [
       {
-        id: "armor_modifications",
+        id: "artificer.armorer.armor_modifications",
         source: "subclass" as const,
         level: 9,
         tags: ["utility"],
@@ -63,7 +75,7 @@ export const ARMORER: SubclassTemplate = {
 
     15: [
       {
-        id: "perfected_armor",
+        id: "artificer.armorer.perfected_armor",
         source: "subclass" as const,
         level: 15,
         tags: ["combat", "defense"],

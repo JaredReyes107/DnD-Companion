@@ -4,18 +4,27 @@ export const SWASHBUCKLER: SubclassTemplate = {
   id: "swashbuckler",
   classId: "rogue",
   source: "Xanathar's Guide to Everything",
+  progression: {
+    3: [
+      "rogue.swashbuckler.fancy_footwork",
+      "rogue.swashbuckler.rakish_audacity",
+    ],
+    9: ["rogue.swashbuckler.panache"],
+    13: ["rogue.swashbuckler.elegant_maneuver"],
+    17: ["rogue.swashbuckler.master_duelist"],
+  },
 
   featuresByLevel: {
     3: [
       {
-        id: "fancy_footwork",
+        id: "rogue.swashbuckler.fancy_footwork",
         source: "subclass" as const,
         level: 3,
         grants: [{ type: "action", id: "fancy_footwork" }],
         tags: ["defense"],
       },
       {
-        id: "rakish_audacity",
+        id: "rogue.swashbuckler.rakish_audacity",
         source: "subclass" as const,
         level: 3,
         //TODO: Override. Append new description to Sneak Attack
@@ -25,7 +34,7 @@ export const SWASHBUCKLER: SubclassTemplate = {
 
     9: [
       {
-        id: "panache",
+        id: "rogue.swashbuckler.panache",
         source: "subclass" as const,
         level: 9,
         grants: [{ type: "action", id: "panache" }],
@@ -35,7 +44,7 @@ export const SWASHBUCKLER: SubclassTemplate = {
 
     13: [
       {
-        id: "elegant_maneuver",
+        id: "rogue.swashbuckler.elegant_maneuver",
         source: "subclass" as const,
         level: 13,
         grants: [{ type: "action", id: "elegant_maneuver" }],
@@ -45,7 +54,7 @@ export const SWASHBUCKLER: SubclassTemplate = {
 
     17: [
       {
-        id: "master_duelist",
+        id: "rogue.swashbuckler.master_duelist",
         source: "subclass" as const,
         level: 17,
         grants: [

@@ -3,8 +3,6 @@ import { ChoicePoolTemplate } from "@/core/entities/rules/choice-pool-template";
 export const WARLOCK_POOLS: Record<string, ChoicePoolTemplate> = {
   eldritch_invocations: {
     id: "eldritch_invocations",
-    sourceId: "warlock",
-    classId: "warlock",
     selectionTrigger: { type: "levelUp" },
     optionIds: [
       // PHB
@@ -65,13 +63,10 @@ export const WARLOCK_POOLS: Record<string, ChoicePoolTemplate> = {
       "invocation_rebuke_of_the_talisman",
       "invocation_undying_servitude",
     ],
-    picksAtLevel: { 2: 2, 5: 3, 7: 4, 9: 5, 12: 6, 15: 7, 18: 8 },
   },
 
   pact_boon: {
     id: "pact_boon",
-    sourceId: "warlock",
-    classId: "warlock",
     selectionTrigger: { type: "levelUp" },
     optionIds: [
       "pact_of_the_blade",
@@ -79,6 +74,5 @@ export const WARLOCK_POOLS: Record<string, ChoicePoolTemplate> = {
       "pact_of_the_tome",
       "pact_of_the_talisman",
     ],
-    picksAtLevel: { 3: 1 },
   },
 };

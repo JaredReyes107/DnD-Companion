@@ -4,24 +4,30 @@ export const SHEPHERD: SubclassTemplate = {
   id: "shepherd",
   classId: "druid",
   source: "tce",
+  progression: {
+    2: ["druid.shepherd.speech_of_the_woods", "druid.shepherd.spirit_totem"],
+    6: ["druid.shepherd.mighty_summoner"],
+    10: ["druid.shepherd.guardian_spirit"],
+    14: ["druid.shepherd.faithful_summons"],
+  },
 
   featuresByLevel: {
     2: [
       {
-        id: "speech_of_the_woods",
+        id: "druid.shepherd.speech_of_the_woods",
         source: "subclass" as const,
         level: 2,
         tags: ["utility", "roleplay", "language"],
         // TODO: language system — speak with beasts/fey, share with allies who know Druidic
       },
       {
-        id: "spirit_totem",
+        id: "druid.shepherd.spirit_totem",
         source: "subclass" as const,
         level: 2,
         grants: [
           { type: "resource", id: "spirit_totem" },
-          { type: "resource", id: "spirit_totem_summon" },
-          { type: "resource", id: "spirit_totem_move" },
+          { type: "action", id: "spirit_totem_summon" },
+          { type: "action", id: "spirit_totem_move" },
         ],
         tags: ["support", "build-choice"],
         // TODO: Totem choice system (Bear/Hawk/Unicorn)
@@ -31,7 +37,7 @@ export const SHEPHERD: SubclassTemplate = {
 
     6: [
       {
-        id: "mighty_summoner",
+        id: "druid.shepherd.mighty_summoner",
         source: "subclass" as const,
         level: 6,
         tags: ["summoning", "passive"],
@@ -41,7 +47,7 @@ export const SHEPHERD: SubclassTemplate = {
 
     10: [
       {
-        id: "guardian_spirit",
+        id: "druid.shepherd.guardian_spirit",
         source: "subclass" as const,
         level: 10,
         tags: ["summoning", "healing"],
@@ -51,7 +57,7 @@ export const SHEPHERD: SubclassTemplate = {
 
     14: [
       {
-        id: "faithful_summons",
+        id: "druid.shepherd.faithful_summons",
         source: "subclass" as const,
         level: 14,
         grants: [

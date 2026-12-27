@@ -4,18 +4,26 @@ export const CREATION: SubclassTemplate = {
   id: "creation",
   classId: "bard",
   source: "Tasha's Cauldron of Everything",
+  progression: {
+    3: [
+      "bard.creation.mote_of_potential",
+      "bard.creation.performance_of_creation",
+    ],
+    6: ["bard.creation.animating_performance"],
+    14: ["bard.creation.creative_crescendo"],
+  },
 
   featuresByLevel: {
     3: [
       {
-        id: "mote_of_potential",
+        id: "bard.creation.mote_of_potential",
         source: "subclass" as const,
         level: 3,
         tags: [],
         // TODO: Inspiration hook
       },
       {
-        id: "performance_of_creation",
+        id: "bard.creation.performance_of_creation",
         source: "subclass" as const,
         level: 3,
         grants: [
@@ -29,7 +37,7 @@ export const CREATION: SubclassTemplate = {
 
     6: [
       {
-        id: "animating_performance",
+        id: "bard.creation.animating_performance",
         source: "subclass" as const,
         level: 6,
         grants: [
@@ -44,7 +52,7 @@ export const CREATION: SubclassTemplate = {
 
     14: [
       {
-        id: "creative_crescendo",
+        id: "bard.creation.creative_crescendo",
         source: "subclass" as const,
         level: 14,
         tags: [],

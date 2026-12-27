@@ -3,8 +3,6 @@ import { ChoicePoolTemplate } from "@/core/entities/rules/choice-pool-template";
 export const ARTIFICER_POOLS: Record<string, ChoicePoolTemplate> = {
   infusions_known: {
     id: "infusions_known",
-    sourceId: "artificer",
-    classId: "artificer",
     selectionTrigger: { type: "levelUp" },
     optionIds: [
       "arcane_propulsion_armor",
@@ -24,6 +22,5 @@ export const ARTIFICER_POOLS: Record<string, ChoicePoolTemplate> = {
       "returning_weapon",
       "spell_refueling_ring",
     ],
-    picksAtLevel: { 2: 4, 6: 6, 10: 8, 14: 10, 18: 12 },
   },
 };

@@ -5,10 +5,17 @@ export const BEAST: SubclassTemplate = {
   classId: "barbarian",
   source: "Tasha's Cauldron of Everything",
 
+  progression: {
+    3: ["barbarian.beast.form_of_the_beast"],
+    6: ["barbarian.beast.bestial_soul"],
+    10: ["barbarian.beast.infectious_fury"],
+    14: ["barbarian.beast.call_the_hunt"],
+  },
+
   featuresByLevel: {
     3: [
       {
-        id: "form_of_the_beast",
+        id: "barbarian.beast.form_of_the_beast",
         source: "subclass",
         level: 3,
         grants: [
@@ -22,17 +29,17 @@ export const BEAST: SubclassTemplate = {
 
     6: [
       {
-        id: "bestial_soul",
+        id: "barbarian.beast.bestial_soul",
         source: "subclass",
         level: 6,
-        grants: [{ type: "choice", id: "bestial_soul_movement" }],
+        grants: [{ type: "choice", id: "bestial_soul_movement", picks: 1 }],
         tags: ["passive", "combat"],
       },
     ],
 
     10: [
       {
-        id: "infectious_fury",
+        id: "barbarian.beast.infectious_fury",
         source: "subclass",
         level: 10,
         grants: [
@@ -45,7 +52,7 @@ export const BEAST: SubclassTemplate = {
 
     14: [
       {
-        id: "call_the_hunt",
+        id: "barbarian.beast.call_the_hunt",
         source: "subclass",
         level: 14,
         grants: [

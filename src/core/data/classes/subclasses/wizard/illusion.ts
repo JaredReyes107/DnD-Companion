@@ -4,17 +4,26 @@ export const ILLUSION: SubclassTemplate = {
   id: "illusion",
   classId: "wizard",
   source: "Player's Handbook",
+  progression: {
+    2: [
+      "wizard.illusion.illusion_savant",
+      "wizard.illusion.improved_minor_illusion",
+    ],
+    6: ["wizard.illusion.malleable_illusions"],
+    10: ["wizard.illusion.illusory_self"],
+    14: ["wizard.illusion.illusory_reality"],
+  },
 
   featuresByLevel: {
     2: [
       {
-        id: "illusion_savant",
+        id: "wizard.illusion.illusion_savant",
         source: "subclass" as const,
         level: 2,
         tags: ["proficiency", "passive"],
       },
       {
-        id: "improved_minor_illusion",
+        id: "wizard.illusion.improved_minor_illusion",
         source: "subclass" as const,
         level: 2,
         tags: ["spells", "passive"],
@@ -24,7 +33,7 @@ export const ILLUSION: SubclassTemplate = {
 
     6: [
       {
-        id: "malleable_illusions",
+        id: "wizard.illusion.malleable_illusions",
         source: "subclass" as const,
         level: 6,
         grants: [{ type: "action", id: "malleable_illusions" }],
@@ -34,7 +43,7 @@ export const ILLUSION: SubclassTemplate = {
 
     10: [
       {
-        id: "illusory_self",
+        id: "wizard.illusion.illusory_self",
         source: "subclass" as const,
         level: 10,
         grants: [
@@ -47,7 +56,7 @@ export const ILLUSION: SubclassTemplate = {
 
     14: [
       {
-        id: "illusory_reality",
+        id: "wizard.illusion.illusory_reality",
         source: "subclass" as const,
         level: 14,
         grants: [{ type: "action", id: "illusory_reality" }],

@@ -6,9 +6,7 @@ export const RANGER_POOLS: Record<string, ChoicePoolTemplate> = {
   ...HUNTER_POOLS,
 
   fighting_style_ranger: {
-    id: "maneuvers",
-    sourceId: "fighter",
-    classId: "fighter",
+    id: "fighting_style_ranger",
     selectionTrigger: { type: "levelUp" },
     optionIds: [
       "fighting_style_archery",
@@ -16,7 +14,6 @@ export const RANGER_POOLS: Record<string, ChoicePoolTemplate> = {
       "fighting_style_dueling",
       "fighting_style_two_weapon_fighting",
     ],
-    picksAtLevel: { 3: 1 },
     allowDuplicates: false,
   },
 };

@@ -5,19 +5,26 @@ export const STORM_HERALD: SubclassTemplate = {
   classId: "barbarian",
   source: "Xanathar's Guide to Everything",
 
+  progression: {
+    3: ["barbarian.storm_herald.storm_aura"],
+    6: ["barbarian.storm_herald.storm_soul"],
+    10: ["barbarian.storm_herald.shielding_storm"],
+    14: ["barbarian.storm_herald.raging_storm"],
+  },
+
   featuresByLevel: {
     3: [
       {
-        id: "storm_aura",
+        id: "barbarian.storm_herald.storm_aura",
         source: "subclass",
         level: 3,
-        grants: [{ type: "choice", id: "storm_aura_environment" }],
+        grants: [{ type: "choice", id: "storm_aura_environment", picks: 1 }],
         tags: ["combat", "build-choice"],
       },
     ],
     6: [
       {
-        id: "storm_soul",
+        id: "barbarian.storm_herald.storm_soul",
         source: "subclass",
         level: 6,
         tags: ["passive", "defense"],
@@ -26,7 +33,7 @@ export const STORM_HERALD: SubclassTemplate = {
     ],
     10: [
       {
-        id: "shielding_storm",
+        id: "barbarian.storm_herald.shielding_storm",
         source: "subclass",
         level: 10,
         tags: ["passive", "defense"],
@@ -35,7 +42,7 @@ export const STORM_HERALD: SubclassTemplate = {
     ],
     14: [
       {
-        id: "raging_storm",
+        id: "barbarian.storm_herald.raging_storm",
         source: "subclass",
         level: 14,
         tags: ["combat"],

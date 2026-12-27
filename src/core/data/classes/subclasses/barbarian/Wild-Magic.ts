@@ -1,14 +1,24 @@
 import { SubclassTemplate } from "@/core/entities/rules/subclass-template";
 
 export const WILD_MAGIC: SubclassTemplate = {
-  id: "wild_magic",
+  id: "wild_magic_barbarian",
   classId: "barbarian",
   source: "Tasha's Cauldron of Everything",
+
+  progression: {
+    3: [
+      "barbarian.wild_magic_barbarian.magic_awareness",
+      "barbarian.wild_magic_barbarian.wild_surge",
+    ],
+    6: ["barbarian.wild_magic_barbarian.bolstering_magic"],
+    10: ["barbarian.wild_magic_barbarian.unstable_backlash"],
+    14: ["barbarian.wild_magic_barbarian.controlled_surge"],
+  },
 
   featuresByLevel: {
     3: [
       {
-        id: "magic_awareness",
+        id: "barbarian.wild_magic_barbarian.magic_awareness",
         source: "subclass",
         level: 3,
         grants: [
@@ -18,30 +28,20 @@ export const WILD_MAGIC: SubclassTemplate = {
         tags: ["utility"],
       },
       {
-        id: "wild_surge",
+        id: "barbarian.wild_magic_barbarian.wild_surge",
         source: "subclass",
         level: 3,
-        grants: [
-          ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
-            type: "action" as const,
-            id: `wild_surge_${n}`,
-          })),
-          { type: "action", id: "wild_surge_teleport" },
-          { type: "action", id: "wild_surge_spirit" },
-          { type: "action", id: "wild_surge_light_bolt" },
-        ],
         tags: ["combat"],
       }, // the d8 roll is physical; the player taps the result
     ],
 
     6: [
       {
-        id: "bolstering_magic",
+        id: "barbarian.wild_magic_barbarian.bolstering_magic",
         source: "subclass",
         level: 6,
         grants: [
-          { type: "action", id: "bolstering_magic_bonus" },
-          { type: "action", id: "bolstering_magic_slot" },
+          { type: "action", id: "bolstering_magic" },
           { type: "resource", id: "bolstering_magic" },
         ],
         tags: ["support", "utility"],
@@ -49,7 +49,7 @@ export const WILD_MAGIC: SubclassTemplate = {
     ],
     10: [
       {
-        id: "unstable_backlash",
+        id: "barbarian.wild_magic_barbarian.unstable_backlash",
         source: "subclass",
         level: 10,
         grants: [{ type: "action", id: "unstable_backlash" }],
@@ -58,7 +58,7 @@ export const WILD_MAGIC: SubclassTemplate = {
     ],
     14: [
       {
-        id: "controlled_surge",
+        id: "barbarian.wild_magic_barbarian.controlled_surge",
         source: "subclass",
         level: 14,
         tags: ["passive"],
