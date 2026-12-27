@@ -16,6 +16,8 @@ the player chooses how to pay, and a pure pipeline validates and applies it.
   - `resource`: one resource out of a **group** (e.g. any spell slot). Candidates are group
     members the character owns, filtered by rank bounds.
 - `E.param(id)` reads a param inside a delta; `E.lookup` maps a param value to a price.
+- `E.param(id)` may also feed effect fields such as `modifyResource.amount`,
+  `applyStatus.durationRounds`, `heal.amount`, and `gainTempHp.amount`.
 
 ## Groups and rank
 
@@ -69,3 +71,7 @@ execute; one option with a range, show the stepper; several options, show `CostB
 legacy spends in effects, unique option ids (per action and globally), unique line keys and param
 ids per option, at least one line per option, every param reference declared, every resource
 param names a non-empty group, every cost-line resource exists, every group member has a rank.
+
+Registry integrity also requires that an effect referencing `E.param(id)` is reachable only from
+cost options that declare `id`. Parameters are scoped to the selected option; the engine has no
+separate cost-free action-level parameter scope in Phase 1.

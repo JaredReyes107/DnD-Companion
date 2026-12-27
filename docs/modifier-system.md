@@ -83,6 +83,8 @@ Defined in `src/core/entities/rules/stats.types.ts`:
 type StatModel =
   | { type: "ability"; ability: Ability }           // STR, DEX, CON, INT, WIS, CHA
   | { type: "check"; nodeId: string }               // any CheckNode id (skill, save, tool)
+  | { type: "movement"; mode: string }              // feet, open/localized movement mode id
+  | { type: "sense"; sense: string }                // feet, open/localized sense id
   | { type: "derived"; key: DerivedStatKey }        // maxHp, speed, initiative, ac, ...
   | { type: "spellcasting"; sourceId: string; key: SpellcastingStatKey }
   | { type: "spellcastingByAbility"; ability: Ability; key: SpellcastingStatKey }
@@ -93,6 +95,12 @@ type DerivedStatKey = "maxHp" | "speed" | "initiative" | "ac" | "spellAttackModi
                     | "spellSaveDC" | "concentrationLimit" | "proficiencyBonus";
 type SpellcastingStatKey = "attackModifier" | "saveDC";
 ```
+
+Movement modes and senses default to `0` feet. Walking remains the derived `"speed"` stat.
+Movement and sense ids are open strings and are matched exactly; modifiers do not infer
+hierarchy for these variants. Stat resolution uses dependency tiers: abilities/PB, walking
+speed, other movement/senses, then all remaining stats. `E.stat(...)` may reference only an
+earlier tier.
 
 **Hierarchical `check` targeting** is the key design. A modifier targeting `{ type: "check", nodeId: "skillCheck" }` applies to every skill check. A modifier targeting `{ type: "check", nodeId: "skillCheck.STR" }` applies to every STR-based skill — including any skill whose character `abilityOverride` points to STR. This is resolved by `matchesStatTarget` in `stat-targeting.ts`.
 
@@ -202,6 +210,12 @@ Three storage locations:
 
 `resolveAdvantageState(character, nodeId)` merges all three sources, walks the CheckNode ancestry chain, filters by `condition`, and applies the character's `advantageStackingRule`.
 
+`condition` is also the resource-gated-passive primitive. Modifier and advantage conditions
+should use `P.resourceAtLeast(...)` or a numeric `compare` expression over `E.resource(...)`.
+The evaluation context requires `resolveResource`; a missing resolver is a compile/type error,
+not a silent runtime fallback. Resource conditions do not re-enter stat resolution and use
+`createResourceContext` cycle protection.
+
 Two stacking modes:
 - `"raw"` (5e default): any advantage + any disadvantage = none, regardless of counts.
 - `"oneToOne"` (optional house rule): instances cancel one-for-one; the remainder polarity wins.
@@ -248,8 +262,13 @@ One expression language for modifier values, resource maximums and predicates.
 - `classLevel(classId, subclassId?)`: without a subclass it matches any subclass; with one it gates on it.
 - `table(by, steps, below=0)`: the value of the largest key `<= by`. Steps are constants. This is how
   level progressions (Rage, Superiority Dice, spell slots) are data.
+- `unbounded`: JSON-safe expression `{ type: "unbounded" }` that evaluates to `Infinity` at runtime.
+  Template integrity rejects raw non-finite numbers while allowing this expression.
+- `param(id)`: reads a value selected in the active cost option. It is valid only in fields that
+  are reachable from a cost option which declares that param.
 - `casterLevel`: multiclass caster level. Full casters count fully, half and third round down, unless
-  the template sets `roundUp` (Artificer). Pact casters do not count.
+  the template sets `roundUp` (Artificer). Pact casters do not count. For a single standard
+  half-caster (Ranger/Paladin), use `floor(level / 2)`; Artificer uses `ceil(level / 2)`.
 - Evaluation is three-valued: `number | undefined`. `undefined` means "cannot tell" and propagates.
   `stat` leaves are unknown during stat resolution (circular), and `resource` leaves need an injected
   resolver (`ExprContext.resolveResource`).

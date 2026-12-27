@@ -184,14 +184,24 @@ Passive advantage instances are rebuilt on every character save by `buildCharact
 
 ## 6. Resources: state vs derived
 
-`ResourceInstance` stores only `{ resourceId, spent }`.
+`ResourceInstance` stores `{ resourceId, spent }` for depleting resources and may also store
+`{ resourceId, held }` for accumulating resources.
 
 ```text
 max     = evaluate(resolvedTemplate.max)      // Expr; class level, ability, tables, overrides
-current = max - spent  (floored at 0)
+depleting current = max - spent (floored at 0)
+accumulating current = min(held ?? initial, max) (floored at 0)
 ```
 
-Rests and turn triggers call restoreResources(character, triggers). For each instance it reads the resolved recharge, picks the first rule matching a trigger (in priority order; a long rest tries longRest first, then shortRest), checks when against the resource’s current value, then sets spent = max - newCurrent. Unbounded resources are skipped. applyTimingTriggers also clears matching choice pools.
+Accumulating resources preserve held quantity when `max` rises and clamp reads when `max`
+falls. Recharge operates on `held`; `spent` is deleted and ignored for accumulating instances.
+`initial` defaults to `0` and is allowed only for accumulating resources.
+
+Rests and turn triggers call restoreResources(character, triggers). For each instance it reads
+the resolved recharge, picks the first rule matching a trigger (in priority order; a long rest
+tries longRest first, then shortRest), checks when against the resource's current value, then
+updates `spent` or `held` through `setResourceCurrent`. Unbounded resources are skipped.
+`applyTimingTriggers` also clears matching choice pools.
 
 ## 7. Actions: derived
 
@@ -206,7 +216,7 @@ missing resource instance means unavailable, not an exception.
 
 Phase 1 establishes these modeled primitives:
 
-- **Accumulating resources**: `ResourceInstance` retains a held quantity while `spent = max - held` derives current; held values clamp through resource max changes.
+- **Accumulating resources**: `ResourceInstance.held` retains the held quantity; `spent` is deleted and ignored, and reads clamp to the resolved max.
 - **Unlimited uses**: `E.unbounded()` is a JSON-safe expression that evaluates to runtime `Infinity`; templates reject non-finite number literals.
 - **Variable costs**: a selected `costOption` scopes named parameters for payment and effect expressions, with integrity validation for declared params.
 - **Defenses and status timing**: defense grants combine resistance, vulnerability, immunity, and condition immunity; status start/end timing triggers apply lifecycle behavior.

@@ -172,11 +172,12 @@ classDiagram
         +String id
         +String[] tags
         +FeatureGrant[] grants
+        +("full" | "partial" | "descriptive")? modeling
     }
 
     class FeatureGrant {
         <<discriminated union>>
-        type: "resource" | "action" | "modifier" | "choice" | "proficiency" | "language" | "advantage"
+        type: "resource" | "action" | "modifier" | "choice" | "proficiency" | "language" | "advantage" | "defense" | "override"
     }
 
     FeatureTemplate *-- FeatureGrant
@@ -199,10 +200,13 @@ classDiagram
         +Num rank
         +Recharge recharge
         +String[] groups
+        +("depleting" | "accumulating")? mode
+        +Num? initial
     }
     class ResourceInstance {
         +String resourceId
         +int spent
+        +number? held
     }
     class OverrideTemplate {
         +String id
@@ -220,7 +224,10 @@ classDiagram
     ResolvedTemplate ..> OverrideTemplate : trail
 ```
 
-`ResourceInstance` holds only usage. `max` and `current` are derived (`engine.md`).
+`ResourceInstance` holds usage state. `spent` is used by depleting resources; accumulating
+resources use `held` and ignore `spent`. For accumulating resources, `held ?? initial` is
+preserved and clamped by the resolved max as it rises or falls. `max` and `current` are derived
+from templates and character state (`engine.md`).
 `OverrideTemplate`s are granted by features and options and applied at read time (`overrides.md`).
 
 ---
@@ -279,7 +286,7 @@ classDiagram
 
 **Key design decisions:**
 
-- `OptionGrant` is `Exclude<FeatureGrant, { type: "choice" }>` — options can grant resources, actions, modifiers, features, proficiencies, languages, advantages, and overrides, but cannot grant further choice pools. This prevents circular resolution.
+- `OptionGrant` is `Exclude<FeatureGrant, { type: "choice" }>` — options can grant resources, actions, modifiers, features, proficiencies, languages, advantages, defenses, and overrides, but cannot grant further choice pools. This prevents circular resolution.
 - `OptionTemplate.poolIds` is a string array — an option can belong to multiple pools (e.g. `fighting_style_defense` is valid for Fighter, Paladin, Ranger, and Swords Bard). Each class defines its own pool restricting which options it includes.
 - `OptionTemplate.eligibility` is an optional `EligibilityCondition` gate. `getEligibleOptionsForPool(character, poolId)` filters the pool's options by this condition automatically.
 - Shared options (fighting styles, etc.) live in `src/core/data/rules/options/shared/` and are imported only by the root `options.ts` aggregator.
@@ -314,6 +321,11 @@ classDiagram
 - `StatusInstance.id` is `${statusId}:${sourceId}`, so re-applying the same condition from the same source refreshes (replaces) it rather than stacking.
 - `getStatusModifierInstances(character)` and `getStatusAdvantageInstances(character)` extract the active effects for inclusion in the modifier pool and advantage resolution respectively.
 - `cascadeStatusRemoval` in `runtime-effects-helper.ts` handles any cleanup side-effects when a status expires (e.g. removing modifier instances that were explicitly bound to that status).
+- Status templates may grant defenses with `{ type: "defense"; id }`. A `DefenseTemplate`
+  is informational and may reference damage types, status ids, or a predicate condition.
+- `TimingTrigger` includes `statusStart(statusId)` and `statusEnd(statusId)` forms.
+  `applyStatus` fires start triggers and status removal fires end triggers; matching is exact
+  by `statusId`.
 
 ---
 

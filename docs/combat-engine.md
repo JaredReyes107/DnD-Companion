@@ -155,13 +155,24 @@ All helpers in `take-action.ts` return a new `Character` (immutable — no mutat
 
 | Helper | What it modifies |
 |---|---|
-| `applyResourceDelta(character, resourceId, amount)` | `character.resources[id].spent` |
+| `applyResourceDelta(character, resourceId, amount)` | `spent` for depleting resources or `held` for accumulating resources |
 | `applyResourceConversion(character, effect)` | Two resource spent atomically |
 | `applyRuntimeModifier(character, modifier, expiry?)` | `combatState.runtimeModifiers` |
 | `applyRuntimeAdvantage(character, nodeId, polarity, sourceId, expiry?)` | `combatState.runtimeAdvantageInstances` |
+| `heal(character, amount)` | Owner HP, clamped to resolved maximum HP; resets death saves at 0 HP |
+| `gainTempHp(character, amount)` | Owner temp HP, retaining the higher of current and requested values |
 | `isActionAvailable(character, action)` | (read-only) checks economy + resource cost |
 
 `applyStatus` and status removal (`removeStatusesById`, `revokeRuntimeEffectsBySource`, `cascadeStatusRemoval`) live in `src/core/rules/combat/runtime-effects-helper.ts`.
+
+`heal` and `gainTempHp` are owner-only deterministic action effects in this phase.
+`heal.amount` and `gainTempHp.amount` may use `Num` expressions, including `E.hp("max")`
+and `E.param(...)`, but rolled healing remains manual. Targeting another creature is deferred.
+
+Status start/end lifecycle triggers are timing rules, not general status-bound effect types:
+`statusStart` fires when `applyStatus` adds a status and `statusEnd` fires when
+`removeStatusInstance` removes it. Defense grants such as rage resistance are resolved
+through the grant/status model and remain informational rather than automated damage.
 
 ---
 
