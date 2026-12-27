@@ -1,4 +1,6 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
+import { spend } from "@/core/data/actions/cost-builders";
+import { E } from "@/core/entities/rules/expr/expr";
 
 export const DREAMS_ACTIONS: Record<string, ActionInstance> = {
   balm_of_the_summer_court: {
@@ -6,8 +8,24 @@ export const DREAMS_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "dreams",
     duration: { kind: "economy", slot: "bonusAction" },
     boards: ["combat"],
-    effects: [],
-    // TODO: spend any number of dice from balm_of_the_summer_court — needs partial-resource-spend support, not a flat -1, the player chooses how many dice to use per cast
+    costOptions: [
+      {
+        id: "balm_of_the_summer_court_dice",
+        params: [
+          {
+            id: "dice",
+            kind: "range",
+            min: E.n(1),
+            max: E.min(
+              E.resource("balm_of_the_summer_court", "current"),
+              E.div(E.classLevel("druid"), E.n(2)),
+            ),
+          },
+        ],
+        lines: [spend("balm_of_the_summer_court", E.param("dice"))],
+      },
+    ],
+    effects: [{ type: "gainTempHp", amount: E.param("dice") }],
   },
   hidden_paths_self: {
     id: "hidden_paths_self",

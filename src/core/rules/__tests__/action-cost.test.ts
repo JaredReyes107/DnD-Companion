@@ -162,6 +162,34 @@ describe("Font of Magic", () => {
   });
 });
 
+describe("Balm of the Summer Court", () => {
+  it("offers dice up to half druid level and grants matching temp HP", () => {
+    const c = makeChar(
+      [["druid", 10, "dreams"]],
+      { balm_of_the_summer_court: 0 },
+      true,
+    );
+    const choice = choicesOf("balm_of_the_summer_court", c)[0];
+
+    expect(choice.ranges).toEqual([{ id: "dice", min: 1, max: 5 }]);
+
+    const dispatch = jest.fn();
+    const result = executeAction(getActionById("balm_of_the_summer_court"), {
+      character: c,
+      dispatch,
+      payment: {
+        optionId: choice.optionId,
+        params: withRangeValues(choice, { dice: 3 }),
+      },
+    });
+
+    expect(result).toEqual({ ok: true });
+    const out = dispatch.mock.calls[0][0] as Character;
+    expect(out.resources.balm_of_the_summer_court.spent).toBe(3);
+    expect(out.hitPoints.temporalHP).toBe(3);
+  });
+});
+
 describe("Lay on Hands", () => {
   const paladin = (spent: number) =>
     makeChar([["paladin", 5]], { lay_on_hands: spent }, true); // pool 25

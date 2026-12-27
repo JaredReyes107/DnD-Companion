@@ -83,8 +83,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-variable-cost-re-triage | A+R | Re-triage variable-cost hits | DONE | - |
 | 1.6-P-variable-cost-design | M | Design variable-cost primitive | DONE | 1.6-P-variable-cost-re-triage |
 | 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | DONE | 1.6-P-variable-cost-design |
-| 1.6-P-variable-cost-data | A | Migrate variable-cost example | CURRENT | 1.6-P-variable-cost-impl |
-| 1.6-P-variable-cost-integrity | A | Validate variable-cost references | BLOCKED | blocked on: 1.6-P-variable-cost-data |
+| 1.6-P-variable-cost-data | A | Migrate variable-cost example | DONE | 1.6-P-variable-cost-impl |
+| 1.6-P-variable-cost-integrity | A | Validate variable-cost references | CURRENT | 1.6-P-variable-cost-data |
 | 1.6-data-variable-cost-migrate | A+R | Migrate costOptions-expressible variable costs | TODO | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
 | 1.6-data-fallback-payers | A+R | Migrate fallback payer cluster to costOptions | TODO | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
 | 1.6-P-unlimited-uses-re-triage | A+R | Re-triage unlimited-uses gap cluster | DONE | none |
@@ -475,6 +475,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-status-bound-effect-integrity | `0f5b2d7` | Added defense grant, damage type, status ID, nested resource, and Rage registry integrity coverage; next CURRENT is 1.6-P-status-timing-triggers-impl. |
 | 2026-12-26 | Copilot | 1.6-P-status-timing-triggers-impl | `42317c3` | Added action/combat lifecycle expiry conditions and sweep events, with damage/healing trigger integration and focused matching coverage. |
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-impl | `ca68cb8` | Scoped selected payment params into action effect expression contexts and added heal, temporary HP, resource gain, and status-duration coverage. |
+| 2026-12-26 | Copilot | 1.6-P-variable-cost-data | `2549ece` | Migrated Balm of the Summer Court to a range cost capped by remaining dice and half druid level, with parameter-fed temporary HP. |
 
 ## 4. Open questions
 
