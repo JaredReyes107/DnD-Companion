@@ -110,6 +110,42 @@ describe("cost options are well formed", () => {
     );
     expect(bad).toEqual([]);
   });
+
+  it("effect param references are declared by every cost option", () => {
+    const bad = actions.flatMap((action) => {
+      const used = new Set<string>();
+      for (const effect of action.effects) {
+        if (
+          effect.type === "modifyResource" ||
+          effect.type === "applyStatus" ||
+          effect.type === "heal" ||
+          effect.type === "gainTempHp"
+        ) {
+          if ("amount" in effect) paramIds(effect.amount, used);
+          if (
+            effect.type === "applyStatus" &&
+            effect.durationRounds !== undefined
+          ) {
+            paramIds(effect.durationRounds, used);
+          }
+        }
+      }
+      if (used.size === 0) return [];
+
+      const options = action.costOptions ?? [];
+      if (options.length === 0)
+        return [...used].map((id) => `${action.id}: effect param ${id}`);
+
+      return [...used].flatMap((id) =>
+        options
+          .filter(
+            (option) => !(option.params ?? []).some((param) => param.id === id),
+          )
+          .map((option) => `${action.id}/${option.id}: effect param ${id}`),
+      );
+    });
+    expect(bad).toEqual([]);
+  });
 });
 
 describe("resources", () => {
