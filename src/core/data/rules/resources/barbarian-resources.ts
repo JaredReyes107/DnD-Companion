@@ -1,4 +1,5 @@
 import { E } from "@/core/entities/rules/expr/expr";
+import { P } from "@/core/entities/rules/predicate/predicate";
 import { ResourceTemplate } from "@/core/entities/rules/resource-template";
 
 import { ANCESTRAL_GUARDIAN_RESOURCES } from "./barbarian/ancestral-guardian-resources";
@@ -21,15 +22,17 @@ export const BARBARIAN_RESOURCES: Record<string, ResourceTemplate> = {
   rage: {
     id: "rage",
     category: "class_features",
-    // TODO(unlimited): Infinity isn't JSON-safe; persistence fix deferred.
-    max: E.table(E.classLevel("barbarian"), {
-      1: 2,
-      3: 3,
-      6: 4,
-      12: 5,
-      17: 6,
-      20: Infinity,
-    }),
+    max: E.when(
+      P.minClassLevel("barbarian", 20),
+      E.unbounded(),
+      E.table(E.classLevel("barbarian"), {
+        1: 2,
+        3: 3,
+        6: 4,
+        12: 5,
+        17: 6,
+      }),
+    ),
 
     tags: ["combat", "damage", "resistance"],
     origin: { book: "PHB" },

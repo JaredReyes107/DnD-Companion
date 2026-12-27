@@ -35,7 +35,7 @@ export function resolvedResource(
     .template;
 }
 
-/** Pure max evaluation. Infinity (Rage 20) survives floor; see TODO(unlimited). */
+/** Pure max evaluation. Unbounded resources evaluate to Infinity at runtime. */
 export function resolveResourceMax(
   template: ResourceTemplate,
   ctx: ExprContext,

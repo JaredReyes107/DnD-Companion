@@ -115,8 +115,7 @@ describe("class resource tables", () => {
       undefined,
       expand({ 1: 2, 3: 3, 6: 4, 12: 5, 17: 6 }).filter(([l]) => l < 20),
     );
-    // TODO(unlimited): update when Infinity is replaced by a persistable representation
-    it("level 20 is unlimited (Infinity placeholder)", () => {
+    it("level 20 is unlimited", () => {
       expect(maxOf("rage", makeCtx([["barbarian", 20]]))).toBe(Infinity);
     });
   });
