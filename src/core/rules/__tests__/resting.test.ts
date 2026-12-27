@@ -13,6 +13,7 @@ import {
 import { endCombat } from "@/core/rules/combat/combat-helper";
 import { onEndTurn, onStartTurn } from "@/core/systems/combat/combat-triggers";
 import { registerHomebrewOption } from "@/core/data/registries/options.registry";
+import { isExpiredByEvent } from "@/core/rules/combat/expiry-helper";
 
 const pool = (id: string, type: "longRest" | "shortRest" | "levelUp") =>
   registerHomebrewPool({
@@ -192,6 +193,28 @@ describe("choice pools on rests", () => {
     const r = takeShortRest(picked());
     expect(sel(r, "t_rest_long")).toEqual(["x"]);
     expect(sel(r, "t_rest_short")).toEqual([]);
+  });
+});
+
+describe("status timing triggers", () => {
+  it("matches phase 1 action and combat lifecycle expiry events", () => {
+    expect(
+      isExpiredByEvent([{ type: "onAttackHit" }], { type: "attackHit" }),
+    ).toBe(true);
+    expect(
+      isExpiredByEvent([{ type: "onDamageTaken" }], { type: "damageTaken" }),
+    ).toBe(true);
+    expect(
+      isExpiredByEvent([{ type: "onHealingReceived" }], {
+        type: "healingReceived",
+      }),
+    ).toBe(true);
+    expect(
+      isExpiredByEvent([{ type: "onTurnEnd" }], {
+        type: "turnEnded",
+        round: 1,
+      }),
+    ).toBe(true);
   });
 });
 

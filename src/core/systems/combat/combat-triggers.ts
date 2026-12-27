@@ -36,6 +36,50 @@ export function onZeroHp(character: Character): Character {
   };
 }
 
+const onCombatEvent = (
+  character: Character,
+  event: Parameters<typeof sweepExpiredByEvent>[1],
+): Character =>
+  character.combatState
+    ? {
+        ...character,
+        combatState: sweepExpiredByEvent(
+          character.combatState,
+          event,
+          character,
+        ),
+      }
+    : character;
+
+export const onInitiativeRoll = (character: Character) =>
+  onCombatEvent(character, { type: "initiativeRoll" });
+export const onAttack = (character: Character) =>
+  onCombatEvent(character, { type: "attack" });
+export const onAttackHit = (character: Character) =>
+  onCombatEvent(character, { type: "attackHit" });
+export const onAttackMiss = (character: Character) =>
+  onCombatEvent(character, { type: "attackMiss" });
+export const onCriticalHit = (character: Character) =>
+  onCombatEvent(character, { type: "criticalHit" });
+export const onDamageRoll = (character: Character) =>
+  onCombatEvent(character, { type: "damageRoll" });
+export const onDamageTaken = (character: Character) =>
+  onCombatEvent(character, { type: "damageTaken" });
+export const onDamageDealt = (character: Character) =>
+  onCombatEvent(character, { type: "damageDealt" });
+export const onHealingReceived = (character: Character) =>
+  onCombatEvent(character, { type: "healingReceived" });
+export const onSavingThrow = (character: Character) =>
+  onCombatEvent(character, { type: "savingThrow" });
+export const onSkillCheck = (character: Character) =>
+  onCombatEvent(character, { type: "skillCheck" });
+export const onMovement = (character: Character) =>
+  onCombatEvent(character, { type: "movement" });
+export const onSpellCast = (character: Character) =>
+  onCombatEvent(character, { type: "spellCast" });
+export const onActivation = (character: Character) =>
+  onCombatEvent(character, { type: "activation" });
+
 export function onStartTurn(character: Character): Character {
   const advanced = startNewTurn(character);
   const swept: Character = advanced.combatState

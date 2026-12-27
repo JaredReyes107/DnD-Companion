@@ -79,10 +79,10 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-status-bound-effect-impl | A | Implement status-bound effect primitive | DONE | 1.6-P-status-bound-effect-design |
 | 1.6-P-status-bound-effect-data | A | Migrate Rage resistance defense | DONE | 1.6-P-status-bound-effect-impl, 1.6-fix-action-requires |
 | 1.6-P-status-bound-effect-integrity | A | Validate status-bound effect references | DONE | 1.6-P-status-bound-effect-data |
-| 1.6-P-status-timing-triggers-impl | A | Implement status timing triggers | CURRENT | 1.6-P-status-bound-effect-design |
+| 1.6-P-status-timing-triggers-impl | A | Implement status timing triggers | DONE | 1.6-P-status-bound-effect-design |
 | 1.6-P-variable-cost-re-triage | A+R | Re-triage variable-cost hits | DONE | - |
 | 1.6-P-variable-cost-design | M | Design variable-cost primitive | DONE | 1.6-P-variable-cost-re-triage |
-| 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | TODO | 1.6-P-variable-cost-design |
+| 1.6-P-variable-cost-impl | A | Implement variable-cost primitive | CURRENT | 1.6-P-variable-cost-design |
 | 1.6-P-variable-cost-data | A | Migrate variable-cost example | BLOCKED | blocked on: 1.6-P-variable-cost-impl |
 | 1.6-P-variable-cost-integrity | A | Validate variable-cost references | BLOCKED | blocked on: 1.6-P-variable-cost-data |
 | 1.6-data-variable-cost-migrate | A+R | Migrate costOptions-expressible variable costs | TODO | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
@@ -473,6 +473,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-status-bound-effect-impl | `a6cfce6` | Added defense templates and registry, defense grants for features/options/statuses, 5e damage effectiveness combination, and focused status-bound tests. |
 | 2026-12-26 | Copilot | 1.6-P-status-bound-effect-data | `28fb642` | Migrated Rage B/P/S resistance to a base defense template and the active `raging` status grant. |
 | 2026-12-26 | Copilot | 1.6-P-status-bound-effect-integrity | `0f5b2d7` | Added defense grant, damage type, status ID, nested resource, and Rage registry integrity coverage; next CURRENT is 1.6-P-status-timing-triggers-impl. |
+| 2026-12-26 | Copilot | 1.6-P-status-timing-triggers-impl | `42317c3` | Added action/combat lifecycle expiry conditions and sweep events, with damage/healing trigger integration and focused matching coverage. |
 
 ## 4. Open questions
 
