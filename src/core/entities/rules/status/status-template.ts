@@ -6,7 +6,7 @@ export type StatusKind = "condition" | "buff" | "debuff" | "aura";
 
 export type StatusGrant = Extract<
   FeatureGrant,
-  { type: "modifier" } | { type: "advantage" }
+  { type: "modifier" } | { type: "advantage" } | { type: "defense" }
 >;
 
 export type StatusTemplate = {
