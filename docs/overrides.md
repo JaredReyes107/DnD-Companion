@@ -148,7 +148,7 @@ non-resource overrides.
 | Actions (`resolveActiveActions`, `tab-actions`) | Resolved. Actions are derived from features, choices and defaults. |
 | Cost pipeline (`candidateResources`, `resourceRank`, `CostLine`) | Resolved |
 | Modifiers | Resolved in instantiation and refresh, including stat pool refresh. |
-| Statuses | Resolver supports them. No consumer is wired yet. |
+| Statuses | Resolved grants, `limitStat`, and `bindsSourceEffects` consume template resolution. |
 | UI trail / description sheet | **Not built.** `describe` patches are only recorded in the trail. |
 
 Build the `OverrideContext` once per render or per save (it walks features), then call
@@ -177,7 +177,5 @@ grants resolve, pool ids exist, and effect keys are unique. Run it separately fr
 
 ## Open items
 
-- `describe` composition and localized override text (the description sheet).
 - Provenance navigation (status → action → feature → class) depends on normalized `sourceId`.
 - Per-field value types in `PATCHABLE_FIELDS` so an editor can be generated from data.
-- Representation of unlimited uses in templates (see `engine.md`).

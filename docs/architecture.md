@@ -257,13 +257,5 @@ The following confirmed misplacements predate the current architecture and are t
   violates "entities contain no functions". They belong in `core/rules/expr/`.
 - `sourceId` is inconsistent across data (`storm` vs `storm_sorcery`, `whisper` vs `whispers`,
   `guardian` on armorer actions). Provenance navigation depends on it being normalized.
-- Rage level 20 uses `Infinity` inside a template table. Fine at runtime, but not JSON-safe once
-  templates become editable homebrew.
-
-- Resource-gated passives don’t deactivate: buildEvaluationContext has no resolveResource, so resource leaves are unknown and the “open” policy grants the bonus (Cloud Rune, Fire Rune always on).
-- ActionInstance.requires is never enforced in isActionAvailable.
-- Single-class half casters get wrong slot counts (getTotalCasterLevel floors).
-- Expertise and Fire Rune share no effectId, so they can stack.
-- Hit dice are not recovered on a long rest.
 - fighting_style_fighter/ranger/paladin pools all use id: "maneuvers".
 - storm-herald-pools and buildProficiencyPool use the string "onLevelUp" instead of { type: "levelUp" }.

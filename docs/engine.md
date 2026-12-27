@@ -138,6 +138,8 @@ flowchart TD
 | `applyAdvantage` | Injects `AdvantageInstance`(s) into `combatState.runtimeAdvantageInstances` with expiry |
 | `applyStatus` | Applies a `StatusInstance` to `combatState.statuses`; respects `limitStat` cap |
 | `endEffects` | Removes statuses by `statusId` and/or revokes all runtime effects from given `sourceId`s |
+| `heal` | Restores deterministic owner HP, clamped to maximum HP, and resets death saves at 0 HP |
+| `gainTempHp` | Sets owner temporary HP to the maximum of its current value and the requested amount |
 
 ### `ActionDuration`
 
@@ -200,14 +202,27 @@ grants, then choice grants. `resolveActiveActions(character, overrides?)` resolv
 `isActionAvailable` requires action economy **and** every resource effect to be satisfiable. A
 missing resource instance means unavailable, not an exception.
 
-## 8. Overrides
+## 8. Phase 1 primitive inventory
+
+Phase 1 establishes these modeled primitives:
+
+- **Accumulating resources**: `ResourceInstance` retains a held quantity while `spent = max - held` derives current; held values clamp through resource max changes.
+- **Unlimited uses**: `E.unbounded()` is a JSON-safe expression that evaluates to runtime `Infinity`; templates reject non-finite number literals.
+- **Variable costs**: a selected `costOption` scopes named parameters for payment and effect expressions, with integrity validation for declared params.
+- **Defenses and status timing**: defense grants combine resistance, vulnerability, immunity, and condition immunity; status start/end timing triggers apply lifecycle behavior.
+- **HP effects**: owner-only deterministic `heal` and `gainTempHp` effects use resolved maximum HP expressions; rolled healing remains manual.
+- **Movement and senses**: movement-mode and sense models resolve in tiered stat passes with open localized IDs and exact target matching.
+
+These primitives do not double-count gap inventory hits: each hit is assigned once to its primary ownership cluster.
+
+## 9. Overrides
 
 See `overrides.md`. Consumers read resolved templates, never raw ones, wherever a behaviour can be
 overridden (currently resources and actions).
 
 ---
 
-## 9. Resting and turns
+## 10. Resting and turns
 
 - `takeLongRest` and `takeShortRest` (`core/rules/character/resting.ts`) and
   `takeNaturalLongRest` restore resources by trigger via `applyTimingTriggers` /
@@ -215,4 +230,3 @@ overridden (currently resources and actions).
 - `endCombat` lives in `core/rules/combat/combat-helper.ts`.
 - Turn boundaries: `onStartTurn` sweeps expired effects, then recharges `roundStart`/`turnStart`;
   `onEndTurn` sweeps, then recharges `turnEnd`.
-- Hit dice are not yet recovered on a long rest (open).
