@@ -148,6 +148,50 @@ describe("resource templates", () => {
       void id;
     }
   });
+
+  it("rejects non-finite numeric literals and accepts JSON-safe unbounded uses", () => {
+    const hasNonFiniteNumber = (value: unknown): boolean => {
+      if (typeof value === "number") return !Number.isFinite(value);
+      if (Array.isArray(value))
+        return value.some((entry) => hasNonFiniteNumber(entry));
+      if (value && typeof value === "object") {
+        return Object.values(value).some((entry) => hasNonFiniteNumber(entry));
+      }
+      return false;
+    };
+
+    for (const [id, resource] of Object.entries(getResourceRegistry())) {
+      expect({
+        id,
+        templateIsJsonSafe: JSON.parse(JSON.stringify(resource)) as unknown,
+      }).not.toMatchObject({
+        templateIsJsonSafe: {
+          max: expect.objectContaining({ value: Infinity }),
+        },
+      });
+      expect(hasNonFiniteNumber(resource.max)).toBe(false);
+    }
+
+    const rageMax = getResourceRegistry().rage.max;
+    expect(JSON.parse(JSON.stringify(rageMax))).toEqual(rageMax);
+  });
+
+  it("Rage uses unbounded only in the barbarian level-20 branch", () => {
+    const rageMax = getResourceRegistry().rage.max;
+    expect(rageMax).toMatchObject({
+      type: "if",
+      when: {
+        type: "compare",
+        left: { type: "classLevel", classId: "barbarian" },
+        op: ">=",
+        right: { type: "const", value: 20 },
+      },
+      then: { type: "unbounded" },
+      else: {
+        type: "table",
+      },
+    });
+  });
 });
 
 describe("resource references", () => {

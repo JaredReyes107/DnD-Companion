@@ -91,8 +91,8 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | DONE | 1.6-P-unlimited-uses-re-triage |
 | 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | DONE | 1.6-P-unlimited-uses-design |
 | 1.6-P-unlimited-uses-data | A | Migrate Rage level-20 example | DONE | 1.6-P-unlimited-uses-impl |
-| 1.6-P-unlimited-uses-integrity | A | Validate unlimited-use references | CURRENT | 1.6-P-unlimited-uses-data |
-| 1.7 | A+R | Docs + exit gate | TODO | 1.6-P-resource-gated-passive-integrity, 1.6-P-status-bound-effect-integrity, 1.6-P-status-timing-triggers-impl, 1.6-P-variable-cost-integrity, 1.6-P-unlimited-uses-integrity, 1.6-P-hp-effect-integrity, 1.6-P-movement-senses-integrity, 1.6-fix-action-requires |
+| 1.6-P-unlimited-uses-integrity | A | Validate unlimited-use references | DONE | 1.6-P-unlimited-uses-data |
+| 1.7 | A+R | Docs + exit gate | CURRENT | 1.6-P-resource-gated-passive-integrity, 1.6-P-status-bound-effect-integrity, 1.6-P-status-timing-triggers-impl, 1.6-P-variable-cost-integrity, 1.6-P-unlimited-uses-integrity, 1.6-P-hp-effect-integrity, 1.6-P-movement-senses-integrity, 1.6-fix-action-requires |
 
 Primitive rows template (add after 1.1c), per primitive `P`:
 `1.6-P-design` [M], `1.6-P-impl` [A], `1.6-P-data` [A], `1.6-P-integrity` [A].
@@ -481,6 +481,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-data-variable-cost-migrate | `0eefa00` | Migrated Experimental Elixir creation and Steel Defender revival to any-spell-slot cost options with localized labels. |
 | 2026-12-26 | Copilot | 1.6-data-fallback-payers | `1c847ae` | Migrated fallback-payer actions to alternate `costOptions`, moved spending out of effects, and added localized labels and integrity coverage. |
 | 2026-12-26 | Copilot | 1.6-P-unlimited-uses-data | `1285542` | Migrated Rage at level 20 from a JSON-unsafe Infinity table step to `E.unbounded()` behind a barbarian level-20 predicate; added level-20 resource coverage. |
+| 2026-12-26 | Copilot | 1.6-P-unlimited-uses-integrity | `9a629f2` | Added registry integrity coverage rejecting non-finite resource maxima and verifying Rage level-20 uses the JSON-safe unbounded branch. |
 
 ## 4. Open questions
 
