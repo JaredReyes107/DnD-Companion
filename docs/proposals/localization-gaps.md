@@ -1,0 +1,1065 @@
+# Localization gaps
+
+## en
+
+### actions
+
+- ambush: missing name and description
+- ambush_master: missing name and description
+- ancestral_protectors: missing name and description
+- animating_performance: missing description
+- assassinate: missing name and description
+- attack: missing description
+- bait_and_switch: missing name and description
+- bardic_inspiration: missing description
+- battle_magic: missing description
+- beast_form_bite: missing name and description
+- beast_form_claws: missing name and description
+- beast_form_tail: missing name and description
+- beast_tail_reaction: missing name and description
+- blessing_of_the_trickster: missing name and description
+- bolstering_magic: missing name and description
+- brace: missing name and description
+- call_the_hunt: missing description
+- channel_divinity_cloak_of_shadows: missing name and description
+- channel_divinity_harness_divine_power: missing description
+- channel_divinity_invoke_duplicity: missing name and description
+- channel_divinity_knowledge_of_the_ages: missing description
+- channel_divinity_preserve_life: missing description
+- channel_divinity_read_thoughts: missing description
+- channel_divinity_turn_undead: missing description
+- command_undead: missing name
+- commander_strike: missing name and description
+- commanding_presence: missing name and description
+- consult_the_spirits_augury: missing name and description
+- consult_the_spirits_clairvoyance: missing name and description
+- control_duplicity: missing name and description
+- countercharm: missing description
+- cunning_action_dash: missing name and description
+- cunning_action_disengage: missing name and description
+- cunning_action_hide: missing name and description
+- cutting_words: missing description
+- death_strike: missing name and description
+- defensive_flourish: missing description
+- disarming_attack: missing name and description
+- distracting_strike: missing name and description
+- divine_fury: missing name and description
+- divine_intervention: missing description
+- dodge: missing description
+- ear_for_deceit: missing name and description
+- eldritch_master: missing name and description
+- elegant_maneuver: missing name and description
+- end_rage: missing name and description
+- enthralling_performance: missing description
+- evasive_footwork: missing name and description
+- eye_for_detail: missing name and description
+- fanatical_focus: missing description
+- fancy_footwork: missing name and description
+- fast_hands: missing name and description
+- feinting_attack: missing name and description
+- frenzy_attack: missing name and description
+- frenzy_start: missing name and description
+- gathered_swarm_damage: missing name and description
+- gathered_swarm_self_move: missing name and description
+- ghost_walk: missing name and description
+- goading_attack: missing name and description
+- grappling_strike: missing name and description
+- grim_harvest: missing name
+- hand_of_ultimate_mercy: missing name
+- help: missing description
+- homing_strikes: missing name and description
+- hypnotic_gaze_maintain: missing name and description
+- impostor: missing name and description
+- infectious_fury: missing description
+- infectious_inspiration: missing description
+- infiltration_expertise: missing name and description
+- infuse_arcane_propulsion_armor: missing name and description
+- infuse_armor_of_magical_strength: missing name and description
+- infuse_boots_of_the_winding_path: missing name and description
+- infuse_enhanced_arcane_focus: missing name and description
+- infuse_enhanced_defense: missing name and description
+- infuse_enhanced_weapon: missing name and description
+- infuse_helm_of_awareness: missing name and description
+- infuse_homunculus_servant: missing name and description
+- infuse_mind_sharpener: missing name and description
+- infuse_radiant_weapon: missing name and description
+- infuse_repeating_shot: missing name and description
+- infuse_replicate_magic_item: missing name and description
+- infuse_repulsion_shield: missing name and description
+- infuse_resistant_armor: missing name and description
+- infuse_returning_weapon: missing name and description
+- infuse_spell_refueling_ring: missing name and description
+- insightful_fighting: missing name and description
+- insightful_manipulator: missing name and description
+- intimidating_presence: missing description
+- invocation_aspect_of_the_moon: missing name and description
+- invocation_eldritch_mind: missing name and description
+- invocation_far_scribe_write: missing name and description
+- invocation_gift_of_the_depths_water_breathing: missing name and description
+- invocation_gift_of_the_protectors_trigger: missing name and description
+- invocation_gift_of_the_protectors_write: missing name and description
+- invocation_improved_pact_weapon: missing name and description
+- invocation_investment_of_the_chain_master: missing name and description
+- invocation_repelling_blast: missing name and description
+- know_your_enemy: missing name and description
+- lunging_attack: missing name and description
+- mage_hand: missing name and description
+- magic_awareness: missing name and description
+- maneuvering_attack: missing name and description
+- mantle_of_inspiration: missing description
+- mantle_of_majesty: missing description
+- mantle_of_majesty_command: missing name and description
+- mantle_of_whispers_capture_shadow: missing description
+- mantle_of_whispers_disguise: missing description
+- master_duelist: missing name and description
+- master_of_intrigue: missing name and description
+- master_of_tactics: missing name and description
+- menacing_attack: missing name and description
+- misdirection: missing name and description
+- mobile_flourish: missing description
+- panache: missing name and description
+- parry: missing name and description
+- performance_of_creation: missing description
+- precision_attack: missing name and description
+- psi_bolstered_knack: missing name and description
+- psionic_energy_die_recover: missing name and description
+- psychic_blade_attack: missing name and description
+- psychic_blade_offhand_attack: missing name and description
+- psychic_blades: missing description
+- psychic_teleportation: missing name and description
+- psychic_veil: missing name and description
+- psychic_whispers: missing name and description
+- pushing_attack: missing name and description
+- quick_toss: missing name and description
+- rage: missing description
+- raging_storm_desert: missing name and description
+- raging_storm_sea: missing name and description
+- raging_storm_tundra: missing name and description
+- rally: missing name and description
+- ready: missing description
+- reckless_attack: missing name and description
+- relentless: missing name and description
+- relentless_rage: missing name and description
+- rend_mind: missing name and description
+- retaliation: missing description
+- riposte: missing name and description
+- shadow_lore: missing description
+- skirmisher: missing name and description
+- slashing_flourish: missing description
+- spell_thief: missing name and description
+- spirit_shield: missing description
+- steady_eye: missing name and description
+- steel_defender_revive: missing description
+- steps_of_the_night: missing name and description
+- storm_aura_desert: missing name and description
+- storm_aura_sea: missing name and description
+- storm_aura_tundra: missing name and description
+- strength_of_the_grave: missing description
+- sudden_strike: missing name and description
+- supreme_sneak: missing name and description
+- sweeping_attack: missing name and description
+- tactical_assesment: missing name and description
+- thief_reflexes: missing name and description
+- tokens_of_the_departed_capture: missing name and description
+- tokens_of_the_departed_interrogate: missing name and description
+- tokens_of_the_departed_retribution: missing name and description
+- totem_eagle_dash: missing name and description
+- totemic_attunement_elk: missing name and description
+- totemic_attunement_tiger: missing name and description
+- totemic_attunement_wolf: missing name and description
+- trip_attack: missing name and description
+- unbreakable_majesty: missing description
+- unerring_accuracy: missing name and description
+- unerring_eye: missing name and description
+- universal_speech: missing description
+- unsettling_words: missing description
+- unstable_backlash: missing name and description
+- wails_from_the_grave: missing name and description
+- zealous_presence: missing description
+### checkNodes
+
+- acrobatics: missing name and description
+- animal_handling: missing name and description
+- arcana: missing name and description
+- armor.heavy: missing description
+- armor.light: missing description
+- armor.medium: missing description
+- armor.shield: missing description
+- athletics: missing name and description
+- concentration: missing description
+- deception: missing name and description
+- history: missing name and description
+- initiative: missing name and description
+- insight: missing name and description
+- intimidation: missing name and description
+- investigation: missing name and description
+- medicine: missing name and description
+- nature: missing name and description
+- perception: missing name and description
+- performance: missing name and description
+- persuasion: missing name and description
+- religion: missing name and description
+- savingThrow.CHA: missing name and description
+- savingThrow.CON: missing name and description
+- savingThrow.DEX: missing name and description
+- savingThrow.INT: missing name and description
+- savingThrow.STR: missing name and description
+- savingThrow.WIS: missing name and description
+- skillCheck.CHA: missing name and description
+- skillCheck.CON: missing name and description
+- skillCheck.DEX: missing name and description
+- skillCheck.INT: missing name and description
+- skillCheck.STR: missing name and description
+- skillCheck.WIS: missing name and description
+- sleight_of_hand: missing name and description
+- stealth: missing name and description
+- survival: missing name and description
+- tool.alchemistsSupplies: missing description
+- tool.artisan: missing description
+- tool.bagpipes: missing description
+- tool.brewersSupplies: missing description
+- tool.calligraphersSupplies: missing description
+- tool.carpenterSupplies: missing description
+- tool.cartographersTools: missing description
+- tool.cobblersTools: missing description
+- tool.cooksUtensils: missing description
+- tool.diceSet: missing description
+- tool.disguiseKit: missing description
+- tool.dragonchessSet: missing description
+- tool.drum: missing description
+- tool.dulcimer: missing description
+- tool.flute: missing description
+- tool.forgeryKit: missing description
+- tool.gamingSet: missing description
+- tool.glassblowersTools: missing description
+- tool.herbalismKit: missing description
+- tool.horn: missing description
+- tool.jewelersTools: missing description
+- tool.leatherworksTools: missing description
+- tool.lute: missing description
+- tool.lyre: missing description
+- tool.masonsTools: missing description
+- tool.musicalInstrument: missing description
+- tool.navigatorsTools: missing description
+- tool.paintersSupplies: missing description
+- tool.panFlute: missing description
+- tool.playingCardSet: missing description
+- tool.poisonersKit: missing description
+- tool.pottersTools: missing description
+- tool.root: missing name and description
+- tool.shawm: missing description
+- tool.smithsTools: missing description
+- tool.thievesTools: missing description
+- tool.threeDragonAnteSet: missing description
+- tool.tinkersTools: missing description
+- tool.viol: missing description
+- tool.weaversTools: missing description
+- tool.woodcarversTools: missing description
+- weapon.battleaxe: missing description
+- weapon.blowgun: missing description
+- weapon.club: missing description
+- weapon.dagger: missing description
+- weapon.dart: missing description
+- weapon.flail: missing description
+- weapon.glaive: missing description
+- weapon.greataxe: missing description
+- weapon.greatclub: missing description
+- weapon.greatsword: missing description
+- weapon.halberd: missing description
+- weapon.handaxe: missing description
+- weapon.handCrossbow: missing description
+- weapon.heavyCrossbow: missing description
+- weapon.javelin: missing description
+- weapon.lance: missing description
+- weapon.lightCrossbow: missing description
+- weapon.lightHammer: missing description
+- weapon.longbow: missing description
+- weapon.longsword: missing description
+- weapon.mace: missing description
+- weapon.martial: missing description
+- weapon.martialMelee: missing description
+- weapon.martialRanged: missing description
+- weapon.maul: missing description
+- weapon.melee: missing name and description
+- weapon.morningstar: missing description
+- weapon.net: missing description
+- weapon.pike: missing description
+- weapon.quarterstaff: missing description
+- weapon.ranged: missing name and description
+- weapon.rapier: missing description
+- weapon.scimitar: missing description
+- weapon.shortbow: missing description
+- weapon.shortsword: missing description
+- weapon.sickle: missing description
+- weapon.simple: missing description
+- weapon.simpleMelee: missing description
+- weapon.simpleRanged: missing description
+- weapon.sling: missing description
+- weapon.spear: missing description
+- weapon.trident: missing description
+- weapon.warhammer: missing description
+- weapon.warPick: missing description
+- weapon.whip: missing description
+### classes
+
+- barbarian: missing description
+- cleric: missing description
+### features
+
+- ambush: missing name and description
+- aspect_bear: missing name and description
+- aspect_eagle: missing name and description
+- aspect_elk: missing name and description
+- aspect_tiger: missing name and description
+- aspect_wolf: missing name and description
+- attunement_bear: missing name and description
+- attunement_eagle: missing name and description
+- attunement_elk: missing name and description
+- attunement_tiger: missing name and description
+- attunement_wolf: missing name and description
+- bait_and_switch: missing name and description
+- banishing_arrow: missing name and description
+- barbarian_skills_animal_handling: missing name and description
+- barbarian_skills_athletics: missing name and description
+- barbarian_skills_intimidation: missing name and description
+- barbarian_skills_nature: missing name and description
+- barbarian_skills_perception: missing name and description
+- barbarian_skills_survival: missing name and description
+- beguiling_arrow: missing name and description
+- bestial_soul_climb: missing name and description
+- bestial_soul_jump: missing name and description
+- bestial_soul_swim: missing name and description
+- brace: missing name and description
+- breath_of_winter: missing name and description
+- bursting_arrow: missing name and description
+- clench_of_the_north_wind: missing name and description
+- cloud_rune: missing name and description
+- colossus_slayer: missing name and description
+- commander_strike: missing name and description
+- commanding_presence: missing name and description
+- disarming_attack: missing name and description
+- distracting_strike: missing name and description
+- enfeebling_arrow: missing name and description
+- escape_the_horde: missing name and description
+- eternal_mountain_defense: missing name and description
+- evasion_hunter: missing name and description
+- evasive_footwork: missing name and description
+- fangs_of_the_fire_snake: missing name and description
+- feinting_attack: missing name and description
+- fighting_style_archery: missing name and description
+- fighting_style_defense: missing name and description
+- fighting_style_dueling: missing name and description
+- fighting_style_great_weapon_fighting: missing name and description
+- fighting_style_protection: missing name and description
+- fighting_style_two_weapon_fighting: missing name and description
+- fire_rune: missing name and description
+- fist_of_four_thunders: missing name and description
+- fist_of_unbroken_air: missing name and description
+- flames_of_the_phoenix: missing name and description
+- frost_rune: missing name and description
+- giant_killer: missing name and description
+- goading_attack: missing name and description
+- gong_of_the_summit: missing name and description
+- grappling_strike: missing name and description
+- grasping_arrow: missing name and description
+- hill_rune: missing name and description
+- horde_breaker: missing name and description
+- lunging_attack: missing name and description
+- maneuvering_attack: missing name and description
+- menacing_attack: missing name and description
+- mist_stance: missing name and description
+- multiattack_defense: missing name and description
+- parry: missing name and description
+- piercing_arrow: missing name and description
+- precision_attack: missing name and description
+- pushing_attack: missing name and description
+- quick_toss: missing name and description
+- rally: missing name and description
+- ride_the_wind: missing name and description
+- riposte: missing name and description
+- river_of_hungry_flame: missing name and description
+- rush_of_the_gale_spirits: missing name and description
+- seeking_arrow: missing name and description
+- shadow_arrow: missing name and description
+- shape_the_flowing_river: missing name and description
+- stand_against_the_tide: missing name and description
+- steel_will: missing name and description
+- stone_rune: missing name and description
+- storm_environment_desert: missing name and description
+- storm_environment_sea: missing name and description
+- storm_environment_tundra: missing name and description
+- storm_rune: missing name and description
+- sweeping_attack: missing name and description
+- sweeping_cinder_strike: missing name and description
+- tactical_assesment: missing name and description
+- totem_spirit_bear: missing name and description
+- totem_spirit_eagle: missing name and description
+- totem_spirit_elk: missing name and description
+- totem_spirit_tiger: missing name and description
+- totem_spirit_wolf: missing name and description
+- trip_attack: missing name and description
+- uncanny_dodge_hunter: missing name and description
+- volley: missing name and description
+- water_whip: missing name and description
+- wave_of_rolling_earth: missing name and description
+- whirlwind_attack: missing name and description
+### languages
+
+- language.abyssal: missing description
+- language.celestial: missing description
+- language.common: missing description
+- language.deepSpeech: missing description
+- language.draconic: missing description
+- language.dwarvish: missing description
+- language.elvish: missing description
+- language.giant: missing description
+- language.gnomish: missing description
+- language.goblin: missing description
+- language.halfling: missing description
+- language.infernal: missing description
+- language.orc: missing description
+- language.primordial: missing description
+- language.primordial.aquan: missing description
+- language.primordial.auran: missing description
+- language.primordial.ignan: missing description
+- language.primordial.terran: missing description
+- language.sylvan: missing description
+- language.undercommon: missing description
+### resources
+
+- ancestral_protectors: missing name and description
+- animating_performance: missing description
+- bardic_inspiration: missing description
+- bolstering_magic: missing description
+- call_the_hunt: missing description
+- consult_the_spirits: missing name and description
+- divine_fury: missing name and description
+- enthralling_performance: missing description
+- fanatical_focus: missing description
+- ghost_walk: missing name and description
+- infectious_fury: missing description
+- infectious_inspiration: missing description
+- ki_points: missing name and description
+- luck_points: missing name and description
+- magic_awareness: missing description
+- mantle_of_majesty: missing description
+- mantle_of_whispers_capture_shadow: missing description
+- mantle_of_whispers_disguise: missing description
+- master_duelist: missing name and description
+- performance_of_creation: missing description
+- psionic_energy_dice: missing name and description
+- psionic_energy_die_recover: missing name and description
+- psychic_veil: missing name and description
+- psychic_whispers: missing name and description
+- rage: missing description
+- rend_mind: missing name and description
+- shadow_lore: missing description
+- soul_trinkets: missing name and description
+- spell_slot_1: missing description
+- spell_slot_2: missing description
+- spell_slot_3: missing description
+- spell_slot_4: missing description
+- spell_slot_5: missing description
+- spell_slot_6: missing description
+- spell_slot_7: missing description
+- spell_slot_8: missing description
+- spell_slot_9: missing description
+- spell_thief: missing name and description
+- steps_of_the_night: missing name and description
+- tentacle_of_the_deeps: missing name and description
+- unbreakable_majesty: missing description
+- unerring_eye: missing name and description
+- universal_speech: missing description
+- wails_from_the_grave: missing name and description
+- warding_flare: missing description
+- wild_shape: missing description
+- words_of_terror: missing description
+- zealous_presence: missing description
+### statuses
+
+- beast_form_bite: missing name and description
+- beast_form_claws: missing name and description
+- beast_form_tail: missing name and description
+- blinded: missing name and description
+- bolstering_magic_active: missing name and description
+- call_the_hunt_active: missing name and description
+- charmed: missing name and description
+- concentrating: missing name and description
+- deafened: missing name and description
+- frenzied: missing name and description
+- frightened: missing name and description
+- frost_rune_active: missing name and description
+- giants_might_active: missing name and description
+- grappled: missing name and description
+- hidden: missing name and description
+- hill_rune_active: missing name and description
+- incapacitated: missing name and description
+- invisible: missing name and description
+- magic_awareness_active: missing name and description
+- paralyzed: missing name and description
+- petrified: missing name and description
+- poisoned: missing name and description
+- prone: missing name and description
+- raging: missing name and description
+- reckless: missing name and description
+- restrained: missing name and description
+- storm_aura_desert: missing name and description
+- storm_aura_sea: missing name and description
+- storm_aura_tundra: missing name and description
+- storm_rune_active: missing name and description
+- stunned: missing name and description
+- unconscious: missing name and description
+- wild_surge_1: missing name and description
+- wild_surge_2: missing name and description
+- wild_surge_3: missing name and description
+- wild_surge_4: missing name and description
+- wild_surge_5: missing name and description
+- wild_surge_6: missing name and description
+- wild_surge_7: missing name and description
+- wild_surge_8: missing name and description
+### subclasses
+
+- berserker: missing description
+- creation: missing description
+- eloquence: missing description
+- glamour: missing description
+- lore: missing description
+- swords: missing description
+- valor: missing description
+- whispers: missing description
+
+## es
+
+### actions
+
+- ambush: missing name and description
+- ambush_master: missing name and description
+- ancestral_protectors: missing name and description
+- animating_performance: missing description
+- assassinate: missing name and description
+- attack: missing description
+- bait_and_switch: missing name and description
+- bardic_inspiration: missing description
+- battle_magic: missing description
+- beast_form_bite: missing name and description
+- beast_form_claws: missing name and description
+- beast_form_tail: missing name and description
+- beast_tail_reaction: missing name and description
+- blessing_of_the_trickster: missing name and description
+- bolstering_magic: missing name and description
+- brace: missing name and description
+- call_the_hunt: missing description
+- channel_divinity_cloak_of_shadows: missing name and description
+- channel_divinity_harness_divine_power: missing description
+- channel_divinity_invoke_duplicity: missing name and description
+- channel_divinity_knowledge_of_the_ages: missing description
+- channel_divinity_preserve_life: missing description
+- channel_divinity_read_thoughts: missing description
+- channel_divinity_turn_undead: missing description
+- commander_strike: missing name and description
+- commanding_presence: missing name and description
+- consult_the_spirits_augury: missing name and description
+- consult_the_spirits_clairvoyance: missing name and description
+- control_duplicity: missing name and description
+- countercharm: missing description
+- cunning_action_dash: missing name and description
+- cunning_action_disengage: missing name and description
+- cunning_action_hide: missing name and description
+- cutting_words: missing description
+- death_strike: missing name and description
+- defensive_flourish: missing description
+- disarming_attack: missing name and description
+- distracting_strike: missing name and description
+- divine_fury: missing name and description
+- divine_intervention: missing description
+- dodge: missing description
+- ear_for_deceit: missing name and description
+- eldritch_master: missing name and description
+- elegant_maneuver: missing name and description
+- end_rage: missing name and description
+- enthralling_performance: missing description
+- evasive_footwork: missing name and description
+- eye_for_detail: missing name and description
+- fanatical_focus: missing description
+- fancy_footwork: missing name and description
+- fast_hands: missing name and description
+- feinting_attack: missing name and description
+- frenzy_attack: missing name and description
+- frenzy_start: missing name and description
+- gathered_swarm_damage: missing name and description
+- gathered_swarm_self_move: missing name and description
+- ghost_walk: missing name and description
+- goading_attack: missing name and description
+- grappling_strike: missing name and description
+- help: missing description
+- homing_strikes: missing name and description
+- hypnotic_gaze_maintain: missing name and description
+- impostor: missing name and description
+- infectious_fury: missing description
+- infectious_inspiration: missing description
+- infiltration_expertise: missing name and description
+- infuse_arcane_propulsion_armor: missing name and description
+- infuse_armor_of_magical_strength: missing name and description
+- infuse_boots_of_the_winding_path: missing name and description
+- infuse_enhanced_arcane_focus: missing name and description
+- infuse_enhanced_defense: missing name and description
+- infuse_enhanced_weapon: missing name and description
+- infuse_helm_of_awareness: missing name and description
+- infuse_homunculus_servant: missing name and description
+- infuse_mind_sharpener: missing name and description
+- infuse_radiant_weapon: missing name and description
+- infuse_repeating_shot: missing name and description
+- infuse_replicate_magic_item: missing name and description
+- infuse_repulsion_shield: missing name and description
+- infuse_resistant_armor: missing name and description
+- infuse_returning_weapon: missing name and description
+- infuse_spell_refueling_ring: missing name and description
+- insightful_fighting: missing name and description
+- insightful_manipulator: missing name and description
+- intimidating_presence: missing description
+- invocation_aspect_of_the_moon: missing name and description
+- invocation_eldritch_mind: missing name and description
+- invocation_far_scribe_write: missing name and description
+- invocation_gift_of_the_depths_water_breathing: missing name and description
+- invocation_gift_of_the_protectors_trigger: missing name and description
+- invocation_gift_of_the_protectors_write: missing name and description
+- invocation_improved_pact_weapon: missing name and description
+- invocation_investment_of_the_chain_master: missing name and description
+- invocation_repelling_blast: missing name and description
+- know_your_enemy: missing name and description
+- lunging_attack: missing name and description
+- mage_hand: missing name and description
+- magic_awareness: missing name and description
+- maneuvering_attack: missing name and description
+- mantle_of_inspiration: missing description
+- mantle_of_majesty: missing description
+- mantle_of_majesty_command: missing name and description
+- mantle_of_whispers_capture_shadow: missing description
+- mantle_of_whispers_disguise: missing description
+- master_duelist: missing name and description
+- master_of_intrigue: missing name and description
+- master_of_tactics: missing name and description
+- menacing_attack: missing name and description
+- misdirection: missing name and description
+- mobile_flourish: missing description
+- opportunist: missing name
+- panache: missing name and description
+- parry: missing name and description
+- performance_of_creation: missing description
+- power_surge_liberate: missing description
+- precision_attack: missing name and description
+- psi_bolstered_knack: missing name and description
+- psionic_energy_die_recover: missing name and description
+- psychic_blade_attack: missing name and description
+- psychic_blade_offhand_attack: missing name and description
+- psychic_blades: missing description
+- psychic_teleportation: missing name and description
+- psychic_veil: missing name and description
+- psychic_whispers: missing name and description
+- pushing_attack: missing name and description
+- quick_toss: missing name and description
+- rage: missing description
+- raging_storm_desert: missing name and description
+- raging_storm_sea: missing name and description
+- raging_storm_tundra: missing name and description
+- rally: missing name and description
+- ready: missing description
+- reckless_attack: missing name and description
+- relentless: missing name and description
+- relentless_rage: missing name and description
+- rend_mind: missing name and description
+- retaliation: missing description
+- riposte: missing name and description
+- shadow_lore: missing description
+- skirmisher: missing name and description
+- slashing_flourish: missing description
+- spell_thief: missing name and description
+- spirit_shield: missing description
+- steady_eye: missing name and description
+- steps_of_the_night: missing name and description
+- storm_aura_desert: missing name and description
+- storm_aura_sea: missing name and description
+- storm_aura_tundra: missing name and description
+- sudden_strike: missing name and description
+- supreme_sneak: missing name and description
+- sweeping_attack: missing name and description
+- tactical_assesment: missing name and description
+- thief_reflexes: missing name and description
+- tokens_of_the_departed_capture: missing name and description
+- tokens_of_the_departed_interrogate: missing name and description
+- tokens_of_the_departed_retribution: missing name and description
+- totem_eagle_dash: missing name and description
+- totemic_attunement_elk: missing name and description
+- totemic_attunement_tiger: missing name and description
+- totemic_attunement_wolf: missing name and description
+- trip_attack: missing name and description
+- unbreakable_majesty: missing description
+- unerring_accuracy: missing name and description
+- unerring_eye: missing name and description
+- universal_speech: missing description
+- unsettling_words: missing description
+- unstable_backlash: missing name and description
+- wails_from_the_grave: missing name and description
+- zealous_presence: missing description
+### checkNodes
+
+- acrobatics: missing name and description
+- animal_handling: missing name and description
+- arcana: missing name and description
+- armor.heavy: missing description
+- armor.light: missing description
+- armor.medium: missing description
+- armor.shield: missing description
+- athletics: missing name and description
+- concentration: missing description
+- deception: missing name and description
+- history: missing name and description
+- initiative: missing name and description
+- insight: missing name and description
+- intimidation: missing name and description
+- investigation: missing name and description
+- medicine: missing name and description
+- nature: missing name and description
+- perception: missing name and description
+- performance: missing name and description
+- persuasion: missing name and description
+- religion: missing name and description
+- savingThrow.CHA: missing name and description
+- savingThrow.CON: missing name and description
+- savingThrow.DEX: missing name and description
+- savingThrow.INT: missing name and description
+- savingThrow.STR: missing name and description
+- savingThrow.WIS: missing name and description
+- skillCheck.CHA: missing name and description
+- skillCheck.CON: missing name and description
+- skillCheck.DEX: missing name and description
+- skillCheck.INT: missing name and description
+- skillCheck.STR: missing name and description
+- skillCheck.WIS: missing name and description
+- sleight_of_hand: missing name and description
+- stealth: missing name and description
+- survival: missing name and description
+- tool.alchemistsSupplies: missing description
+- tool.artisan: missing description
+- tool.bagpipes: missing description
+- tool.brewersSupplies: missing description
+- tool.calligraphersSupplies: missing description
+- tool.carpenterSupplies: missing description
+- tool.cartographersTools: missing description
+- tool.cobblersTools: missing description
+- tool.cooksUtensils: missing description
+- tool.diceSet: missing description
+- tool.disguiseKit: missing description
+- tool.dragonchessSet: missing description
+- tool.drum: missing description
+- tool.dulcimer: missing description
+- tool.flute: missing description
+- tool.forgeryKit: missing description
+- tool.gamingSet: missing description
+- tool.glassblowersTools: missing description
+- tool.herbalismKit: missing description
+- tool.horn: missing description
+- tool.jewelersTools: missing description
+- tool.leatherworksTools: missing description
+- tool.lute: missing description
+- tool.lyre: missing description
+- tool.masonsTools: missing description
+- tool.musicalInstrument: missing description
+- tool.navigatorsTools: missing description
+- tool.paintersSupplies: missing description
+- tool.panFlute: missing description
+- tool.playingCardSet: missing description
+- tool.poisonersKit: missing description
+- tool.pottersTools: missing description
+- tool.root: missing name and description
+- tool.shawm: missing description
+- tool.smithsTools: missing description
+- tool.thievesTools: missing description
+- tool.threeDragonAnteSet: missing description
+- tool.tinkersTools: missing description
+- tool.viol: missing description
+- tool.weaversTools: missing description
+- tool.woodcarversTools: missing description
+- weapon.battleaxe: missing description
+- weapon.blowgun: missing description
+- weapon.club: missing description
+- weapon.dagger: missing description
+- weapon.dart: missing description
+- weapon.flail: missing description
+- weapon.glaive: missing description
+- weapon.greataxe: missing description
+- weapon.greatclub: missing description
+- weapon.greatsword: missing description
+- weapon.halberd: missing description
+- weapon.handaxe: missing description
+- weapon.handCrossbow: missing description
+- weapon.heavyCrossbow: missing description
+- weapon.javelin: missing description
+- weapon.lance: missing description
+- weapon.lightCrossbow: missing description
+- weapon.lightHammer: missing description
+- weapon.longbow: missing description
+- weapon.longsword: missing description
+- weapon.mace: missing description
+- weapon.martial: missing description
+- weapon.martialMelee: missing description
+- weapon.martialRanged: missing description
+- weapon.maul: missing description
+- weapon.melee: missing name and description
+- weapon.morningstar: missing description
+- weapon.net: missing description
+- weapon.pike: missing description
+- weapon.quarterstaff: missing description
+- weapon.ranged: missing name and description
+- weapon.rapier: missing description
+- weapon.scimitar: missing description
+- weapon.shortbow: missing description
+- weapon.shortsword: missing description
+- weapon.sickle: missing description
+- weapon.simple: missing description
+- weapon.simpleMelee: missing description
+- weapon.simpleRanged: missing description
+- weapon.sling: missing description
+- weapon.spear: missing description
+- weapon.trident: missing description
+- weapon.warhammer: missing description
+- weapon.warPick: missing description
+- weapon.whip: missing description
+### classes
+
+- cleric: missing description
+### features
+
+- ambush: missing name and description
+- aspect_bear: missing name and description
+- aspect_eagle: missing name and description
+- aspect_elk: missing name and description
+- aspect_tiger: missing name and description
+- aspect_wolf: missing name and description
+- attunement_bear: missing name and description
+- attunement_eagle: missing name and description
+- attunement_elk: missing name and description
+- attunement_tiger: missing name and description
+- attunement_wolf: missing name and description
+- bait_and_switch: missing name and description
+- banishing_arrow: missing name and description
+- barbarian_skills_animal_handling: missing name and description
+- barbarian_skills_athletics: missing name and description
+- barbarian_skills_intimidation: missing name and description
+- barbarian_skills_nature: missing name and description
+- barbarian_skills_perception: missing name and description
+- barbarian_skills_survival: missing name and description
+- beguiling_arrow: missing name and description
+- bestial_soul_climb: missing name and description
+- bestial_soul_jump: missing name and description
+- bestial_soul_swim: missing name and description
+- brace: missing name and description
+- breath_of_winter: missing name and description
+- bursting_arrow: missing name and description
+- clench_of_the_north_wind: missing name and description
+- cloud_rune: missing name and description
+- colossus_slayer: missing name and description
+- commander_strike: missing name and description
+- commanding_presence: missing name and description
+- disarming_attack: missing name and description
+- distracting_strike: missing name and description
+- enfeebling_arrow: missing name and description
+- escape_the_horde: missing name and description
+- eternal_mountain_defense: missing name and description
+- evasion_hunter: missing name and description
+- evasive_footwork: missing name and description
+- fangs_of_the_fire_snake: missing name and description
+- feinting_attack: missing name and description
+- fighting_style_archery: missing name and description
+- fighting_style_defense: missing name and description
+- fighting_style_dueling: missing name and description
+- fighting_style_great_weapon_fighting: missing name and description
+- fighting_style_protection: missing name and description
+- fighting_style_two_weapon_fighting: missing name and description
+- fire_rune: missing name and description
+- fist_of_four_thunders: missing name and description
+- fist_of_unbroken_air: missing name and description
+- flames_of_the_phoenix: missing name and description
+- frost_rune: missing name and description
+- giant_killer: missing name and description
+- goading_attack: missing name and description
+- gong_of_the_summit: missing name and description
+- grappling_strike: missing name and description
+- grasping_arrow: missing name and description
+- hill_rune: missing name and description
+- horde_breaker: missing name and description
+- lunging_attack: missing name and description
+- maneuvering_attack: missing name and description
+- menacing_attack: missing name and description
+- mist_stance: missing name and description
+- multiattack_defense: missing name and description
+- parry: missing name and description
+- piercing_arrow: missing name and description
+- precision_attack: missing name and description
+- pushing_attack: missing name and description
+- quick_toss: missing name and description
+- rally: missing name and description
+- ride_the_wind: missing name and description
+- riposte: missing name and description
+- river_of_hungry_flame: missing name and description
+- rush_of_the_gale_spirits: missing name and description
+- seeking_arrow: missing name and description
+- shadow_arrow: missing name and description
+- shape_the_flowing_river: missing name and description
+- stand_against_the_tide: missing name and description
+- steel_will: missing name and description
+- stone_rune: missing name and description
+- storm_environment_desert: missing name and description
+- storm_environment_sea: missing name and description
+- storm_environment_tundra: missing name and description
+- storm_rune: missing name and description
+- sweeping_attack: missing name and description
+- sweeping_cinder_strike: missing name and description
+- tactical_assesment: missing name and description
+- totem_spirit_bear: missing name and description
+- totem_spirit_eagle: missing name and description
+- totem_spirit_elk: missing name and description
+- totem_spirit_tiger: missing name and description
+- totem_spirit_wolf: missing name and description
+- trip_attack: missing name and description
+- uncanny_dodge_hunter: missing name and description
+- volley: missing name and description
+- water_whip: missing name and description
+- wave_of_rolling_earth: missing name and description
+- whirlwind_attack: missing name and description
+### languages
+
+- language.abyssal: missing description
+- language.celestial: missing description
+- language.common: missing description
+- language.deepSpeech: missing description
+- language.draconic: missing description
+- language.dwarvish: missing description
+- language.elvish: missing description
+- language.giant: missing description
+- language.gnomish: missing description
+- language.goblin: missing description
+- language.halfling: missing description
+- language.infernal: missing description
+- language.orc: missing description
+- language.primordial: missing description
+- language.primordial.aquan: missing description
+- language.primordial.auran: missing description
+- language.primordial.ignan: missing description
+- language.primordial.terran: missing description
+- language.sylvan: missing description
+- language.undercommon: missing description
+### resources
+
+- ancestral_protectors: missing name and description
+- animating_performance: missing description
+- bardic_inspiration: missing description
+- bolstering_magic: missing description
+- call_the_hunt: missing description
+- consult_the_spirits: missing name and description
+- divine_fury: missing name and description
+- enthralling_performance: missing description
+- fanatical_focus: missing description
+- ghost_walk: missing name and description
+- giants_might: missing name and description
+- infectious_fury: missing description
+- infectious_inspiration: missing description
+- ki_points: missing name and description
+- luck_points: missing name and description
+- magic_awareness: missing description
+- mantle_of_majesty: missing description
+- mantle_of_whispers_capture_shadow: missing description
+- mantle_of_whispers_disguise: missing description
+- master_duelist: missing name and description
+- performance_of_creation: missing description
+- psionic_energy_dice: missing name and description
+- psionic_energy_die_recover: missing name and description
+- psychic_veil: missing name and description
+- psychic_whispers: missing name and description
+- rage: missing description
+- rend_mind: missing name and description
+- shadow_lore: missing description
+- soul_trinkets: missing name and description
+- spell_slot_1: missing description
+- spell_slot_2: missing description
+- spell_slot_3: missing description
+- spell_slot_4: missing description
+- spell_slot_5: missing description
+- spell_slot_6: missing description
+- spell_slot_7: missing description
+- spell_slot_8: missing description
+- spell_slot_9: missing description
+- spell_thief: missing name and description
+- steps_of_the_night: missing name and description
+- tentacle_of_the_deeps: missing name and description
+- unbreakable_majesty: missing description
+- unerring_eye: missing name and description
+- universal_speech: missing description
+- wails_from_the_grave: missing name and description
+- warding_flare: missing description
+- wild_shape: missing description
+- words_of_terror: missing description
+- zealous_presence: missing description
+### statuses
+
+- beast_form_bite: missing name and description
+- beast_form_claws: missing name and description
+- beast_form_tail: missing name and description
+- blinded: missing name and description
+- bolstering_magic_active: missing name and description
+- call_the_hunt_active: missing name and description
+- charmed: missing name and description
+- concentrating: missing name and description
+- deafened: missing name and description
+- frenzied: missing name and description
+- frightened: missing name and description
+- frost_rune_active: missing name and description
+- giants_might_active: missing name and description
+- grappled: missing name and description
+- hidden: missing name and description
+- hill_rune_active: missing name and description
+- incapacitated: missing name and description
+- invisible: missing name and description
+- magic_awareness_active: missing name and description
+- paralyzed: missing name and description
+- petrified: missing name and description
+- poisoned: missing name and description
+- prone: missing name and description
+- raging: missing name and description
+- reckless: missing name and description
+- restrained: missing name and description
+- storm_aura_desert: missing name and description
+- storm_aura_sea: missing name and description
+- storm_aura_tundra: missing name and description
+- storm_rune_active: missing name and description
+- stunned: missing name and description
+- unconscious: missing name and description
+- wild_surge_1: missing name and description
+- wild_surge_2: missing name and description
+- wild_surge_3: missing name and description
+- wild_surge_4: missing name and description
+- wild_surge_5: missing name and description
+- wild_surge_6: missing name and description
+- wild_surge_7: missing name and description
+- wild_surge_8: missing name and description
+### subclasses
+
+- ancestral_guardian: missing description
+- berserker: missing description
+- creation: missing description
+- eloquence: missing description
+- glamour: missing description
+- lore: missing description
+- storm_herald: missing description
+- swords: missing description
+- valor: missing description
+- whispers: missing description
+- zealot: missing description
+
+## Required namespace status
+
+- abilities: PASS
+- skills: PASS
+- classes: PASS
+- subclasses: PASS
+
