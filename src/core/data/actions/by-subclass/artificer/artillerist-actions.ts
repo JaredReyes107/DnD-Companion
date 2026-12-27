@@ -1,4 +1,5 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
+import { anySlot, spend, spendSlot } from "@/core/data/actions/cost-builders";
 
 export const ARTILLERIST_ACTIONS: Record<string, ActionInstance> = {
   eldritch_cannon_create: {
@@ -6,19 +7,21 @@ export const ARTILLERIST_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "artillerist",
     boards: ["combat", "exploration"],
     duration: { kind: "economy", slot: "action" },
-    effects: [
+    costOptions: [
       {
-        type: "modifyResource",
-        resourceId: "eldritch_cannon_reservoir",
-        amount: -1,
+        id: "eldritch_cannon_create_reservoir",
+        lines: [
+          spend("eldritch_cannon_reservoir"),
+          spend("eldritch_cannons_limit"),
+        ],
       },
       {
-        type: "modifyResource",
-        resourceId: "eldritch_cannons_limit",
-        amount: -1,
+        id: "eldritch_cannon_create_slot",
+        params: [anySlot()],
+        lines: [spendSlot, spend("eldritch_cannons_limit")],
       },
     ],
-    // TODO: Resource fallback. Spell slot, select level
+    effects: [],
     // TODO: Cannon type selection (Flamethrower/Force Ballista/Protector)
   },
   eldritch_cannon_activate: {

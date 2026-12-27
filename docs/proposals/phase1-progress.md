@@ -86,10 +86,10 @@ If lint fails, use the command 'npm run lint:fix' to fix the formatting errors.
 | 1.6-P-variable-cost-data | A | Migrate variable-cost example | DONE | 1.6-P-variable-cost-impl |
 | 1.6-P-variable-cost-integrity | A | Validate variable-cost references | DONE | 1.6-P-variable-cost-data |
 | 1.6-data-variable-cost-migrate | A+R | Migrate costOptions-expressible variable costs | DONE | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
-| 1.6-data-fallback-payers | A+R | Migrate fallback payer cluster to costOptions | CURRENT | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
+| 1.6-data-fallback-payers | A+R | Migrate fallback payer cluster to costOptions | DONE | 1.6-P-variable-cost-design, 1.6-P-variable-cost-re-triage |
 | 1.6-P-unlimited-uses-re-triage | A+R | Re-triage unlimited-uses gap cluster | DONE | none |
 | 1.6-P-unlimited-uses-design | M | Design Rage level-20 unlimited-use representation | DONE | 1.6-P-unlimited-uses-re-triage |
-| 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | TODO | 1.6-P-unlimited-uses-design |
+| 1.6-P-unlimited-uses-impl | A | Implement Rage level-20 unlimited-use representation | CURRENT | 1.6-P-unlimited-uses-design |
 | 1.6-P-unlimited-uses-data | A | Migrate Rage level-20 example | BLOCKED | blocked on: 1.6-P-unlimited-uses-impl |
 | 1.6-P-unlimited-uses-integrity | A | Validate unlimited-use references | BLOCKED | blocked on: 1.6-P-unlimited-uses-data |
 | 1.7 | A+R | Docs + exit gate | TODO | 1.6-P-resource-gated-passive-integrity, 1.6-P-status-bound-effect-integrity, 1.6-P-status-timing-triggers-impl, 1.6-P-variable-cost-integrity, 1.6-P-unlimited-uses-integrity, 1.6-P-hp-effect-integrity, 1.6-P-movement-senses-integrity, 1.6-fix-action-requires |
@@ -478,6 +478,7 @@ references in `registry-integrity`.
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-data | `2549ece` | Migrated Balm of the Summer Court to a range cost capped by remaining dice and half druid level, with parameter-fed temporary HP. |
 | 2026-12-26 | Copilot | 1.6-P-variable-cost-integrity | `068adb9` | Added action-effect parameter integrity so every cost option declares each E.param referenced by supported Num effect fields. |
 | 2026-12-26 | Copilot | 1.6-data-variable-cost-migrate | `0eefa00` | Migrated Experimental Elixir creation and Steel Defender revival to any-spell-slot cost options with localized labels. |
+| 2026-12-26 | Copilot | 1.6-data-fallback-payers | `PENDING` | Migrated fallback-payer actions to alternate `costOptions`, moved spending out of effects, and added localized labels and integrity coverage. |
 
 ## 4. Open questions
 

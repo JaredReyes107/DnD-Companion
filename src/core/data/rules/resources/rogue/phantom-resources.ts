@@ -69,6 +69,5 @@ export const PHANTOM_RESOURCES: Record<string, ResourceTemplate> = {
 
     recharge: [{ trigger: { type: "longRest" }, amount: "full" }],
     tags: ["movement", "transformation"],
-    // TODO: alternate cost — expend 1 soul_trinkets (action-layer concern)
   },
 };

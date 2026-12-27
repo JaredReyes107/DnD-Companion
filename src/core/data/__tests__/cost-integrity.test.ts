@@ -45,6 +45,33 @@ describe("no legacy spends survive normalization", () => {
 });
 
 describe("cost options are well formed", () => {
+  it("migrates known fallback payer actions to alternate cost options", () => {
+    const actionIds = new Set([
+      "eldritch_cannon_create",
+      "universal_speech",
+      "telekinetic_movement",
+      "psi_powered_leap",
+      "bulwark_of_force",
+      "telekinetic_master_telekinesis",
+      "living_legend",
+      "mortal_bulwark",
+      "ghost_walk",
+      "psychic_whispers",
+      "psychic_veil",
+      "rend_mind",
+      "trance_of_order",
+      "clockwork_cavalcade",
+      "performance_of_creation",
+      "animating_performance",
+    ]);
+    const bad = Object.values(getActionRegistry())
+      .filter((action) => actionIds.has(action.id))
+      .filter((action) => (action.costOptions ?? []).length < 2)
+      .map((action) => action.id);
+
+    expect(bad).toEqual([]);
+  });
+
   it("option ids are unique within an action", () => {
     const bad = actions
       .filter((a) => duplicateOptionIds(a.costOptions ?? []).length)

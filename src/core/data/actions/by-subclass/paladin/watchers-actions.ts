@@ -1,4 +1,5 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
+import { spend, standardSlot } from "@/core/data/actions/cost-builders";
 
 export const WATCHERS_ACTIONS: Record<string, ActionInstance> = {
   channel_divinity_watchers_will: {
@@ -32,9 +33,17 @@ export const WATCHERS_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "watchers",
     boards: ["combat"],
     duration: { kind: "economy", slot: "action" },
-    effects: [
-      { type: "modifyResource", resourceId: "mortal_bulwark", amount: -1 },
+    costOptions: [
+      {
+        id: "mortal_bulwark_feature",
+        lines: [spend("mortal_bulwark")],
+      },
+      {
+        id: "mortal_bulwark_slot",
+        params: [standardSlot(5, 5)],
+        lines: [{ resource: { param: "slot" }, delta: -1 }],
+      },
     ],
-    // TODO: Fallback/Conversion of Lv.5 to 1 charge
+    effects: [],
   },
 };

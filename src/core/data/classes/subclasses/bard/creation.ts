@@ -31,7 +31,6 @@ export const CREATION: SubclassTemplate = {
           { type: "resource", id: "performance_of_creation" },
         ],
         tags: [],
-        // TODO: Fallback resource (Spell Slot lv. > 1)
       },
     ],
 
@@ -45,7 +44,6 @@ export const CREATION: SubclassTemplate = {
           { type: "resource", id: "animating_performance" },
         ],
         tags: [],
-        // TODO: Fallback resource (Spell Slot lv. > 2)
         // TODO: Summon support (BA to act, on your initiative, etc)
       },
     ],

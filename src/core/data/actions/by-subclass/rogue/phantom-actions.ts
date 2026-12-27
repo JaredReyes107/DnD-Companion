@@ -1,4 +1,5 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
+import { spend } from "@/core/data/actions/cost-builders";
 
 export const PHANTOM_ACTIONS: Record<string, ActionInstance> = {
   wails_from_the_grave: {
@@ -56,8 +57,17 @@ export const PHANTOM_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "phantom",
     boards: ["combat", "exploration"],
     duration: { kind: "timed", minutes: 10 },
-    effects: [{ type: "modifyResource", resourceId: "ghost_walk", amount: -1 }],
-    // TODO: Resource fallback: soul_trinkets - 1.
+    costOptions: [
+      {
+        id: "ghost_walk_feature",
+        lines: [spend("ghost_walk")],
+      },
+      {
+        id: "ghost_walk_soul_trinkets",
+        lines: [spend("soul_trinkets")],
+      },
+    ],
+    effects: [],
     // TODO: Modifier: flying speed 10ft, hover, disadvantage on attacks
   },
 };
