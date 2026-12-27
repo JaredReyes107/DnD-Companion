@@ -2,6 +2,8 @@
 import { getResourceRegistry } from "@/core/data/registries/resources.registry";
 import { getActionRegistry } from "@/core/data/registries/actions.registry";
 import { getModifierRegistry } from "@/core/data/registries/modifiers.registry";
+import { getDefenseRegistry } from "@/core/data/registries/defenses.registry";
+import { getStatusRegistry } from "@/core/data/registries/status.registry";
 import { getOptionRegistry } from "@/core/data/registries/options.registry";
 import { getChoicePoolRegistry } from "@/core/data/registries/choice-pools.registry";
 import { getAllClassTemplates } from "@/core/data/registries/classes.registry";
@@ -72,6 +74,11 @@ function collectGranters(): Granter[] {
       owner: `option:${o.id}`,
       grants: (o.grants ?? []) as FeatureGrant[],
     });
+  for (const s of Object.values(getStatusRegistry()))
+    out.push({
+      owner: `status:${s.id}`,
+      grants: (s.grants ?? []) as FeatureGrant[],
+    });
   return out;
 }
 
@@ -101,6 +108,7 @@ describe("every grant points at something that exists", () => {
     modifier: getModifierRegistry(),
     choice: getChoicePoolRegistry(),
     feature: collectFeatureTemplates(),
+    defense: getDefenseRegistry(),
   } as const;
 
   for (const type of [
@@ -109,6 +117,7 @@ describe("every grant points at something that exists", () => {
     "modifier",
     "choice",
     "feature",
+    "defense",
   ] as const) {
     it(`${type} grants resolve`, () => {
       const missing = granters.flatMap((g) =>
@@ -166,6 +175,8 @@ describe("resource references", () => {
       getFeatureRegistry(),
       getSubclassRegistry(),
       getAllClassTemplates(),
+      getDefenseRegistry(),
+      getStatusRegistry(),
     ];
 
     for (const root of roots) collectResourceIds(root, references);
@@ -188,6 +199,58 @@ it("effect keys are unique within each action", () => {
     .filter(([, d]) => d.length)
     .map(([id, d]) => `${id}: ${d.join(",")}`);
   expect(bad).toEqual([]);
+});
+
+describe("status-bound defense references", () => {
+  const validDamageTypes = new Set([
+    "Bludgeoning",
+    "Piercing",
+    "Slashing",
+    "Acid",
+    "Cold",
+    "Fire",
+    "Force",
+    "Lightning",
+    "Necrotic",
+    "Radiant",
+    "Thunder",
+    "Poison",
+    "Psychic",
+    "None",
+  ]);
+
+  it("defense IDs, damage types, and status IDs are valid", () => {
+    const statuses = getStatusRegistry();
+    const bad = Object.entries(getDefenseRegistry()).flatMap(
+      ([id, defense]) => {
+        const errors: string[] = [];
+        if (id !== defense.id) errors.push("registry key");
+        for (const damageType of defense.damageTypes ?? []) {
+          if (!validDamageTypes.has(damageType)) {
+            errors.push(`damage:${damageType}`);
+          }
+        }
+        for (const statusId of defense.statusIds ?? []) {
+          if (!(statusId in statuses)) errors.push(`status:${statusId}`);
+        }
+        return errors.map((error) => `${id}:${error}`);
+      },
+    );
+
+    expect(bad).toEqual([]);
+  });
+
+  it("Rage grants a registered resistance defense", () => {
+    const rage = getStatusRegistry().raging;
+    expect(rage.grants).toContainEqual({
+      type: "defense",
+      id: "rage_resistance",
+    });
+    expect(getDefenseRegistry().rage_resistance).toMatchObject({
+      kind: "resistance",
+      damageTypes: ["Bludgeoning", "Piercing", "Slashing"],
+    });
+  });
 });
 
 describe("movement and sense references", () => {
