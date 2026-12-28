@@ -126,7 +126,7 @@ const CharacterForm = ({ initialCharacter, onSubmit, submitLabel }: Props) => {
 
   const handleSubmit = () => {
     if (!mainClass.classTemplateId) {
-      setValidationError(ui("errors.mainClassRequired"));
+      setValidationError(ui("error.mainClassMissing"));
       return;
     }
 

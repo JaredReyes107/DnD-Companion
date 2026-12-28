@@ -33,7 +33,7 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff (and de
 | 2.1a | A | Localization audit test (report + required namespaces) | DONE |
 | 2.1b-i | A | Fix `resources-en` importing spell-slots-es (needs en file) | DONE |
 | 2.1b-ii | A | Fix `acton.SelectOption` typo | DONE |
-| 2.1b-iii | A | Fix `errors.mainClassRequired` vs `error.mainClassMissing` | TODO |
+| 2.1b-iii | A | Fix `errors.mainClassRequired` vs `error.mainClassMissing` | DONE |
 | 2.1c | M | Missing-text fallback display rule | TODO |
 | 2.1d | M | Write English spell slot strings | TODO |
 | 2.2a | A | Inspection view-model types | TODO |
@@ -217,7 +217,7 @@ Human-answered:
 
 ## 6. Deviations / Findings
 
-(none yet)
+- Board references branch `feat/phase2-inspection-ui`; this session ran on `add-features-screen` (pre-existing). Row work proceeded on the current branch.
 
 ## 7. Manual QA checklist
 - [ ] Features screen opens from the sheet and back
