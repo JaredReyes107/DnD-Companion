@@ -176,6 +176,7 @@ Run section 7 on a real device with one Fighter, one Cleric, one multiclass.
 |---|---|---|---|---|
 | 2026-12-27 | Copilot SDK | 2.1a | fc8b334 | Localization audit report and required-namespace assertion |
 | 2026-12-27 | Copilot SDK | 2.1b-i | edec51c | Added English spell slot localization and fixed resources-en import |
+| 2026-12-27 | Copilot SDK | 2.1b-ii | 6343aee | Fixed the CustomPicker placeholder localization key |
 
 ## 4. Open questions
 
