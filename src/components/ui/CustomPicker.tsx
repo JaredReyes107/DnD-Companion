@@ -25,7 +25,7 @@ const CustomPicker = <T extends string>({
   selectedValue,
   onChange,
   namespace,
-  placeholder = ui("acton.SelectOption"),
+  placeholder = ui("picker.selectOption"),
   useShortName = false,
   compact = false,
 }: CustomPickerProps<T>) => {
