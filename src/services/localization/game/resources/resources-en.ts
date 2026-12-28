@@ -13,8 +13,7 @@ import { sorcerer_resources_en } from "../classes/sorcerer/en/sorcerer-resources
 import { warlock_resources_en } from "../classes/warlock/en/warlock-resources-en";
 import { wizard_resources_en } from "../classes/wizard/en/wizard-resources-en";
 import { artificer_resources_en } from "../classes/artificer/en/artificer-resources-en";
-// TODO: Change for the en version
-import { resources_spell_slots_es } from "./spell-slots-es";
+import { resources_spell_slots_en } from "./spell-slots-en";
 
 export const resources_en: GameLocalization = {
   resources: {
@@ -32,6 +31,6 @@ export const resources_en: GameLocalization = {
     ...wizard_resources_en,
     ...artificer_resources_en,
 
-    ...resources_spell_slots_es,
+    ...resources_spell_slots_en,
   },
 };
