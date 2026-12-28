@@ -32,7 +32,7 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff (and de
 |---|---|---|---|
 | 2.1a | A | Localization audit test (report + required namespaces) | DONE |
 | 2.1b-i | A | Fix `resources-en` importing spell-slots-es (needs en file) | DONE |
-| 2.1b-ii | A | Fix `acton.SelectOption` typo | TODO |
+| 2.1b-ii | A | Fix `acton.SelectOption` typo | DONE |
 | 2.1b-iii | A | Fix `errors.mainClassRequired` vs `error.mainClassMissing` | TODO |
 | 2.1c | M | Missing-text fallback display rule | TODO |
 | 2.1d | M | Write English spell slot strings | TODO |
