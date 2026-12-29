@@ -34,9 +34,9 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff (and de
 | 2.1b-i | A | Fix `resources-en` importing spell-slots-es (needs en file) | DONE |
 | 2.1b-ii | A | Fix `acton.SelectOption` typo | DONE |
 | 2.1b-iii | A | Fix `errors.mainClassRequired` vs `error.mainClassMissing` | DONE |
-| 2.1c | M | Missing-text fallback display rule | TODO |
-| 2.1d | M | Write English spell slot strings | TODO |
-| 2.2a | A | Inspection view-model types | TODO |
+| 2.1c | M | Missing-text fallback display rule | DONE |
+| 2.1d | M | Write English spell slot strings | DONE |
+| 2.2a | A | Inspection view-model types | CURRENT |
 | 2.2a-review | M | Review types before building on them | TODO |
 | 2.2b | A | `describeChain` | TODO |
 | 2.2c | A | `buildFeatureList` | TODO |
@@ -177,6 +177,7 @@ Run section 7 on a real device with one Fighter, one Cleric, one multiclass.
 | 2026-12-27 | Copilot SDK | 2.1a | fc8b334 | Localization audit report and required-namespace assertion |
 | 2026-12-27 | Copilot SDK | 2.1b-i | edec51c | Added English spell slot localization and fixed resources-en import |
 | 2026-12-27 | Copilot SDK | 2.1b-ii | 6343aee | Fixed the CustomPicker placeholder localization key |
+| 2026-12-28 | Cline | 2.1b-iii | 5fd0ae6 | Unified validation error key on error.mainClassMissing |
 
 ## 4. Open questions
 
