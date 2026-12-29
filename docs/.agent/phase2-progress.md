@@ -36,9 +36,9 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff (and de
 | 2.1b-iii | A | Fix `errors.mainClassRequired` vs `error.mainClassMissing` | DONE |
 | 2.1c | M | Missing-text fallback display rule | DONE |
 | 2.1d | M | Write English spell slot strings | DONE |
-| 2.2a | A | Inspection view-model types | CURRENT |
-| 2.2a-review | M | Review types before building on them | TODO |
-| 2.2b | A | `describeChain` | TODO |
+| 2.2a | A | Inspection view-model types | DONE |
+| 2.2a-review | M | Review types before building on them | DONE |
+| 2.2b | A | `describeChain` | CURRENT |
 | 2.2c | A | `buildFeatureList` | TODO |
 | 2.2d | A | `buildActionView` | TODO |
 | 2.2e | A | `buildResourceView` | TODO |
@@ -88,12 +88,17 @@ Replace the placeholder English names in `spell-slots-en.ts`.
 
 ### 2.2a View-model types [A]
 - `src/core/rules/inspection/inspection.types.ts`:
-  - `FeatureView { featureId; family?; tags; modeling?; grants: GrantView[]; sources: SourceChainView[] }`
-  - `GrantView { type; targetId: string }` (action/resource/modifier/advantage/proficiency/language/choice/override/feature)
+  - `FeatureView { featureId; tags; modeling?; grants: GrantView[]; sources: SourceChainView[] }`
+  - `GrantView` — `{ type: "language"; targetId; modes }` or `{ type: Exclude<FeatureGrant["type"], "language">; targetId }` (resource/action/modifier/advantage/proficiency/choice/override/feature)
   - `SourceChainView = SourceSegment[]`; `SourceSegment` = `{kind:"class"; classId; level} | {kind:"subclass"; subclassId; level} | {kind:"feature"; id} | {kind:"option"; id; poolId} | {kind:"acquisition"; id}`
-  - `ActionView { id; slot; boards; costOptions: {id; affordable: boolean}[]; effects: EffectSummary[]; requires?: boolean; overrideTrail: AppliedPatch[] }`
-  - `ResourceView { id; category; max; current; recharge: RestoreRule[]; grantors; overrideTrail }`
-- IDs only. No localized strings.
+  - `DurationView` — `ActionDuration` without `timed`, plus `timed` with `minutes: number | null`
+  - `CostLineView { resource; direction: "spend" | "gain"; amount: number | {min; max} | {dependsOn: string} | null }`
+  - `CostOptionView { id; affordable; failure?; lines: CostLineView[] }`
+  - `EffectSummary { type; targetIds; amount? }`
+  - `ActionView { id; duration; boards; costOptions: CostOptionView[]; effects: EffectSummary[]; requirement?: {met: boolean}; sources: SourceChainView[]; overrideTrail: AppliedPatch[] }`
+  - `RechargeView { trigger; amount: "full" | {kind:"reset"|"delta"; value: number | null}; when? }`
+  - `ResourceView { id; category; max; current; recharge: RechargeView[]; sources: SourceChainView[]; overrideTrail: AppliedPatch[] }`
+- IDs and evaluated mechanical values only. No localized strings. Override trails stay raw.
 
 ### 2.2a-review [M]
 Human reviews the types before the rest build on them. Every later row depends on this.
@@ -191,7 +196,7 @@ Human-answered:
 - B2: placement (2.4a): option 2. Open a sibling Features entry from the character sheet header, using `account-box-outline`, rather than adding a sixth tab.
 - B3: strings-first or placeholder-first for [M] strings rows: strings-first.
 - B4: is Phase 1.5 done before 2.6a? (default: yes; otherwise base text only until 2.9).
-- B5: E3 view-model review: approve the types as written. IDs remain sufficient for the UI; the existing trail data and raw restore/cost structures stay as defined.
+- B5: E3 view-model review: approve the types as written. IDs remain sufficient for the UI; the existing trail data and raw restore/cost structures stay as defined. — Superseded by E3.
 - B6: E5 Features copy: English screen title "Features"; Spanish "Rasgos". Section titles are "Class", "Subclass", "Race", "Feats", "Background", "Other", etc. / "Clase", "Subclase", "Raza", "Dotes", "Trasfondo", "Otros", etc. Add the Spanish and English keys even if not every origin has a live implementation yet. "Granted By" / "Otorgado por"; sources sharing a feature are listed in sequence or separated in a list-like form. Empty state: "No features yet" / "Aún no hay rasgos". Chain connector example: "Rogue 7 — Evasion" / "Pícaro 7 — Evasión". Reuse `button.close` for the close control.
 - B7: E6 recharge/cost copy: full recharge uses "Recharges on a long rest" / "Se recarga tras un descanso largo", "Recharges on a short rest" / "Se recarga tras un descanso corto", "Recharges at the start of your turn" / "Se recarga al comienzo de tu turno", "Recharges at the start of a turn" / "Se recarga al comienzo de un turno", "Recharges at the end of your turn" / "Se recarga al final de tu turno", and "Recharges at the start of the round" / "Se recarga al comienzo de la ronda". Reset uses "It resets to {value} after a long rest" / "Se vuelve {value} tras un descanso largo"; gain uses "You gain {value} uses after a long rest" / "Recuperas {value} usos tras un descanso largo". Conditions use "while your current uses are {op} {value}" / "mientras tus usos actuales sean {op} {value}". Cost lines use "Spends {n} {resource}", "Gains {n} {resource}", "Spends {min}–{max}", and "Any spell slot of level {n} or higher"; unresolved data falls back to "Depends on {…}". Add the Spanish equivalents and keep placeholders for all dynamic values.
 - B8: E7 modeling badge: partial is "Partly Tracked" / "Parcialmente Modelado" in orange `#F4AE44`; descriptive is "Text Only" / "Solo texto" in muted grey `#525d7a`. Tapped explanations are "This feature is partly modeled. Some rules still need manual tracking." / "Este rasgo está parcialmente modelado. Algunas reglas aún requieren seguimiento manual." and "This feature is text only. Apply it manually." / "Este rasgo es solo texto. Se aplica manualmente."
@@ -201,7 +206,7 @@ Human-answered:
 ### E1–E9 Decision Record
 - **E1:** C — Missing descriptions are visibly marked in the active locale, while missing names are prettified from the id. — Keep `"No description yet"` / `"Sin descripción"` as UI strings and do not hide localization gaps.
 - **E2:** Approve English names for regular spell slots only — use `"Level N Spell Slot"` / `"Lv. N"` for `spell_slot_1` through `spell_slot_9`. — Do not add Pact Slots or Mystic Arcanum to this locale work; they belong in Warlock-related files.
-- **E3:** Approve — The ids-only view-model types cover the planned inspection screens, including source chains, affordability, restore rules, and override trails. — Proceed with 2.2b onward without restructuring the types.
+- **E3:** Approve with changes. Views carry ids and evaluated mechanical values, including cost lines, durations, recharge rules and source chains. No localized strings. Override trails stay raw. Supersedes B5.
 - **E4:** Option 2 — Open Features from the character sheet header to avoid crowding the tab bar. — Add a sibling touchable using `account-box-outline` and navigate to `/combat/[characterId]/features`.
 - **E5:** Final copy above — The Features screen and detail UI need bilingual section, source, empty-state, chain, and close-button strings. — Use `ui()` keys in `en-ui.ts` and `es-ui.ts`; localize source/feature names through the existing game-content helpers.
 - **E6:** Final recharge and cost templates above — Display resource and cost data as complete English/Spanish sentences. — Add integrity coverage for every supported trigger type and unknown fallback.
