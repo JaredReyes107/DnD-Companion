@@ -7,6 +7,7 @@ import { ModifierTemplate } from "@/core/entities/modifiers/Modifier";
 import { StatusTemplate } from "../status/status-template";
 import { Num } from "@/core/entities/rules/expr/expr";
 import { CostLine, CostOption } from "../../actions/cost-option";
+import { FeatureTemplate } from "../feature-template";
 
 // TODO:
 /*
@@ -15,13 +16,19 @@ Fix 1, 2, 3 and 4 done.
 Closing error (5) manually fixed
  */
 
-export type TemplateKind = "resource" | "action" | "modifier" | "status";
+export type TemplateKind =
+  | "resource"
+  | "action"
+  | "modifier"
+  | "status"
+  | "feature";
 
 export type TemplateByKind = {
   resource: ResourceTemplate;
   action: ActionInstance;
   modifier: ModifierTemplate;
   status: StatusTemplate;
+  feature: FeatureTemplate;
 };
 
 /** Deliberately short allow-list of scalar fields. Widen per real need. */
@@ -30,6 +37,7 @@ export type PatchableFields = {
   action: "duration";
   modifier: "value" | "priority";
   status: "limitStat" | "bindsSourceEffects";
+  feature: never;
 };
 
 export const PATCHABLE_FIELDS: {
@@ -39,6 +47,7 @@ export const PATCHABLE_FIELDS: {
   action: ["duration"],
   modifier: ["value", "priority"],
   status: ["limitStat", "bindsSourceEffects"],
+  feature: [],
 };
 
 export type SetPatch<K extends TemplateKind> = {
@@ -118,6 +127,7 @@ export type AdjustableFields = {
   action: never;
   modifier: "value" | "priority";
   status: never;
+  feature: never;
 };
 export const ADJUSTABLE_FIELDS: {
   [K in TemplateKind]: readonly AdjustableFields[K][];
@@ -126,6 +136,7 @@ export const ADJUSTABLE_FIELDS: {
   action: [],
   modifier: ["value", "priority"],
   status: [],
+  feature: [],
 };
 
 export type AdjustPatch<K extends TemplateKind> = {

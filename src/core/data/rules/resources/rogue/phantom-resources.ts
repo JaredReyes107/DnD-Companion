@@ -28,6 +28,8 @@ export const PHANTOM_RESOURCES: Record<string, ResourceTemplate> = {
     id: "soul_trinkets",
     category: "subclass_features",
     max: E.pb(),
+    mode: "accumulating",
+    initial: 0,
 
     origin: { book: "TCE" },
     grantors: [
@@ -67,6 +69,5 @@ export const PHANTOM_RESOURCES: Record<string, ResourceTemplate> = {
 
     recharge: [{ trigger: { type: "longRest" }, amount: "full" }],
     tags: ["movement", "transformation"],
-    // TODO: alternate cost — expend 1 soul_trinkets (action-layer concern)
   },
 };

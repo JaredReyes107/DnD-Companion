@@ -1,4 +1,5 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
+import { spend } from "@/core/data/actions/cost-builders";
 
 export const CLOCKWORK_SOUL_ACTIONS: Record<string, ActionInstance> = {
   restore_balance: {
@@ -35,27 +36,33 @@ export const CLOCKWORK_SOUL_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "clockwork_soul",
     boards: ["combat"],
     duration: { kind: "economy", slot: "bonusAction" },
-    effects: [
+    costOptions: [
       {
-        type: "modifyResource",
-        resourceId: "trance_of_order",
-        amount: -1,
+        id: "trance_of_order_feature",
+        lines: [spend("trance_of_order")],
       },
-      //TODO: Fallback resource. 5 sp
+      {
+        id: "trance_of_order_sorcery_points",
+        lines: [spend("sorcery_points", 5)],
+      },
     ],
+    effects: [],
   },
   clockwork_cavalcade: {
     id: "clockwork_cavalcade",
     sourceId: "clockwork_soul",
     boards: ["combat"],
     duration: { kind: "economy", slot: "action" },
-    effects: [
+    costOptions: [
       {
-        type: "modifyResource",
-        resourceId: "clockwork_cavalcade",
-        amount: -1,
+        id: "clockwork_cavalcade_feature",
+        lines: [spend("clockwork_cavalcade")],
       },
-      //TODO: Fallback resource. 7 sp
+      {
+        id: "clockwork_cavalcade_sorcery_points",
+        lines: [spend("sorcery_points", 7)],
+      },
     ],
+    effects: [],
   },
 };

@@ -13,6 +13,7 @@ import {
 import { endCombat } from "@/core/rules/combat/combat-helper";
 import { onEndTurn, onStartTurn } from "@/core/systems/combat/combat-triggers";
 import { registerHomebrewOption } from "@/core/data/registries/options.registry";
+import { isExpiredByEvent } from "@/core/rules/combat/expiry-helper";
 
 const pool = (id: string, type: "longRest" | "shortRest" | "levelUp") =>
   registerHomebrewPool({
@@ -130,6 +131,42 @@ describe("long rest variants", () => {
   });
 });
 
+describe("hit dice on long rest", () => {
+  it("recovers half the total hit dice for a single class, rounded down", () => {
+    const c = {
+      ...makeChar(),
+      currentHitDice: { 10: 1 },
+    };
+    const r = takeLongRest(c);
+    expect(r.currentHitDice).toEqual({ 10: 3 });
+  });
+
+  it("recovers mixed hit dice from the largest die first", () => {
+    const c = {
+      ...makeChar(),
+      classes: {
+        order: ["fighter", "wizard"],
+        byId: {
+          fighter: { classId: "fighter", level: 3 },
+          wizard: { classId: "wizard", level: 2 },
+        },
+      },
+      currentHitDice: { 10: 1, 6: 0 },
+    };
+    const r = takeLongRest(c);
+    expect(r.currentHitDice).toEqual({ 10: 3, 6: 0 });
+  });
+
+  it("never exceeds maximum hit dice", () => {
+    const c = {
+      ...makeChar(),
+      currentHitDice: { 10: 5 },
+    };
+    const r = takeLongRest(c);
+    expect(r.currentHitDice).toEqual({ 10: 5 });
+  });
+});
+
 describe("choice pools on rests", () => {
   const picked = () => {
     const c = makeChar();
@@ -156,6 +193,28 @@ describe("choice pools on rests", () => {
     const r = takeShortRest(picked());
     expect(sel(r, "t_rest_long")).toEqual(["x"]);
     expect(sel(r, "t_rest_short")).toEqual([]);
+  });
+});
+
+describe("status timing triggers", () => {
+  it("matches phase 1 action and combat lifecycle expiry events", () => {
+    expect(
+      isExpiredByEvent([{ type: "onAttackHit" }], { type: "attackHit" }),
+    ).toBe(true);
+    expect(
+      isExpiredByEvent([{ type: "onDamageTaken" }], { type: "damageTaken" }),
+    ).toBe(true);
+    expect(
+      isExpiredByEvent([{ type: "onHealingReceived" }], {
+        type: "healingReceived",
+      }),
+    ).toBe(true);
+    expect(
+      isExpiredByEvent([{ type: "onTurnEnd" }], {
+        type: "turnEnded",
+        round: 1,
+      }),
+    ).toBe(true);
   });
 });
 

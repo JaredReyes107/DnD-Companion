@@ -1,6 +1,10 @@
 import { getMaximumHitDice } from "@/core/rules/character/hit-dice-helper";
 import { Character } from "@/core/entities/character/Character";
-import { onZeroHp } from "@/core/systems/combat/combat-triggers";
+import {
+  onDamageTaken,
+  onHealingReceived,
+  onZeroHp,
+} from "@/core/systems/combat/combat-triggers";
 
 export function takeDamage(
   damageTaken: number,
@@ -22,27 +26,29 @@ export function takeDamage(
       },
     };
 
-    return resultingHp === 0 ? onZeroHp(updated) : updated;
+    const afterDamage = onDamageTaken(updated);
+    return resultingHp === 0 ? onZeroHp(afterDamage) : afterDamage;
   }
 
-  return {
+  const updated = {
     ...character,
     hitPoints: {
       ...character.hitPoints,
       temporalHP: remainingTempHP,
     },
   };
+  return onDamageTaken(updated);
 }
 
-export function gainTempHp(
-  tempHpGained: number,
+export function setTempHp(
+  tempHpValue: number,
   character: Character,
 ): Character {
   return {
     ...character,
     hitPoints: {
       ...character.hitPoints,
-      temporalHP: tempHpGained,
+      temporalHP: tempHpValue,
     },
   };
 }
@@ -52,7 +58,7 @@ export function receiveHealing(
   character: Character,
 ): Character {
   if (character.combatState) {
-    return {
+    return onHealingReceived({
       ...character,
       hitPoints: {
         ...character.hitPoints,
@@ -68,10 +74,10 @@ export function receiveHealing(
           failures: 0,
         },
       },
-    };
+    });
   }
 
-  return {
+  return onHealingReceived({
     ...character,
     hitPoints: {
       ...character.hitPoints,
@@ -80,7 +86,7 @@ export function receiveHealing(
         character.hitPoints.currentMaximumHP,
       ),
     },
-  };
+  });
 }
 
 export function setCurrentHp(HpValue: number, character: Character): Character {

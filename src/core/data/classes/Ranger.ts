@@ -5,7 +5,7 @@ export const RANGER: ClassTemplate = {
 
   hitDie: 10,
 
-  primaryAbilities: [], // TODO: fill in
+  primaryAbilities: ["DEX", "WIS"],
   savingThrows: ["STR", "DEX"],
 
   spellcastingTemplate: {

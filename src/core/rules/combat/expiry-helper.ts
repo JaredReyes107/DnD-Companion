@@ -4,6 +4,7 @@ import { RuntimeModifierInstance } from "@/core/entities/rules/stats.types";
 import { AdvantageInstance } from "@/core/entities/rules/advantage/advantage-instance";
 import { Character } from "@/core/entities/character/Character";
 import { cascadeStatusRemoval } from "./runtime-effects-helper";
+import { buildOverrideContext } from "@/core/rules/overrides/active-overrides";
 
 export type ExpiryEvent =
   | { type: "turnStarted"; newRound: number }
@@ -11,7 +12,21 @@ export type ExpiryEvent =
   | { type: "zeroHp" }
   | { type: "actionTaken"; actionId: string }
   | { type: "longRest" }
-  | { type: "shortRest" };
+  | { type: "shortRest" }
+  | { type: "initiativeRoll" }
+  | { type: "attack" }
+  | { type: "attackHit" }
+  | { type: "attackMiss" }
+  | { type: "criticalHit" }
+  | { type: "damageRoll" }
+  | { type: "damageTaken" }
+  | { type: "damageDealt" }
+  | { type: "healingReceived" }
+  | { type: "savingThrow" }
+  | { type: "skillCheck" }
+  | { type: "movement" }
+  | { type: "spellCast" }
+  | { type: "activation" };
 
 export function isExpiredByEvent(
   conditions: ExpiryCondition[] | undefined,
@@ -39,6 +54,38 @@ export function isExpiredByEvent(
         return event.type === "longRest";
       case "onShortRest":
         return event.type === "shortRest";
+      case "onInitiativeRoll":
+        return event.type === "initiativeRoll";
+      case "onAttack":
+        return event.type === "attack";
+      case "onAttackHit":
+        return event.type === "attackHit";
+      case "onAttackMiss":
+        return event.type === "attackMiss";
+      case "onCriticalHit":
+        return event.type === "criticalHit";
+      case "onDamageRoll":
+        return event.type === "damageRoll";
+      case "onDamageTaken":
+        return event.type === "damageTaken";
+      case "onDamageDealt":
+        return event.type === "damageDealt";
+      case "onHealingReceived":
+        return event.type === "healingReceived";
+      case "onSavingThrow":
+        return event.type === "savingThrow";
+      case "onSkillCheck":
+        return event.type === "skillCheck";
+      case "onMovement":
+        return event.type === "movement";
+      case "onSpellCast":
+        return event.type === "spellCast";
+      case "onTurnStart":
+        return event.type === "turnStarted";
+      case "onTurnEnd":
+        return event.type === "turnEnded";
+      case "onActivation":
+        return event.type === "activation";
     }
   });
 }
@@ -69,6 +116,7 @@ export function buildExpiryConditions(
 export function sweepExpiredByEvent(
   combatState: CombatState,
   event: ExpiryEvent,
+  character?: Character,
 ): CombatState {
   const nextModifiers: Record<string, RuntimeModifierInstance> = {};
   for (const [id, instance] of Object.entries(combatState.runtimeModifiers)) {
@@ -93,7 +141,12 @@ export function sweepExpiredByEvent(
     runtimeAdvantageInstances: nextAdvantage,
     statuses: combatState.statuses.filter((s) => !expired.includes(s)),
   };
-  for (const s of expired) next = cascadeStatusRemoval(next, s);
+  const overrideContext = character
+    ? buildOverrideContext(character)
+    : undefined;
+  for (const s of expired) {
+    next = cascadeStatusRemoval(next, s, overrideContext);
+  }
   return next;
 }
 

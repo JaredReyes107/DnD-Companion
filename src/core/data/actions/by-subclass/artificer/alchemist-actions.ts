@@ -1,4 +1,5 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
+import { anySlot, spendSlot } from "@/core/data/actions/cost-builders";
 
 export const ALCHEMIST_ACTIONS: Record<string, ActionInstance> = {
   experimental_elixir_fabricate: {
@@ -22,14 +23,14 @@ export const ALCHEMIST_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "alchemist",
     boards: ["combat", "roleplay", "exploration"],
     duration: { kind: "economy", slot: "action" },
-    effects: [
+    costOptions: [
       {
-        type: "modifyResource",
-        resourceId: "spell_slot_1",
-        amount: -1,
+        id: "experimental_elixir_create_slot",
+        params: [anySlot()],
+        lines: [spendSlot],
       },
     ],
-    // TODO: Variable resource. Any spell slot level
+    effects: [],
     // TODO: Equipment. Create. d6 random-effect table for actual item
   },
 

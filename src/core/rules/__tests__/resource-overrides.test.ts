@@ -4,16 +4,30 @@ import type { OverrideTemplate } from "@/core/entities/rules/override/override-t
 import { E } from "@/core/entities/rules/expr/expr";
 import { registerHomebrewOverride } from "@/core/data/registries/overrides.registry";
 import { registerHomebrewFeature } from "@/core/data/registries/features.registry";
+import { registerHomebrewResource } from "@/core/data/registries/resources.registry";
 import {
   buildResourceContext,
   resourceMax,
   resourceCurrent,
 } from "@/core/rules/character/resource-max";
+import {
+  applyResourceDelta,
+  setResourceCurrent,
+} from "@/core/rules/character/resource-spend";
 import { takeShortRest, takeLongRest } from "@/core/rules/character/resting";
 
 const ov = (o: Record<string, unknown>) => o as unknown as OverrideTemplate;
 
 beforeAll(() => {
+  registerHomebrewResource({
+    id: "t_accumulating",
+    category: "class_features",
+    origin: { book: "homebrew", setId: "tests" },
+    mode: "accumulating",
+    initial: 0,
+    max: E.pb(),
+    recharge: [],
+  });
   registerHomebrewOverride(
     ov({
       id: "t6_surge_long",
@@ -98,5 +112,53 @@ describe("overrides reach resource consumers", () => {
   it("removing the granting feature reverts the resource", () => {
     const c = makeChar([]);
     expect(resourceMax(c, "action_surge", buildResourceContext(c))).toBe(1);
+  });
+});
+
+describe("accumulating resources", () => {
+  const makeAccumulating = (held?: number): Character =>
+    ({
+      ...makeChar([]),
+      resources: {
+        t_accumulating: {
+          resourceId: "t_accumulating",
+          ...(held === undefined ? {} : { held }),
+        },
+      },
+    }) as unknown as Character;
+
+  it("reads initial and clamps to the resolved max", () => {
+    const c = makeAccumulating();
+    const ctx = buildResourceContext(c);
+    expect(resourceCurrent(c, "t_accumulating", ctx)).toBe(0);
+
+    const held = makeAccumulating(5);
+    expect(resourceCurrent(held, "t_accumulating", ctx)).toBe(3);
+  });
+
+  it("preserves held quantity when max rises and clamps when max falls", () => {
+    const c = makeAccumulating(2);
+    const ctx = buildResourceContext(c);
+    expect(resourceCurrent(c, "t_accumulating", ctx)).toBe(2);
+
+    ctx.resolved = { ...ctx.resolved!, proficiencyBonus: 6 };
+    expect(resourceCurrent(c, "t_accumulating", ctx)).toBe(2);
+
+    ctx.resolved = { ...ctx.resolved!, proficiencyBonus: 1 };
+    expect(resourceCurrent(c, "t_accumulating", ctx)).toBe(1);
+
+    const clamped = setResourceCurrent(c, "t_accumulating", 5, ctx);
+    expect(resourceCurrent(clamped, "t_accumulating", ctx)).toBe(1);
+  });
+
+  it("deltas update held quantity without spending fields", () => {
+    const c = makeAccumulating(1);
+    const ctx = buildResourceContext(c);
+    const gained = applyResourceDelta(c, "t_accumulating", 2, ctx);
+    expect(gained.resources.t_accumulating.held).toBe(3);
+    expect(gained.resources.t_accumulating.spent).toBeUndefined();
+
+    const spent = applyResourceDelta(gained, "t_accumulating", -1, ctx);
+    expect(spent.resources.t_accumulating.held).toBe(2);
   });
 });

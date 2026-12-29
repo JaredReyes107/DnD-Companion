@@ -59,13 +59,25 @@ export type EndEffectsEffect = EffectBase & {
   statusIds?: string[]; // every instance of these statuses (cascades if bound)
 };
 
+export type HealEffect = EffectBase & {
+  type: "heal";
+  amount: Num;
+};
+
+export type GainTempHpEffect = EffectBase & {
+  type: "gainTempHp";
+  amount: Num;
+};
+
 export type ActionEffect =
   | ModifyResourceEffect
   | ConvertResourceEffect
   | ApplyModifierEffect
   | ApplyAdvantageEffect
   | ApplyStatusEffect
-  | EndEffectsEffect;
+  | EndEffectsEffect
+  | HealEffect
+  | GainTempHpEffect;
 
 export type ActionInstance = {
   id: string;

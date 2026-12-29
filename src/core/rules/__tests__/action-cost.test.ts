@@ -21,6 +21,18 @@ import { executeAction } from "@/core/systems/combat/action-execution/take-actio
 
 type Char = ReturnType<typeof makeChar>;
 const optionsOf = (id: string) => getActionById(id).costOptions ?? [];
+const withStatus = (c: Char, statusId: string): Char => ({
+  ...c,
+  combatState: c.combatState
+    ? {
+        ...c.combatState,
+        statuses: [
+          ...c.combatState.statuses,
+          { id: `${statusId}:test`, statusId, sourceId: "test" },
+        ],
+      }
+    : c.combatState,
+});
 const choicesOf = (id: string, c: Char) =>
   resolveCostChoices(c, optionsOf(id), buildResourceContext(c));
 const slot = (id: string) => ({
@@ -150,6 +162,34 @@ describe("Font of Magic", () => {
   });
 });
 
+describe("Balm of the Summer Court", () => {
+  it("offers dice up to half druid level and grants matching temp HP", () => {
+    const c = makeChar(
+      [["druid", 10, "dreams"]],
+      { balm_of_the_summer_court: 0 },
+      true,
+    );
+    const choice = choicesOf("balm_of_the_summer_court", c)[0];
+
+    expect(choice.ranges).toEqual([{ id: "dice", min: 1, max: 5 }]);
+
+    const dispatch = jest.fn();
+    const result = executeAction(getActionById("balm_of_the_summer_court"), {
+      character: c,
+      dispatch,
+      payment: {
+        optionId: choice.optionId,
+        params: withRangeValues(choice, { dice: 3 }),
+      },
+    });
+
+    expect(result).toEqual({ ok: true });
+    const out = dispatch.mock.calls[0][0] as Character;
+    expect(out.resources.balm_of_the_summer_court.spent).toBe(3);
+    expect(out.hitPoints.temporalHP).toBe(3);
+  });
+});
+
 describe("Lay on Hands", () => {
   const paladin = (spent: number) =>
     makeChar([["paladin", 5]], { lay_on_hands: spent }, true); // pool 25
@@ -186,6 +226,39 @@ describe("Lay on Hands", () => {
     ).toEqual({
       ok: false,
       failure: { kind: "outOfRange", paramId: "amount", min: 1, max: 25 },
+    });
+  });
+
+  describe("Action availability requirements", () => {
+    it("blocks Rage while raging", () => {
+      const c = withStatus(
+        makeChar([["barbarian", 5]], { rage: 0 }, true),
+        "raging",
+      );
+      expect(isActionAvailable(c, getActionById("rage"))).toBe(false);
+    });
+
+    it("blocks Frenzy Attack without frenzied", () => {
+      const c = makeChar([["barbarian", 5, "berserker"]], {}, true);
+      expect(isActionAvailable(c, getActionById("frenzy_attack"))).toBe(false);
+    });
+
+    it("blocks Storm Rune Foresight without storm_rune_active", () => {
+      const c = makeChar([["fighter", 5, "rune_knight"]], {}, true);
+      expect(isActionAvailable(c, getActionById("storm_rune_foresight"))).toBe(
+        false,
+      );
+    });
+
+    it("keeps target-dependent requirements available", () => {
+      const c = makeChar([["fighter", 5]], {}, true);
+      const action = {
+        ...getActionById("rage"),
+        id: "target_dependent_test",
+        costOptions: undefined,
+        requires: { type: "targetProficiency" as const },
+      };
+      expect(isActionAvailable(c, action)).toBe(true);
     });
   });
 

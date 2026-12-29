@@ -1,11 +1,15 @@
 import { Character } from "@/core/entities/character/Character";
 import { ModifierInstance } from "@/core/entities/modifiers/Modifier";
 import { AdvantageInstance } from "@/core/entities/rules/advantage/advantage-instance";
-import { getStatusTemplateById } from "@/core/data/registries/status.registry";
 import { getModifierTemplateById } from "@/core/data/registries/modifiers.registry";
 import { instantiateModifier } from "./modifiers-helper";
 import { grantsOfType } from "@/core/rules/shared/grant-filters";
 import { expandAdvantageTemplate } from "@/core/data/registries/advantage.registry";
+import {
+  OverrideContext,
+  buildOverrideContext,
+} from "@/core/rules/overrides/active-overrides";
+import { resolveTemplateWith } from "@/core/rules/overrides/resolve-template";
 
 // A Set: conditions don't stack. Grappled from two sources is still one grapple.
 function activeStatusIds(character: Character): Set<string> {
@@ -16,11 +20,12 @@ function activeStatusIds(character: Character): Set<string> {
 
 export function getStatusModifierInstances(
   character: Character,
+  overrideContext: OverrideContext = buildOverrideContext(character),
 ): ModifierInstance[] {
   const out: ModifierInstance[] = [];
   for (const statusId of activeStatusIds(character)) {
     for (const g of grantsOfType(
-      getStatusTemplateById(statusId).grants,
+      resolveTemplateWith("status", statusId, overrideContext).template.grants,
       "modifier",
     )) {
       out.push(
@@ -37,11 +42,12 @@ export function getStatusModifierInstances(
 
 export function getStatusAdvantageInstances(
   character: Character,
+  overrideContext: OverrideContext = buildOverrideContext(character),
 ): AdvantageInstance[] {
   const out: AdvantageInstance[] = [];
   for (const statusId of activeStatusIds(character)) {
     for (const g of grantsOfType(
-      getStatusTemplateById(statusId).grants,
+      resolveTemplateWith("status", statusId, overrideContext).template.grants,
       "advantage",
     )) {
       for (const a of expandAdvantageTemplate(g.id, `status:${statusId}`)) {

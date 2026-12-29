@@ -10,6 +10,7 @@ export type Num = number | Expr;
 export type Expr =
   // leaves
   | { type: "const"; value: number }
+  | { type: "unbounded" }
   | { type: "abilityScore"; ability: Ability }
   | { type: "abilityMod"; ability: Ability }
   | { type: "proficiencyBonus" }
@@ -37,6 +38,7 @@ export type Expr =
 
 export const E = {
   n: (value: number): Expr => ({ type: "const", value }),
+  unbounded: (): Expr => ({ type: "unbounded" }),
   pb: (): Expr => ({ type: "proficiencyBonus" }),
   mod: (ability: Ability): Expr => ({ type: "abilityMod", ability }),
   score: (ability: Ability): Expr => ({ type: "abilityScore", ability }),
@@ -52,6 +54,8 @@ export const E = {
     resourceId,
     field,
   }),
+  hp: (field: "current" | "max" | "temp"): Expr => ({ type: "hp", field }),
+  stat: (stat: StatModel): Expr => ({ type: "stat", stat }),
   add: (...of: Expr[]): Expr => ({ type: "add", of }),
   sub: (left: Expr, right: Expr): Expr => ({ type: "sub", left, right }),
   mul: (...of: Expr[]): Expr => ({ type: "mul", of }),

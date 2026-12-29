@@ -24,7 +24,6 @@ export const BATTLE_SMITH: SubclassTemplate = {
         source: "subclass" as const,
         level: 3,
         tags: ["proficiency", "tool"],
-        // TODO: Grant. Smith's tools with selection fallback
       },
       {
         id: "artificer.battle_smith.spells_battle_smith",

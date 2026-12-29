@@ -1,4 +1,5 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
+import { spend } from "@/core/data/actions/cost-builders";
 
 export const PSI_WARRIOR_ACTIONS: Record<string, ActionInstance> = {
   psionic_recovery: {
@@ -33,28 +34,34 @@ export const PSI_WARRIOR_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "psi_warrior",
     boards: ["combat", "exploration", "roleplay"],
     duration: { kind: "economy", slot: "action" },
-    effects: [
+    costOptions: [
       {
-        type: "modifyResource",
-        resourceId: "telekinetic_movement",
-        amount: -1,
+        id: "telekinetic_movement_feature",
+        lines: [spend("telekinetic_movement")],
       },
-      // TODO: Add resource fallback/conversion
+      {
+        id: "telekinetic_movement_psionic",
+        lines: [spend("psionic_dice")],
+      },
     ],
+    effects: [],
   },
   psi_powered_leap: {
     id: "psi_powered_leap",
     sourceId: "psi_warrior",
     boards: ["combat", "exploration"],
     duration: { kind: "economy", slot: "bonusAction" },
-    effects: [
+    costOptions: [
       {
-        type: "modifyResource",
-        resourceId: "psi_powered_leap",
-        amount: -1,
+        id: "psi_powered_leap_feature",
+        lines: [spend("psi_powered_leap")],
       },
-      // TODO: Add resource fallback/conversion
+      {
+        id: "psi_powered_leap_psionic",
+        lines: [spend("psionic_dice")],
+      },
     ],
+    effects: [],
   },
   telekinetic_thrust: {
     id: "telekinetic_thrust",
@@ -83,29 +90,34 @@ export const PSI_WARRIOR_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "psi_warrior",
     boards: ["combat", "exploration"],
     duration: { kind: "economy", slot: "bonusAction" },
-    effects: [
+    costOptions: [
       {
-        type: "modifyResource",
-        resourceId: "bulwark_of_force",
-        amount: -1,
+        id: "bulwark_of_force_feature",
+        lines: [spend("bulwark_of_force")],
       },
-      // TODO: Add resource fallback/conversion
+      {
+        id: "bulwark_of_force_psionic",
+        lines: [spend("psionic_dice")],
+      },
     ],
+    effects: [],
   },
   telekinetic_master_telekinesis: {
     id: "telekinetic_master_telekinesis",
     sourceId: "psi_warrior",
     boards: ["combat", "exploration", "roleplay"],
     duration: { kind: "economy", slot: "action" },
-    effects: [
+    costOptions: [
       {
-        type: "modifyResource",
-        resourceId: "telekinetic_master",
-        amount: -1,
+        id: "telekinetic_master_feature",
+        lines: [spend("telekinetic_master")],
       },
-      // TODO: Add resource fallback/conversion
-      // TODO: Link to actual spell behaviour
+      {
+        id: "telekinetic_master_psionic",
+        lines: [spend("psionic_dice")],
+      },
     ],
+    effects: [],
   },
   telekinetic_master_attack: {
     id: "telekinetic_master_attack",

@@ -1,4 +1,5 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
+import { anySlot, spend, spendSlot } from "@/core/data/actions/cost-builders";
 
 export const ELOQUENCE_ACTIONS: Record<string, ActionInstance> = {
   unsettling_words: {
@@ -20,14 +21,18 @@ export const ELOQUENCE_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "eloquence",
     boards: ["combat", "roleplay"],
     duration: { kind: "economy", slot: "bonusAction" },
-    effects: [
+    costOptions: [
       {
-        type: "modifyResource",
-        resourceId: "universal_speech",
-        amount: -1,
+        id: "universal_speech_feature",
+        lines: [spend("universal_speech")],
       },
-      // TODO: add fallback to spell slot lv. > 0
+      {
+        id: "universal_speech_slot",
+        params: [anySlot()],
+        lines: [spendSlot],
+      },
     ],
+    effects: [],
   },
   infectious_inspiration: {
     id: "infectious_inspiration",

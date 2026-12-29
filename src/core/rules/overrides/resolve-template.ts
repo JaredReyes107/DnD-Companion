@@ -2,6 +2,7 @@ import { getActionById } from "@/core/data/registries/actions.registry";
 import { getModifierTemplateById } from "@/core/data/registries/modifiers.registry";
 import { getResourceById } from "@/core/data/registries/resources.registry";
 import { getStatusTemplateById } from "@/core/data/registries/status.registry";
+import { getFeatureTemplateById } from "@/core/data/registries/features.registry";
 import { Character } from "@/core/entities/character/Character";
 import {
   ADJUSTABLE_FIELDS,
@@ -25,12 +26,18 @@ import {
   isStructural,
   applyStructural,
 } from "@/core/entities/rules/override/apply-structural";
+import {
+  GameLocale,
+  LocalizationNamespace,
+} from "@/services/localization/game-localization.types";
+import { resolveGameText } from "@/services/localization/game-localization-resolver";
 
 const LOOKUP: { [K in TemplateKind]: (id: string) => TemplateByKind[K] } = {
   resource: getResourceById,
   action: getActionById,
   modifier: getModifierTemplateById,
   status: getStatusTemplateById,
+  feature: getFeatureTemplateById,
 };
 
 function applyPatches<K extends TemplateKind>(
@@ -205,6 +212,64 @@ export const resolveTemplate = <K extends TemplateKind>(
   id: string,
   character: Character,
 ) => resolveTemplateWith(kind, id, buildOverrideContext(character));
+
+const DESCRIPTION_KIND: Partial<Record<LocalizationNamespace, TemplateKind>> = {
+  resources: "resource",
+  actions: "action",
+  features: "feature",
+  statuses: "status",
+};
+
+const localeText = (
+  text: Record<string, string> | undefined,
+  locale: GameLocale,
+): string | undefined =>
+  text?.[locale] ??
+  text?.en ??
+  text?.es ??
+  (text ? Object.values(text)[0] : undefined);
+
+export function resolveDescription(
+  category: LocalizationNamespace,
+  id: string,
+  locale: GameLocale,
+  ctx: OverrideContext,
+): string {
+  let description = resolveGameText(category, id, "description", locale) ?? "";
+  const kind = DESCRIPTION_KIND[category];
+  if (!kind) return description;
+
+  const matching = orderOverrides(ctx.active, kind, (o) =>
+    matchesTarget(
+      o.target as Selector,
+      id,
+      kind === "resource"
+        ? (() => {
+            try {
+              return groupsOf(kind, LOOKUP[kind](id));
+            } catch {
+              return [];
+            }
+          })()
+        : [],
+    ),
+  );
+
+  for (const override of matching) {
+    for (const patch of override.patches) {
+      if (patch.op !== "describe") continue;
+      const text =
+        localeText(patch.text, locale) ??
+        resolveGameText("overrides", override.id, "description", locale);
+      if (text === undefined) continue;
+      if (patch.mode === "replace") description = text;
+      if (patch.mode === "prepend") description = text + description;
+      if (patch.mode === "append") description = description + text;
+    }
+  }
+
+  return description;
+}
 
 function groupsOf(kind: TemplateKind, template: unknown): readonly string[] {
   return kind === "resource"

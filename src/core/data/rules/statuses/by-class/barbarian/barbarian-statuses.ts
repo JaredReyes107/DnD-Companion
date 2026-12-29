@@ -60,8 +60,11 @@ export const BARBARIAN_STATUSES: Record<string, StatusTemplate> = {
     id: "raging",
     kind: "buff",
     tags: ["rage"],
-    grants: [{ type: "advantage", id: "rage_str" }],
+    grants: [
+      { type: "advantage", id: "rage_str" },
+      { type: "defense", id: "rage_resistance" },
+    ],
   },
-  // Rage damage bonus and B/P/S resistance: descriptive only.
+  // Rage damage bonus: descriptive only.
   reckless: { id: "reckless", kind: "buff" }, // attacks against you have advantage
 };

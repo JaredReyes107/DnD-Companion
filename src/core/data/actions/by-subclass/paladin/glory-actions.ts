@@ -1,4 +1,5 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
+import { spend, standardSlot } from "@/core/data/actions/cost-builders";
 
 export const GLORY_ACTIONS: Record<string, ActionInstance> = {
   channel_divinity_peerless_athlete: {
@@ -40,9 +41,18 @@ export const GLORY_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "glory",
     boards: ["combat"],
     duration: { kind: "economy", slot: "bonusAction" },
+    costOptions: [
+      {
+        id: "living_legend_feature",
+        lines: [spend("living_legend")],
+      },
+      {
+        id: "living_legend_slot",
+        params: [standardSlot(5, 5)],
+        lines: [{ resource: { param: "slot" }, delta: -1 }],
+      },
+    ],
     effects: [
-      { type: "modifyResource", resourceId: "living_legend", amount: -1 },
-      // TODO: Resource fallback. Spell Lv. 5
       // TODO: Modifiers:
       // - Advantage on Charisma checks
       // - Condition for two actions

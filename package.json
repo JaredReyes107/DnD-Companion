@@ -12,7 +12,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "simulate": "ts-node scripts/run-combat-simulation.ts",
-    "adapt": "ts-node --project tsconfig.scripts.json scripts/adapt-5etools/index.ts"
+    "adapt": "ts-node --project tsconfig.scripts.json scripts/adapt-5etools/index.ts",
+    "gaps": "ts-node --project tsconfig.scripts.json scripts/gap-inventory.ts"
   },
   "jest": {
     "preset": "jest-expo",

@@ -15,9 +15,16 @@ export function resolveGameText(
   field: keyof GameLocalizedEntry,
   locale: GameLocale,
 ): string | undefined {
-  return (
-    getHomebrewText(locale, category, id, field) ??
-    GAME_LOCALIZATION[locale][category]?.[id]?.[field] ??
-    getHomebrewTextAnyLocale(locale, category, id, field)
-  );
+  const exactHomebrew = getHomebrewText(locale, category, id, field);
+  if (exactHomebrew !== undefined) return exactHomebrew;
+
+  const exactRegistry = GAME_LOCALIZATION[locale][category]?.[id]?.[field];
+  if (exactRegistry !== undefined) return exactRegistry;
+
+  const fallbackLocale: GameLocale = locale === "en" ? "es" : "en";
+  const fallbackRegistry =
+    GAME_LOCALIZATION[fallbackLocale][category]?.[id]?.[field];
+  if (fallbackRegistry !== undefined) return fallbackRegistry;
+
+  return getHomebrewTextAnyLocale(locale, category, id, field);
 }

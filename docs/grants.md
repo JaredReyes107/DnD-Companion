@@ -89,7 +89,12 @@ Call `resolveGrants(character)` and filter the resolved entries by grant kind an
 - proficiency: `grant.type === "proficiency" && grant.nodeId === nodeId`
 - language: `grant.type === "language" && grant.nodeId === nodeId`
 - advantage: `grant.type === "advantage" && grant.id === advantageId`
+- defense: `grant.type === "defense" && grant.id === defenseId`
 - override: `grant.type === "override" && grant.id === overrideId`
 - nested feature: `grant.type === "feature" && grant.id === featureId`
 
 The `chain` on each match is the source path. It is ordered from the root grantor to the immediate grantor.
+
+Feature templates may set `modeling: "full" | "partial" | "descriptive"` as authoring metadata.
+It does not change grant resolution. Defense grants are resolved like other Feature/Option
+grants and reference a `DefenseTemplate` by id.

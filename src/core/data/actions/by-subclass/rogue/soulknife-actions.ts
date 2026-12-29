@@ -1,4 +1,5 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
+import { spend } from "@/core/data/actions/cost-builders";
 
 export const SOULKNIFE_ACTIONS: Record<string, ActionInstance> = {
   psionic_energy_die_recover: {
@@ -39,14 +40,17 @@ export const SOULKNIFE_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "soulknife",
     boards: ["exploration", "roleplay"],
     duration: { kind: "economy", slot: "action" },
-    effects: [
-      // TODO: Resource fallback. -1 psionic_energy_dice
+    costOptions: [
       {
-        type: "modifyResource",
-        resourceId: "psychic_whispers",
-        amount: -1,
+        id: "psychic_whispers_feature",
+        lines: [spend("psychic_whispers")],
+      },
+      {
+        id: "psychic_whispers_psionic",
+        lines: [spend("psionic_energy_dice")],
       },
     ],
+    effects: [],
   },
 
   psychic_blade_attack: {
@@ -101,11 +105,17 @@ export const SOULKNIFE_ACTIONS: Record<string, ActionInstance> = {
     sourceId: "soulknife",
     boards: ["combat", "exploration"],
     duration: { kind: "timed", minutes: 60 },
-    effects: [
-      { type: "modifyResource", resourceId: "psychic_veil", amount: -1 },
+    costOptions: [
+      {
+        id: "psychic_veil_feature",
+        lines: [spend("psychic_veil")],
+      },
+      {
+        id: "psychic_veil_psionic",
+        lines: [spend("psionic_energy_dice")],
+      },
     ],
-    // TODO: Modifier: invisibility, 1 h. Ends early after delaing damage or forcing a ST on a creature
-    // TODO: Resource fallback. -1 psionic_energy_dice
+    effects: [],
   },
 
   rend_mind: {
@@ -114,9 +124,16 @@ export const SOULKNIFE_ACTIONS: Record<string, ActionInstance> = {
     boards: ["combat"],
     duration: { kind: "instantaneous" },
     trigger: ["onAttackHit"], // When Psychic Blades deal Sneak Attack
-    effects: [
-      // TODO: Resource fallback. -3 psionic_energy_dice
-      { type: "modifyResource", resourceId: "rend_mind", amount: -1 },
+    costOptions: [
+      {
+        id: "rend_mind_feature",
+        lines: [spend("rend_mind")],
+      },
+      {
+        id: "rend_mind_psionic",
+        lines: [spend("psionic_energy_dice", 3)],
+      },
     ],
+    effects: [],
   },
 };

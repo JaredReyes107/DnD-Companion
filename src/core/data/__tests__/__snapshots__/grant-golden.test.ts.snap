@@ -983,7 +983,9 @@ exports[`golden: pools and options option grants and pool membership 1`] = `
     ],
   },
   "attunement_eagle": {
-    "grants": [],
+    "grants": [
+      "modifier:attunement_eagle_fly",
+    ],
     "pools": [
       "totemic_attunement",
     ],
@@ -1536,6 +1538,7 @@ exports[`golden: pools and options option grants and pool membership 1`] = `
     "grants": [
       "action:stone_rune",
       "advantage:stone_rune_passive",
+      "modifier:stone_rune_darkvision",
       "resource:stone_rune",
     ],
     "pools": [
@@ -4169,6 +4172,9 @@ exports[`golden: subclasses (additions over the class) rogue/phantom 1`] = `
       "tokens_of_the_departed_interrogate": 9,
       "tokens_of_the_departed_retribution": 9,
       "wails_from_the_grave": 3,
+    },
+    "advantage": {
+      "tokens_of_the_departed_soul_trinkets": 9,
     },
     "resource": {
       "ghost_walk": 13,

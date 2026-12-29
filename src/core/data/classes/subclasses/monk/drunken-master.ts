@@ -29,7 +29,7 @@ export const DRUNKEN_MASTER: SubclassTemplate = {
         source: "subclass",
         level: 3,
         tags: ["passive", "movement", "combat"],
-        // TODO: extends flurry_of_blows â€” Also gain the disengage modifier and +10ft speed
+        // TODO: extends flurry_of_blows. Also gain the disengage modifier and +10ft speed
       },
     ],
 

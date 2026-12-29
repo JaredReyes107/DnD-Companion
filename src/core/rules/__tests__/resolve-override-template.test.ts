@@ -2,7 +2,15 @@
 import { E } from "@/core/entities/rules/expr/expr";
 import type { OverrideTemplate } from "@/core/entities/rules/override/override-template";
 import { getResourceById } from "@/core/data/registries/resources.registry";
-import { resolveTemplateWith } from "@/core/rules/overrides/resolve-template";
+import { getFeatureTemplateById } from "@/core/data/registries/features.registry";
+import {
+  resolveDescription,
+  resolveTemplateWith,
+} from "@/core/rules/overrides/resolve-template";
+import {
+  clearHomebrewLocalization,
+  registerHomebrewLocalization,
+} from "@/services/localization/homebrew-localization";
 
 // Test helper: the cast keeps fixtures short; real data is type-checked by OverrideTemplate.
 const ov = (o: Record<string, unknown>) => o as unknown as OverrideTemplate;
@@ -17,6 +25,152 @@ describe("resolveTemplateWith", () => {
     const r = resolveTemplateWith("resource", "rage", ctxOf());
     expect(r.template).toBe(getResourceById("rage"));
     expect(r.trail).toEqual([]);
+  });
+
+  describe("resolveDescription", () => {
+    afterEach(() => clearHomebrewLocalization());
+
+    it("uses locale-specific text and falls back to English", () => {
+      registerHomebrewLocalization("en", "features", "description_test", {
+        description: "Base.",
+      });
+      registerHomebrewLocalization("es", "features", "description_test", {
+        description: "Base española.",
+      });
+      const ctx = ctxOf(
+        ov({
+          id: "localized",
+          kind: "feature",
+          target: { id: "description_test" },
+          patches: [
+            {
+              op: "describe",
+              mode: "replace",
+              text: { en: "English.", es: "Español." },
+            },
+          ],
+        }),
+      );
+
+      expect(
+        resolveDescription("features", "description_test", "es", ctx),
+      ).toBe("Español.");
+      expect(
+        resolveDescription("features", "description_test", "en", ctx),
+      ).toBe("English.");
+
+      const fallbackCtx = ctxOf(
+        ov({
+          id: "fallback",
+          kind: "feature",
+          target: { id: "description_test" },
+          patches: [
+            {
+              op: "describe",
+              mode: "replace",
+              text: { en: "English only." },
+            },
+          ],
+        }),
+      );
+      expect(
+        resolveDescription("features", "description_test", "es", fallbackCtx),
+      ).toBe("English only.");
+    });
+
+    it("composes overrides in priority order and replace then append", () => {
+      registerHomebrewLocalization("en", "features", "description_test", {
+        description: "Base.",
+      });
+      const ctx = ctxOf(
+        ov({
+          id: "append",
+          kind: "feature",
+          priority: 20,
+          target: { id: "description_test" },
+          patches: [
+            { op: "describe", mode: "append", text: { en: "Append." } },
+          ],
+        }),
+        ov({
+          id: "replace",
+          kind: "feature",
+          priority: -10,
+          target: { id: "description_test" },
+          patches: [
+            { op: "describe", mode: "replace", text: { en: "Replace." } },
+          ],
+        }),
+      );
+
+      expect(
+        resolveDescription("features", "description_test", "en", ctx),
+      ).toBe("Replace.Append.");
+    });
+
+    it("supports locale fallback and empty base text", () => {
+      const ctx = ctxOf(
+        ov({
+          id: "localized",
+          kind: "feature",
+          target: { id: "empty_description" },
+          patches: [
+            {
+              op: "describe",
+              mode: "append",
+              text: { en: "English only." },
+            },
+          ],
+        }),
+      );
+
+      expect(
+        resolveDescription("features", "empty_description", "es", ctx),
+      ).toBe("English only.");
+    });
+
+    it("uses the overrides localization namespace when text is omitted", () => {
+      registerHomebrewLocalization("en", "overrides", "own_description", {
+        description: "Own localized description.",
+      });
+      const ctx = ctxOf(
+        ov({
+          id: "own_description",
+          kind: "feature",
+          target: { id: "description_test" },
+          patches: [{ op: "describe", mode: "append" }],
+        }),
+      );
+
+      expect(
+        resolveDescription("features", "description_test", "en", ctx),
+      ).toBe("Own localized description.");
+    });
+
+    it("prepends and leaves multiple overrides in activation order", () => {
+      const ctx = ctxOf(
+        ov({
+          id: "first",
+          kind: "feature",
+          target: { id: "description_test" },
+          patches: [
+            { op: "describe", mode: "prepend", text: { en: "First." } },
+          ],
+        }),
+        ov({
+          id: "second",
+          kind: "feature",
+          target: { id: "description_test" },
+          patches: [
+            { op: "describe", mode: "prepend", text: { en: "Second." } },
+          ],
+        }),
+      );
+
+      expect(
+        resolveDescription("features", "description_test", "en", ctx),
+      ).toBe("Second.First.");
+    });
   });
 
   it("patches a scalar field and records before/after in the trail", () => {
@@ -207,6 +361,35 @@ describe("resolveTemplateWith", () => {
         op: "describe",
         mode: "append",
         text: { en: "Extra." },
+      },
+    ]);
+  });
+
+  it("resolves feature description patches without changing the feature template", () => {
+    const r = resolveTemplateWith(
+      "feature",
+      "ability_score_improvement",
+      ctxOf(
+        ov({
+          id: "feature_description",
+          kind: "feature",
+          target: { id: "ability_score_improvement" },
+          patches: [
+            { op: "describe", mode: "prepend", text: { en: "Custom." } },
+          ],
+        }),
+      ),
+    );
+    expect(r.template).toBe(
+      getFeatureTemplateById("ability_score_improvement"),
+    );
+    expect(r.trail).toEqual([
+      {
+        overrideId: "feature_description",
+        sourceId: undefined,
+        op: "describe",
+        mode: "prepend",
+        text: { en: "Custom." },
       },
     ]);
   });

@@ -3,12 +3,14 @@ import { AdvantagePolarity } from "@/core/entities/rules/advantage/advantage-ins
 import { Predicate } from "@/core/entities/rules/predicate/predicate";
 import { BARBARIAN_ADVANTAGES } from "../rules/advantages/by-class/barbarian/barbarian-advantages";
 import { RUNE_KNIGHT_ADVANTAGES } from "../rules/advantages/by-class/fighter/rune-knight-advantages";
+import { PHANTOM_ADVANTAGES } from "../rules/advantages/by-subclass/rogue/phantom-advantages";
 
 const homebrewAdvantages: Record<string, AdvantageTemplate> = {};
 
 export const BASE_ADVANTAGES: Record<string, AdvantageTemplate> = {
   ...BARBARIAN_ADVANTAGES,
   ...RUNE_KNIGHT_ADVANTAGES,
+  ...PHANTOM_ADVANTAGES,
 };
 
 export function registerHomebrewAdvantage(t: AdvantageTemplate) {

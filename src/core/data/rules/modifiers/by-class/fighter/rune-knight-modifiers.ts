@@ -3,18 +3,24 @@ import {
   ModifierType,
 } from "@/core/entities/modifiers/Modifier";
 import { E } from "@/core/entities/rules/expr/expr";
-import { P } from "@/core/entities/rules/predicate/predicate";
 
 export const RUNE_KNIGHT_MODIFIERS: Record<string, ModifierTemplate> = {
-  // Fire Rune passive
+  stone_rune_darkvision: {
+    id: "stone_rune_darkvision",
+    sourceId: "stone_rune",
+    statModel: { type: "sense", sense: "darkvision" },
+    type: ModifierType.FLOOR,
+    value: 120,
+  },
+
+  // Fire Rune passive; equipment gating is deferred to the items phase.
   fire_rune_tool_pb: {
     id: "fire_rune_tool_pb",
     sourceId: "fire_rune",
     statModel: { type: "check", nodeId: "tool.root" },
     type: ModifierType.ADDITIVE,
     tags: ["expertise"], // same stacking group — can't stack with expertise
-    effectId: "fire_rune_tool_pb",
-    condition: P.resourceAtLeast("fire_rune", 1),
+    effectId: "tool_pb_doubling",
     // targetNodeId is injected by the stat resolver for each concrete check node.
     // Return PB only when the character is proficient in that specific tool node.
     value: E.when({ type: "targetProficiency" }, E.pb(), E.n(0)),

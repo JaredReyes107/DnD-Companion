@@ -55,7 +55,6 @@ export const SWORDS: SubclassTemplate = {
         source: "subclass" as const,
         level: 14,
         tags: [],
-        // TODO: Enable selection on Flurishes. To spend or not Bardic Inspirations
       },
     ],
   },

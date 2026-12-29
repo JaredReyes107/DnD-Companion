@@ -15,6 +15,12 @@ import * as Crypto from "expo-crypto";
 import { ResolvedBase } from "@/core/entities/rules/resolved-base";
 import { getRawBase } from "./abilities-modifiers";
 import { ExprContext, evaluateExpr } from "../predicate/evaluate-predicate";
+import { StatModel } from "@/core/entities/rules/stats.types";
+import {
+  OverrideContext,
+  buildOverrideContext,
+} from "../overrides/active-overrides";
+import { resolveTemplateWith } from "../overrides/resolve-template";
 
 const NEUTRAL: Record<ModifierType, number> = {
   [ModifierType.ADDITIVE]: 0,
@@ -47,23 +53,29 @@ export function instantiateModifier(
   template: ModifierTemplate,
   character: Character,
   sourceId: string,
+  overrideContext: OverrideContext = buildOverrideContext(character),
 ): ModifierInstance {
   const ctx: ExprContext = { character, resolved: getRawBase(character) };
+  const resolvedTemplate = resolveTemplateWith(
+    "modifier",
+    template.id,
+    overrideContext,
+  ).template;
   return {
     id: Crypto.randomUUID(),
-    templateId: template.id,
+    templateId: resolvedTemplate.id,
     sourceId,
-    statModel: template.statModel,
-    type: template.type,
-    value: evaluateValue(template.value, ctx, template.type),
+    statModel: resolvedTemplate.statModel,
+    type: resolvedTemplate.type,
+    value: evaluateValue(resolvedTemplate.value, ctx, resolvedTemplate.type),
     priority: evaluatePriority(
-      template,
+      resolvedTemplate,
       ctx,
-      DEFAULT_MODIFIER_PRIORITY[template.type],
+      DEFAULT_MODIFIER_PRIORITY[resolvedTemplate.type],
     ),
-    condition: template.condition,
-    effectId: template.effectId,
-    tags: template.tags,
+    condition: resolvedTemplate.condition,
+    effectId: resolvedTemplate.effectId,
+    tags: resolvedTemplate.tags,
   };
 }
 
@@ -72,14 +84,26 @@ export function refreshModifierInstance(
   character: Character,
   resolved: ResolvedBase,
   targetNodeId?: string,
+  overrideContext: OverrideContext = buildOverrideContext(character),
+  resolveStat?: (stat: StatModel) => number | undefined,
 ): ModifierInstance {
   const template = lookupModifierTemplate(instance.templateId);
   if (!template) return instance;
-  const ctx: ExprContext = { character, resolved, targetNodeId };
+  const resolvedTemplate = resolveTemplateWith(
+    "modifier",
+    template.id,
+    overrideContext,
+  ).template;
+  const ctx: ExprContext = {
+    character,
+    resolved,
+    targetNodeId,
+    resolveStat,
+  };
   return {
     ...instance,
-    value: evaluateValue(template.value, ctx, template.type),
-    priority: evaluatePriority(template, ctx, instance.priority),
+    value: evaluateValue(resolvedTemplate.value, ctx, resolvedTemplate.type),
+    priority: evaluatePriority(resolvedTemplate, ctx, instance.priority),
   };
 }
 
@@ -87,6 +111,7 @@ export function buildCharacterPassiveModifiers(
   character: Character,
 ): Record<string, ModifierInstance> {
   const nextModifiers: Record<string, ModifierInstance> = {};
+  const overrideContext = buildOverrideContext(character);
 
   for (const resolved of getGrantPaths(character)) {
     if (resolved.grant.type !== "modifier") continue;
@@ -98,6 +123,7 @@ export function buildCharacterPassiveModifiers(
       template,
       character,
       resolved.grant.id,
+      overrideContext,
     );
   }
 

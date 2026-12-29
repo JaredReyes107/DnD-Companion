@@ -17,7 +17,7 @@ export type DamageType =
 export type EffectivenessType =
   | "Neutral"
   | "Resistant"
-  | "Inmune"
+  | "Immune"
   | "Vulnerable";
 
 export const BaseDamageEffectiveness: Record<DamageType, EffectivenessType> = {

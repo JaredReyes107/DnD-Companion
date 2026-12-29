@@ -1,4 +1,5 @@
 import { ActionInstance } from "@/core/entities/actions/action-instance";
+import { E } from "@/core/entities/rules/expr/expr";
 
 export const OPEN_HAND_ACTIONS: Record<string, ActionInstance> = {
   open_hand_technique: {
@@ -19,7 +20,10 @@ export const OPEN_HAND_ACTIONS: Record<string, ActionInstance> = {
         resourceId: "wholeness_of_body",
         amount: -1,
       },
-      //TODO: Regain HP (x3 monk level)
+      {
+        type: "heal",
+        amount: E.mul(E.classLevel("monk"), E.n(3)),
+      },
     ],
   },
   quivering_palm_mark: {

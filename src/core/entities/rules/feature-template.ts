@@ -10,11 +10,13 @@ export type FeatureGrant =
   | { type: "proficiency"; nodeId: string }
   | { type: "language"; nodeId: string; modes: LanguageMode[] }
   | { type: "advantage"; id: string }
+  | { type: "defense"; id: string }
   | { type: "override"; id: string };
 
 export type FeatureTemplate = {
   id: string;
   source: "class" | "subclass" | "race" | "feat" | "background" | "other";
+  modeling?: "full" | "partial" | "descriptive";
   classId?: string;
   level?: number;
   tags?: string[];

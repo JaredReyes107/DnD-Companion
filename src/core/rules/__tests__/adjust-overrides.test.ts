@@ -5,6 +5,13 @@ import {
   resourceMax,
 } from "@/core/rules/character/resource-max";
 import { resolveTemplateWith } from "@/core/rules/overrides/resolve-template";
+import { getModifierTemplateById } from "@/core/data/registries/modifiers.registry";
+import { instantiateModifier } from "@/core/rules/character/modifiers-helper";
+import {
+  buildEvaluationContext,
+  resolveStat,
+} from "@/core/systems/stats/resolve-stats";
+import { buildOverrideContext } from "@/core/rules/overrides/active-overrides";
 import { makeChar } from "./fixtures";
 
 const ov = (o: Record<string, unknown>) => o as unknown as OverrideTemplate;
@@ -39,6 +46,14 @@ beforeAll(() => {
       3,
       5,
     ),
+  );
+  registerHomebrewOverride(
+    ov({
+      id: "t_fast_movement_20",
+      kind: "modifier",
+      target: { id: "barbarian_fast_movement" },
+      patches: [{ op: "set", field: "value", value: 20 }],
+    }),
   );
 });
 
@@ -93,6 +108,31 @@ describe("adjust on modifiers", () => {
         ),
       ).priority,
     ).toBe(310);
+  });
+});
+
+describe("modifier override consumers", () => {
+  it("changes fast movement in the instantiated modifier and final speed", () => {
+    const character = makeChar([["barbarian", 5]]);
+    const overrideContext = buildOverrideContext(character, [
+      "t_fast_movement_20",
+    ]);
+    const template = getModifierTemplateById("barbarian_fast_movement");
+    const instance = instantiateModifier(
+      template,
+      character,
+      "fast_movement",
+      overrideContext,
+    );
+    const resolved = resolveStat(
+      "speed",
+      30,
+      [instance],
+      buildEvaluationContext(character),
+    );
+
+    expect(instance.value).toBe(20);
+    expect(resolved.finalValue).toBe(50);
   });
 });
 

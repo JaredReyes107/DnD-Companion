@@ -22,7 +22,7 @@ Template (static, in a registry)
 
 | Type | Purpose |
 |---|---|
-| `TemplateKind` | `"resource" \| "action" \| "modifier" \| "status"`. Features are not overridable (not registry-addressable, and overrides are granted by features, so patching them would be circular). |
+| `TemplateKind` | `"feature" \| "resource" \| "action" \| "modifier" \| "status"`. Features use a describe-only override surface; mechanics remain overridable through actions, resources, modifiers, and statuses. |
 | `OverrideFor<K>` | `{ id, kind, sourceId?, target: { id }, priority?, patches[] }` |
 | `Patch<K>` | `set` (allow-listed scalar field), `describe`, and for actions `removeEffect` / `addEffect` |
 | `PATCHABLE_FIELDS` | Runtime allow-list per kind. The compile-time type does not protect against homebrew JSON, so the resolver enforces it too. |
@@ -36,6 +36,27 @@ Patchable fields today:
 | action | `duration` | none |
 | modifier | `value`, `priority` | `value`, `priority` |
 | status | `limitStat`, `bindsSourceEffects` | none |
+
+## Phase 1 review decision
+
+The override levels marked for implementation are:
+
+- Action effects
+- Action duration
+- Resource max, recharge, and rank
+- Cost lines and params
+- Modifier value
+- Status grants
+
+Feature descriptions use a dedicated `"feature"` override kind. This kind is describe-only:
+it changes display text, never feature grants or mechanics. Actions and resources may also use
+`describe` patches for their descriptions, while their mechanic fields continue to use the existing
+kind-specific patch operations. This supports both descriptive-only overrides and overrides that
+change modeled behavior.
+
+Override-owned localized description text will use the top-level `"overrides"` namespace.
+Base template text remains in its existing category namespace. The description resolver will use
+locale fallback and compose override text with the base description.
 
 ## Activation
 
@@ -126,7 +147,8 @@ non-resource overrides.
 | Resources (`resourceMax`, `resourceRecharge`, `restoreResources`) | Resolved. `ResourceContext` carries the `OverrideContext`. |
 | Actions (`resolveActiveActions`, `tab-actions`) | Resolved. Actions are derived from features, choices and defaults. |
 | Cost pipeline (`candidateResources`, `resourceRank`, `CostLine`) | Resolved |
-| Modifiers, statuses | Resolver supports them. No consumer is wired yet. |
+| Modifiers | Resolved in instantiation and refresh, including stat pool refresh. |
+| Statuses | Resolved grants, `limitStat`, and `bindsSourceEffects` consume template resolution. |
 | UI trail / description sheet | **Not built.** `describe` patches are only recorded in the trail. |
 
 Build the `OverrideContext` once per render or per save (it walks features), then call
@@ -155,7 +177,5 @@ grants resolve, pool ids exist, and effect keys are unique. Run it separately fr
 
 ## Open items
 
-- `describe` composition and localized override text (the description sheet).
 - Provenance navigation (status → action → feature → class) depends on normalized `sourceId`.
 - Per-field value types in `PATCHABLE_FIELDS` so an editor can be generated from data.
-- Representation of unlimited uses in templates (see `engine.md`).

@@ -11,6 +11,10 @@ import {
   applyStackingRules,
   sortModifiersByPriority,
 } from "@/core/rules/modifiers/stacking";
+import { createResourceContext } from "@/core/rules/character/resource-max";
+import { getRawBase } from "@/core/rules/character/abilities-modifiers";
+import { buildOverrideContext } from "@/core/rules/overrides/active-overrides";
+import { StatModel } from "@/core/entities/rules/stats.types";
 
 export interface ResolvedStat {
   statId: string;
@@ -63,6 +67,12 @@ export function resolveStat(
 
 export function buildEvaluationContext(
   character: Character,
+  resolveStat?: (stat: StatModel) => number | undefined,
 ): EvaluationContext {
-  return { character };
+  const context = createResourceContext(
+    character,
+    getRawBase(character),
+    buildOverrideContext(character),
+  );
+  return { ...context, resolveStat };
 }

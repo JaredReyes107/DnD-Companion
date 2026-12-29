@@ -163,10 +163,34 @@ type FeatureGrant =
   | { type: "proficiency"; nodeId: string }  // grants proficiency at a CheckNode
   | { type: "language"; nodeId: string; modes: LanguageMode[] }
   | { type: "advantage"; id: string }
+  | { type: "defense"; id: string }
   | { type: "override"; id: string };
 ```
 
 Adding a new grant kind requires a one-line addition to the union and a new filter in the relevant helper — no structural changes to `FeatureTemplate` itself. Use the `grantsOfType(feature.grants, "x")` helper from `src/core/rules/shared/grant-filters.ts` rather than inline filtering — it provides proper TypeScript narrowing.
+
+Features may declare `modeling?: "full" | "partial" | "descriptive"`. This is authoring metadata, not a runtime behavior switch:
+
+- `full`: the engine models the mechanics directly.
+- `partial`: some mechanics are modeled; the remaining behavior is manual or descriptive.
+- `descriptive`: the engine does not model the feature's mechanics.
+
+---
+
+## Key Architectural Rule: Phase 1 Primitive Vocabulary
+
+The Phase 1 manual decisions define the primitive vocabulary used by data authoring and integrity tests:
+
+- **Resource-gated passives** use `ModifierTemplate.condition` or `AdvantageTemplate.condition` predicates over `E.resource(...)` or `P.resourceAtLeast(...)`. They do not use feature-id checks or stored toggles.
+- **Accumulating resources** set `ResourceTemplate.mode: "accumulating"` and use `ResourceInstance.held`. `spent` is reserved for depleting resources. The current value is clamped to `0..max`.
+- **Unlimited uses** use JSON-safe `E.unbounded()` expressions; runtime evaluation is `Infinity`. Templates must not contain raw non-finite numeric literals.
+- **Variable costs** use `CostOption.params` plus `E.param(...)` in cost lines and effect expressions. Param scope is the selected cost option, and every effect reference must have a declared param on every reachable option.
+- **Defenses** use `{ type: "defense"; id }` grants and `DefenseTemplate` records. Defense resolution is informational; it reports resistance, vulnerability, immunity, or condition immunity and never replaces DM damage adjudication.
+- **Status timing** uses `statusStart` and `statusEnd` timing triggers. Existing status, duration, and `endEffects` mechanisms remain authoritative for all cases they already express.
+- **HP effects** use owner-only deterministic `heal` and `gainTempHp` action effects. Rolled healing remains manual. Healing clamps and temporary HP uses the maximum current/new value.
+- **Movement and senses** use `{ type: "movement"; mode }` and `{ type: "sense"; sense }` stat models. Walking remains the derived `speed` stat; open IDs are localized and exact-match targeted.
+
+The complete Phase 1 inventory and its disposition of the gap scan are in [phase1-progress.md](proposals/phase1-progress.md). Implementation decisions take precedence over the proposal text when code and documentation differ.
 
 ---
 
@@ -257,13 +281,5 @@ The following confirmed misplacements predate the current architecture and are t
   violates "entities contain no functions". They belong in `core/rules/expr/`.
 - `sourceId` is inconsistent across data (`storm` vs `storm_sorcery`, `whisper` vs `whispers`,
   `guardian` on armorer actions). Provenance navigation depends on it being normalized.
-- Rage level 20 uses `Infinity` inside a template table. Fine at runtime, but not JSON-safe once
-  templates become editable homebrew.
-
-- Resource-gated passives don’t deactivate: buildEvaluationContext has no resolveResource, so resource leaves are unknown and the “open” policy grants the bonus (Cloud Rune, Fire Rune always on).
-- ActionInstance.requires is never enforced in isActionAvailable.
-- Single-class half casters get wrong slot counts (getTotalCasterLevel floors).
-- Expertise and Fire Rune share no effectId, so they can stack.
-- Hit dice are not recovered on a long rest.
 - fighting_style_fighter/ranger/paladin pools all use id: "maneuvers".
 - storm-herald-pools and buildProficiencyPool use the string "onLevelUp" instead of { type: "levelUp" }.

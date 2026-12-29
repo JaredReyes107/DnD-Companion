@@ -20,7 +20,7 @@ export interface ExprContext {
   /** The check node being resolved (Fire Rune, Jack of All Trades). */
   targetNodeId?: string;
   /** Absent inside stat resolution: `stat` leaves become unknown. */
-  resolveStat?: (stat: StatModel) => number;
+  resolveStat?: (stat: StatModel) => number | undefined;
   /** Absent outside resource-aware contexts: `resource` leaves become unknown. */
   resolveResource?: (
     resourceId: string,
@@ -81,6 +81,8 @@ export function evaluateExpr(e: Expr, ctx: ExprContext): number | undefined {
   switch (e.type) {
     case "const":
       return e.value;
+    case "unbounded":
+      return Infinity;
     case "abilityScore":
       return base().abilityScores[e.ability];
     case "abilityMod":
@@ -106,7 +108,7 @@ export function evaluateExpr(e: Expr, ctx: ExprContext): number | undefined {
       return e.field === "current"
         ? h.currentHP
         : e.field === "max"
-          ? h.currentMaximumHP
+          ? ctx.resolveStat?.({ type: "derived", key: "maxHp" })
           : h.temporalHP;
     }
     case "stat":
@@ -118,7 +120,11 @@ export function evaluateExpr(e: Expr, ctx: ExprContext): number | undefined {
     }
     case "mul": {
       const v = many(e.of);
-      return v && v.reduce((a, b) => a * b, 1);
+      if (!v) return undefined;
+      if (v.some((n) => n === 0) && v.some((n) => n === Infinity)) {
+        return undefined;
+      }
+      return v.reduce((a, b) => a * b, 1);
     }
     case "min": {
       const v = many(e.of);

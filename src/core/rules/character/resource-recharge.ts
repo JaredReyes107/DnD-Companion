@@ -12,6 +12,7 @@ import {
   resourceCurrent,
   resourceMax,
   resourceRecharge,
+  resolvedResource,
 } from "./resource-max";
 import { resetChoicesForTrigger } from "./choices-helper";
 
@@ -72,6 +73,17 @@ export function restoreResources(
     const current = resourceCurrent(character, id, ctx);
     const rule = findRule(recharge, priority, current, ctx);
     if (!rule) continue;
+    const template = resolvedResource(id, ctx);
+    if (template?.mode === "accumulating") {
+      const held = restoredCurrent(rule.amount, current, max, ctx);
+      if (held !== instance.held) {
+        const nextInstance = { ...instance, held };
+        delete nextInstance.spent;
+        next[id] = nextInstance;
+        changed = true;
+      }
+      continue;
+    }
     const spent = max - restoredCurrent(rule.amount, current, max, ctx);
     if (spent !== instance.spent) {
       next[id] = { ...instance, spent };

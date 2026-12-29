@@ -47,6 +47,40 @@ describe("buildOverrideContext", () => {
     expect(buildOverrideContext(baseCharacter()).active).toEqual([]);
   });
 
+  it("reuses the context for the same character identity and recomputes after feature changes", () => {
+    const c = baseCharacter({
+      acquisitions: {},
+    });
+
+    const first = buildOverrideContext(c);
+    expect(buildOverrideContext(c)).toBe(first);
+
+    c.acquisitions = {
+      f: {
+        id: "f",
+        grantor: { kind: "feature", id: "t_feature" },
+        reason: { kind: "innate" },
+      },
+    };
+
+    const changed = buildOverrideContext(c);
+    expect(changed).not.toBe(first);
+    expect(changed.active.map((o) => o.id)).toEqual(["t_ov_feature"]);
+  });
+
+  it("recomputes when feature choices change", () => {
+    const c = baseCharacter();
+    const first = buildOverrideContext(c);
+
+    c.featureChoices = {
+      t_pool: { poolId: "t_pool", selectedOptionIds: ["t_option"] },
+    };
+
+    const changed = buildOverrideContext(c);
+    expect(changed).not.toBe(first);
+    expect(changed.active.map((o) => o.id)).toEqual(["t_ov_option"]);
+  });
+
   it("collects overrides granted by active features", () => {
     const c = baseCharacter({
       acquisitions: {
@@ -125,5 +159,27 @@ describe("override registry", () => {
         patches: [],
       } as unknown as OverrideTemplate),
     ).toThrow(/no patches/i);
+  });
+
+  it("accepts describe patches for feature overrides", () => {
+    expect(() =>
+      registerHomebrewOverride({
+        id: "t_feature_description",
+        kind: "feature",
+        target: { id: "ability_score_improvement" },
+        patches: [{ op: "describe", mode: "replace", text: { en: "Custom." } }],
+      } as unknown as OverrideTemplate),
+    ).not.toThrow();
+  });
+
+  it("rejects non-describe patches for feature overrides", () => {
+    expect(() =>
+      registerHomebrewOverride({
+        id: "t_feature_mechanic",
+        kind: "feature",
+        target: { id: "ability_score_improvement" },
+        patches: [{ op: "set", field: "level", value: 10 }],
+      } as unknown as OverrideTemplate),
+    ).toThrow(/feature.*describe/i);
   });
 });

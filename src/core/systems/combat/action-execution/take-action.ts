@@ -20,13 +20,14 @@ import {
   revokeRuntimeEffectsBySource,
 } from "@/core/rules/combat/runtime-effects-helper";
 import { resolveStatValue } from "../../stats/stat-resolver";
-import { getStatusTemplateById } from "@/core/data/registries/status.registry";
 import { StatusInstance } from "@/core/entities/combat/status-instance";
 import {
   buildResourceContext,
   ResourceContext,
 } from "@/core/rules/character/resource-max";
 import { applyResourceDelta } from "@/core/rules/character/resource-spend";
+import { buildOverrideContext } from "@/core/rules/overrides/active-overrides";
+import { resolveTemplateWith } from "@/core/rules/overrides/resolve-template";
 export { applyResourceDelta };
 import {
   PaymentChoice,
@@ -34,8 +35,17 @@ import {
 } from "@/core/entities/actions/cost-option";
 import { pay } from "@/core/rules/costs/payment";
 import { resolveCostChoices } from "@/core/rules/costs/resolve-cost-choices";
-import { evalNum } from "@/core/rules/predicate/evaluate-predicate";
+import {
+  evalNum,
+  isSatisfied,
+} from "@/core/rules/predicate/evaluate-predicate";
 import { Num } from "@/core/entities/rules/expr/expr";
+import { StatModel } from "@/core/entities/rules/stats.types";
+import {
+  receiveHealing,
+  setTempHp,
+} from "@/core/rules/combat/damage-and-healing";
+import { withParams } from "@/core/rules/costs/payment-context";
 
 /** undefined = no duration given; null = given but unresolvable. */
 function resolveRounds(
@@ -45,6 +55,13 @@ function resolveRounds(
   if (n === undefined) return undefined;
   const v = evalNum(n, ctx);
   return v === undefined ? null : Math.max(0, Math.floor(v));
+}
+
+function buildActionEffectContext(character: Character): ResourceContext {
+  return {
+    ...buildResourceContext(character),
+    resolveStat: (stat: StatModel) => resolveStatValue(character, stat),
+  };
 }
 
 export function applyRuntimeModifier(
@@ -121,10 +138,20 @@ export function isActionAvailable(
     }[action.duration.slot].current > 0;
   if (!hasActionEconomy) return false;
 
-  const options = action.costOptions ?? [];
-  if (options.length === 0) return true;
   let rc = ctx;
   rc ??= buildResourceContext(character);
+  if (
+    !isSatisfied(
+      action.requires,
+      { character, resolveResource: rc.resolveResource },
+      "open",
+    )
+  ) {
+    return false;
+  }
+
+  const options = action.costOptions ?? [];
+  if (options.length === 0) return true;
   return resolveCostChoices(character, options, rc).some((c) => c.affordable);
 }
 
@@ -166,7 +193,11 @@ export function executeAction(
   }
 
   let resourceCtx: ResourceContext | undefined;
-  const rc = () => (resourceCtx ??= buildResourceContext(updatedCharacter));
+  const rc = () =>
+    (resourceCtx ??= withParams(
+      buildActionEffectContext(updatedCharacter),
+      ctx.payment?.params ?? {},
+    ));
 
   for (const effect of action.effects) {
     switch (effect.type) {
@@ -179,6 +210,21 @@ export function executeAction(
           effect.resourceId,
           Math.trunc(amount),
           rc(),
+        );
+        break;
+      }
+      case "heal": {
+        const amount = evalNum(effect.amount, rc());
+        if (amount === undefined) break;
+        updatedCharacter = receiveHealing(amount, updatedCharacter);
+        break;
+      }
+      case "gainTempHp": {
+        const amount = evalNum(effect.amount, rc());
+        if (amount === undefined) break;
+        updatedCharacter = setTempHp(
+          Math.max(updatedCharacter.hitPoints.temporalHP, amount),
+          updatedCharacter,
         );
         break;
       }
@@ -256,7 +302,12 @@ export function executeAction(
       }
       case "applyStatus": {
         if (!updatedCharacter.combatState) break;
-        const template = getStatusTemplateById(effect.statusId);
+        const overrideContext = buildOverrideContext(updatedCharacter);
+        const template = resolveTemplateWith(
+          "status",
+          effect.statusId,
+          overrideContext,
+        ).template;
 
         const rounds = resolveRounds(effect.durationRounds, rc());
         if (rounds === null) {
@@ -294,6 +345,7 @@ export function executeAction(
             updatedCharacter.combatState,
             instance,
             limit,
+            overrideContext,
           ),
         };
         break;
@@ -302,8 +354,9 @@ export function executeAction(
       case "endEffects": {
         if (!updatedCharacter.combatState) break;
         let cs = updatedCharacter.combatState;
+        const overrideContext = buildOverrideContext(updatedCharacter);
         for (const statusId of effect.statusIds ?? [])
-          cs = removeStatusesById(cs, statusId);
+          cs = removeStatusesById(cs, statusId, overrideContext);
         for (const sourceId of effect.sourceIds ?? [])
           cs = revokeRuntimeEffectsBySource(cs, sourceId);
         updatedCharacter = { ...updatedCharacter, combatState: cs };

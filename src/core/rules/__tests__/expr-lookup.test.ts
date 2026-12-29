@@ -34,3 +34,20 @@ it("negate flips literals, wraps formulas, and keeps unknown unknown", () => {
   expect(evalNum(negate(price), atRank(2))).toBe(-3);
   expect(evalNum(negate(price), atRank(9))).toBeUndefined();
 });
+
+describe("unbounded expressions", () => {
+  it("evaluates to Infinity while remaining JSON-safe", () => {
+    const expr = E.unbounded();
+    expect(evaluateExpr(expr, atRank(1))).toBe(Infinity);
+    expect(JSON.parse(JSON.stringify(expr))).toEqual(expr);
+  });
+
+  it("guards products and clamps against 0 times Infinity", () => {
+    expect(evaluateExpr(E.mul(E.n(0), E.unbounded()), atRank(1))).toBe(
+      undefined,
+    );
+    expect(
+      evaluateExpr(E.clamp(E.unbounded(), E.n(0), E.n(10)), atRank(1)),
+    ).toBe(10);
+  });
+});

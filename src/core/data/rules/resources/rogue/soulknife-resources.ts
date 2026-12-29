@@ -64,7 +64,6 @@ export const SOULKNIFE_RESOURCES: Record<string, ResourceTemplate> = {
 
     recharge: [{ trigger: { type: "longRest" }, amount: "full" }],
     tags: ["resource-pool"],
-    // TODO: alternate cost — expend 1 psionic_energy_dice (action-layer concern)
   },
 
   psychic_veil: {
@@ -87,7 +86,6 @@ export const SOULKNIFE_RESOURCES: Record<string, ResourceTemplate> = {
 
     recharge: [{ trigger: { type: "longRest" }, amount: "full" }],
     tags: ["defense", "utility"],
-    // TODO: alternate cost — expend 1 psionic_energy_dice (action-layer concern)
   },
 
   rend_mind: {
@@ -110,6 +108,5 @@ export const SOULKNIFE_RESOURCES: Record<string, ResourceTemplate> = {
 
     recharge: [{ trigger: { type: "longRest" }, amount: "full" }],
     tags: ["combat", "control"],
-    // TODO: alternate cost — expend 3 psionic_energy_dice charges (action-layer concern)
   },
 };

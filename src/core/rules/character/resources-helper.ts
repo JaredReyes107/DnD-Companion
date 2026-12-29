@@ -40,7 +40,13 @@ export function buildCharacterClassResources(
   ]);
   const next = { ...character.resources };
   for (const id of ids) {
-    if (!next[id]) next[id] = { resourceId: id, spent: 0 };
+    if (!next[id]) {
+      const template = getResourceRegistry()[id];
+      next[id] =
+        template?.mode === "accumulating"
+          ? { resourceId: id }
+          : { resourceId: id, spent: 0 };
+    }
   }
   return next;
 }

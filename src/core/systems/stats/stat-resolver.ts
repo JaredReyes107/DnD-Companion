@@ -32,6 +32,10 @@ import {
   collectModifierPool,
 } from "@/core/rules/character/modifiers-pool";
 import { refreshModifierInstance } from "@/core/rules/character/modifiers-helper";
+import {
+  buildOverrideContext,
+  OverrideContext,
+} from "@/core/rules/overrides/active-overrides";
 
 export const serializeStatTemplate = serializeStatModel;
 export {
@@ -39,6 +43,18 @@ export {
   ResolvedStat,
   buildEvaluationContext,
 } from "@/core/systems/stats/resolve-stats";
+
+function getStatTier(stat: StatModel): number {
+  if (stat.type === "ability") return 0;
+  if (
+    stat.type === "derived" &&
+    (stat.key === "proficiencyBonus" || stat.key === "speed")
+  ) {
+    return stat.key === "proficiencyBonus" ? 0 : 1;
+  }
+  if (stat.type === "movement" || stat.type === "sense") return 2;
+  return 3;
+}
 
 function getBaseValue(
   stat: StatModel,
@@ -48,6 +64,9 @@ function getBaseValue(
   switch (stat.type) {
     case "ability":
       return resolved.abilityScores[stat.ability];
+    case "movement":
+    case "sense":
+      return 0;
     case "check": {
       const ability = resolveCheckAbility(character, stat.nodeId);
       const abilityMod = ability
@@ -91,7 +110,7 @@ function getBaseValue(
   return 0;
 }
 
-function buildAllStatModels(): StatModel[] {
+function buildAllStatModels(modifiers: ModifierInstance[] = []): StatModel[] {
   const saveStats: StatModel[] = getAllCheckNodeIdsByCategory(
     "savingThrow",
   ).map((nodeId) => ({ type: "check" as const, nodeId }));
@@ -114,7 +133,23 @@ function buildAllStatModels(): StatModel[] {
     { type: "derived" as const, key: "concentrationLimit" as const },
   ];
 
-  return [...saveStats, ...toolStats, ...skillStats, ...derivedStats];
+  const openStats = new Map<string, StatModel>();
+  for (const modifier of modifiers) {
+    if (
+      modifier.statModel.type === "movement" ||
+      modifier.statModel.type === "sense"
+    ) {
+      openStats.set(serializeStatModel(modifier.statModel), modifier.statModel);
+    }
+  }
+
+  return [
+    ...saveStats,
+    ...toolStats,
+    ...skillStats,
+    ...derivedStats,
+    ...openStats.values(),
+  ];
 }
 
 export type ResolvedCharacter = {
@@ -126,6 +161,8 @@ type StatTargetContext = {
   resolvedAbility?: Ability;
   character?: Character;
   base?: ResolvedBase;
+  overrideContext?: OverrideContext;
+  resolveStat?: (stat: StatModel) => number | undefined;
 };
 
 /** Single place that decides what a stat needs in order to be matched/refreshed. */
@@ -133,15 +170,17 @@ function contextFor(
   model: StatModel,
   character: Character,
   base: ResolvedBase,
+  overrideContext: OverrideContext,
 ): StatTargetContext {
   if (model.type === "check") {
     return {
       resolvedAbility: resolveCheckAbility(character, model.nodeId),
       character,
       base,
+      overrideContext,
     };
   }
-  return {};
+  return { character, base, overrideContext };
 }
 
 function gatherModifiersFor(
@@ -153,10 +192,25 @@ function gatherModifiersFor(
     matchesStatTarget(m.statModel, statModel, context),
   );
 
-  if (statModel.type === "check" && context.character && context.base) {
+  if (
+    (statModel.type === "check" ||
+      statModel.type === "movement" ||
+      statModel.type === "sense") &&
+    context.character &&
+    context.base
+  ) {
     const { character, base } = context;
+    const targetNodeId =
+      statModel.type === "check" ? statModel.nodeId : undefined;
     return matched.map((m) =>
-      refreshModifierInstance(m, character, base, statModel.nodeId),
+      refreshModifierInstance(
+        m,
+        character,
+        base,
+        targetNodeId,
+        context.overrideContext,
+        context.resolveStat,
+      ),
     );
   }
   return matched;
@@ -168,12 +222,13 @@ function resolveAllStats(
 ): ResolvedCharacter {
   const { base, stats: baseStats } = resolveBase(character, runtimeModifiers);
   const stats = new Map<string, ResolvedStat>(baseStats);
+  const overrideContext = buildOverrideContext(character);
   const pool = refreshModifierPool(
     collectModifierPool(character, runtimeModifiers),
     character,
     base,
+    overrideContext,
   );
-  const evalContext = buildEvaluationContext(character);
 
   const resolveModel = (
     model: StatModel,
@@ -181,22 +236,57 @@ function resolveAllStats(
     context: StatTargetContext = {},
   ) => {
     const id = serializeStatModel(model);
+    const targetTier = getStatTier(model);
+    const resolveDependency = (dependency: StatModel) => {
+      if (getStatTier(dependency) >= targetTier) return undefined;
+      const resolved = stats.get(serializeStatModel(dependency));
+      return resolved?.finalValue;
+    };
+    const resolutionContext = { ...context, resolveStat: resolveDependency };
     stats.set(
       id,
       resolveStat(
         id,
         baseValue,
-        gatherModifiersFor(model, pool, context),
-        evalContext,
+        gatherModifiersFor(model, pool, resolutionContext),
+        buildEvaluationContext(character, resolveDependency),
       ),
     );
   };
 
-  for (const model of buildAllStatModels()) {
+  const allModels = buildAllStatModels(pool);
+  const walkingSpeed = allModels.find(
+    (model) => model.type === "derived" && model.key === "speed",
+  );
+  if (walkingSpeed) {
+    resolveModel(
+      walkingSpeed,
+      getBaseValue(walkingSpeed, character, base),
+      contextFor(walkingSpeed, character, base, overrideContext),
+    );
+  }
+
+  for (const model of allModels) {
+    if (model.type !== "movement" && model.type !== "sense") continue;
     resolveModel(
       model,
       getBaseValue(model, character, base),
-      contextFor(model, character, base),
+      contextFor(model, character, base, overrideContext),
+    );
+  }
+
+  for (const model of allModels) {
+    if (
+      (model.type === "derived" && model.key === "speed") ||
+      model.type === "movement" ||
+      model.type === "sense"
+    ) {
+      continue;
+    }
+    resolveModel(
+      model,
+      getBaseValue(model, character, base),
+      contextFor(model, character, base, overrideContext),
     );
   }
 
@@ -225,16 +315,26 @@ export function resolveStatValue(
       )
     : [];
   const { base } = resolveBase(character, runtime);
+  const overrideContext = buildOverrideContext(character);
   const pool = refreshModifierPool(
     collectModifierPool(character, runtime),
     character,
     base,
+    overrideContext,
   );
+  const targetTier = getStatTier(statModel);
   return resolveStat(
     serializeStatModel(statModel),
     getBaseValue(statModel, character, base),
-    gatherModifiersFor(statModel, pool, contextFor(statModel, character, base)),
-    buildEvaluationContext(character),
+    gatherModifiersFor(
+      statModel,
+      pool,
+      contextFor(statModel, character, base, overrideContext),
+    ),
+    buildEvaluationContext(character, (dependency) => {
+      if (getStatTier(dependency) >= targetTier) return undefined;
+      return resolveStatValue(character, dependency);
+    }),
   ).finalValue;
 }
 

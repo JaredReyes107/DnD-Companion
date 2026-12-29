@@ -138,6 +138,8 @@ flowchart TD
 | `applyAdvantage` | Injects `AdvantageInstance`(s) into `combatState.runtimeAdvantageInstances` with expiry |
 | `applyStatus` | Applies a `StatusInstance` to `combatState.statuses`; respects `limitStat` cap |
 | `endEffects` | Removes statuses by `statusId` and/or revokes all runtime effects from given `sourceId`s |
+| `heal` | Restores deterministic owner HP, clamped to maximum HP, and resets death saves at 0 HP |
+| `gainTempHp` | Sets owner temporary HP to the maximum of its current value and the requested amount |
 
 ### `ActionDuration`
 
@@ -182,14 +184,24 @@ Passive advantage instances are rebuilt on every character save by `buildCharact
 
 ## 6. Resources: state vs derived
 
-`ResourceInstance` stores only `{ resourceId, spent }`.
+`ResourceInstance` stores `{ resourceId, spent }` for depleting resources and may also store
+`{ resourceId, held }` for accumulating resources.
 
 ```text
 max     = evaluate(resolvedTemplate.max)      // Expr; class level, ability, tables, overrides
-current = max - spent  (floored at 0)
+depleting current = max - spent (floored at 0)
+accumulating current = min(held ?? initial, max) (floored at 0)
 ```
 
-Rests and turn triggers call restoreResources(character, triggers). For each instance it reads the resolved recharge, picks the first rule matching a trigger (in priority order; a long rest tries longRest first, then shortRest), checks when against the resource’s current value, then sets spent = max - newCurrent. Unbounded resources are skipped. applyTimingTriggers also clears matching choice pools.
+Accumulating resources preserve held quantity when `max` rises and clamp reads when `max`
+falls. Recharge operates on `held`; `spent` is deleted and ignored for accumulating instances.
+`initial` defaults to `0` and is allowed only for accumulating resources.
+
+Rests and turn triggers call restoreResources(character, triggers). For each instance it reads
+the resolved recharge, picks the first rule matching a trigger (in priority order; a long rest
+tries longRest first, then shortRest), checks when against the resource's current value, then
+updates `spent` or `held` through `setResourceCurrent`. Unbounded resources are skipped.
+`applyTimingTriggers` also clears matching choice pools.
 
 ## 7. Actions: derived
 
@@ -200,14 +212,27 @@ grants, then choice grants. `resolveActiveActions(character, overrides?)` resolv
 `isActionAvailable` requires action economy **and** every resource effect to be satisfiable. A
 missing resource instance means unavailable, not an exception.
 
-## 8. Overrides
+## 8. Phase 1 primitive inventory
+
+Phase 1 establishes these modeled primitives:
+
+- **Accumulating resources**: `ResourceInstance.held` retains the held quantity; `spent` is deleted and ignored, and reads clamp to the resolved max.
+- **Unlimited uses**: `E.unbounded()` is a JSON-safe expression that evaluates to runtime `Infinity`; templates reject non-finite number literals.
+- **Variable costs**: a selected `costOption` scopes named parameters for payment and effect expressions, with integrity validation for declared params.
+- **Defenses and status timing**: defense grants combine resistance, vulnerability, immunity, and condition immunity; status start/end timing triggers apply lifecycle behavior.
+- **HP effects**: owner-only deterministic `heal` and `gainTempHp` effects use resolved maximum HP expressions; rolled healing remains manual.
+- **Movement and senses**: movement-mode and sense models resolve in tiered stat passes with open localized IDs and exact target matching.
+
+These primitives do not double-count gap inventory hits: each hit is assigned once to its primary ownership cluster.
+
+## 9. Overrides
 
 See `overrides.md`. Consumers read resolved templates, never raw ones, wherever a behaviour can be
 overridden (currently resources and actions).
 
 ---
 
-## 9. Resting and turns
+## 10. Resting and turns
 
 - `takeLongRest` and `takeShortRest` (`core/rules/character/resting.ts`) and
   `takeNaturalLongRest` restore resources by trigger via `applyTimingTriggers` /
@@ -215,4 +240,3 @@ overridden (currently resources and actions).
 - `endCombat` lives in `core/rules/combat/combat-helper.ts`.
 - Turn boundaries: `onStartTurn` sweeps expired effects, then recharges `roundStart`/`turnStart`;
   `onEndTurn` sweeps, then recharges `turnEnd`.
-- Hit dice are not yet recovered on a long rest (open).

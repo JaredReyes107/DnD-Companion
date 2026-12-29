@@ -45,6 +45,33 @@ describe("no legacy spends survive normalization", () => {
 });
 
 describe("cost options are well formed", () => {
+  it("migrates known fallback payer actions to alternate cost options", () => {
+    const actionIds = new Set([
+      "eldritch_cannon_create",
+      "universal_speech",
+      "telekinetic_movement",
+      "psi_powered_leap",
+      "bulwark_of_force",
+      "telekinetic_master_telekinesis",
+      "living_legend",
+      "mortal_bulwark",
+      "ghost_walk",
+      "psychic_whispers",
+      "psychic_veil",
+      "rend_mind",
+      "trance_of_order",
+      "clockwork_cavalcade",
+      "performance_of_creation",
+      "animating_performance",
+    ]);
+    const bad = Object.values(getActionRegistry())
+      .filter((action) => actionIds.has(action.id))
+      .filter((action) => (action.costOptions ?? []).length < 2)
+      .map((action) => action.id);
+
+    expect(bad).toEqual([]);
+  });
+
   it("option ids are unique within an action", () => {
     const bad = actions
       .filter((a) => duplicateOptionIds(a.costOptions ?? []).length)
@@ -108,6 +135,42 @@ describe("cost options are well formed", () => {
         .filter((p) => p.kind === "resource" && !groups.has(p.group))
         .map((p) => `${a}/${o.id}.${p.id}`),
     );
+    expect(bad).toEqual([]);
+  });
+
+  it("effect param references are declared by every cost option", () => {
+    const bad = actions.flatMap((action) => {
+      const used = new Set<string>();
+      for (const effect of action.effects) {
+        if (
+          effect.type === "modifyResource" ||
+          effect.type === "applyStatus" ||
+          effect.type === "heal" ||
+          effect.type === "gainTempHp"
+        ) {
+          if ("amount" in effect) paramIds(effect.amount, used);
+          if (
+            effect.type === "applyStatus" &&
+            effect.durationRounds !== undefined
+          ) {
+            paramIds(effect.durationRounds, used);
+          }
+        }
+      }
+      if (used.size === 0) return [];
+
+      const options = action.costOptions ?? [];
+      if (options.length === 0)
+        return [...used].map((id) => `${action.id}: effect param ${id}`);
+
+      return [...used].flatMap((id) =>
+        options
+          .filter(
+            (option) => !(option.params ?? []).some((param) => param.id === id),
+          )
+          .map((option) => `${action.id}/${option.id}: effect param ${id}`),
+      );
+    });
     expect(bad).toEqual([]);
   });
 });
