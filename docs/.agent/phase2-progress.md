@@ -38,8 +38,8 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff (and de
 | 2.1d | M | Write English spell slot strings | DONE |
 | 2.2a | A | Inspection view-model types | DONE |
 | 2.2a-review | M | Review types before building on them | DONE |
-| 2.2b | A | `describeChain` | CURRENT |
-| 2.2c | A | `buildFeatureList` | TODO |
+| 2.2b | A | `describeChain` | DONE |
+| 2.2c | A | `buildFeatureList` | CURRENT |
 | 2.2d | A | `buildActionView` | TODO |
 | 2.2e | A | `buildResourceView` | TODO |
 | 2.3a | A+R | `DetailSheet` component | TODO |
