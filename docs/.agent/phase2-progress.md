@@ -184,6 +184,7 @@ Run section 7 on a real device with one Fighter, one Cleric, one multiclass.
 | 2026-12-27 | Copilot SDK | 2.1b-ii | 6343aee | Fixed the CustomPicker placeholder localization key |
 | 2026-12-28 | Cline | 2.1b-iii | 5fd0ae6 | Unified validation error key on error.mainClassMissing |
 | 2026-12-29 | Cline | 2.2a | 65195ca | Inspection view-model types: CostLineView.amount union; spec rewritten to match file; B5 superseded by E3 |
+| 2026-12-31 | Cline | 2.2b | 263ef05 | describeChain view-model converting GrantorRef[] to SourceChainView |
 
 ## 4. Open questions
 
