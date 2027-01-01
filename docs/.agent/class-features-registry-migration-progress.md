@@ -45,8 +45,8 @@ Standard implementation prompt:
 | M3f | A+R | Migrate Monk family | DONE |
 | M3g | A+R | Migrate Paladin family | DONE |
 | M3h | A+R | Migrate Ranger family | DONE |
-| M3i | A+R | Migrate Rogue family | CURRENT |
-| M3j | A+R | Migrate Sorcerer family | TODO |
+| M3i | A+R | Migrate Rogue family | DONE |
+| M3j | A+R | Migrate Sorcerer family | CURRENT |
 | M3k | A+R | Migrate Warlock family | TODO |
 | M3l | A+R | Migrate Wizard family | TODO |
 | M3m | A+R | Migrate Artificer family | TODO |
@@ -263,6 +263,7 @@ Run:
 | 2027-01-01 | Copilot | M3f | 9622217f1f5d2d08d18578702e14eaab73d454c4 | Migrated the Monk class and all Monk subclasses into the central feature registry, reusing the canonical shared Extra Attack and Evasion definitions. Preserved Monk progression, appliesTo, grants, feature IDs, and localization. The Monk grant-golden snapshot changed to include the canonical `combat+extra-attack` tag. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 | 2027-01-01 | Copilot | M3g | 9ae3750cb2b1801e10de3724f522e82bbcef3ea3 | Migrated the Paladin class and all Paladin subclasses into the central feature registry, reusing the canonical ASI and Extra Attack shared definitions. Preserved Paladin progression, appliesTo, grants, feature IDs, and localization. The Paladin grant-golden snapshot changed at level 5 from `attack` to the canonical `combat+extra-attack` tag. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 | 2027-01-01 | Copilot | M3h | 30cbb958ec7618ec66ae07018bc54af241f589be | Migrated the Ranger class and all Ranger subclasses into the central feature registry, reusing canonical ASI and Extra Attack shared definitions. Preserved Ranger progression, appliesTo, grants, tags, feature IDs, and localization. The Ranger grant-golden snapshot changed at ASI levels to `ASI` and at level 5 to `combat+extra-attack`. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
+| 2027-01-01 | Copilot | M3i | af69bca2aa3b88e6f5276c22d17c003571003bc5 | Migrated the Rogue class and all Rogue subclasses into the central feature registry, reusing the canonical shared `evasion` definition. Preserved Rogue progression, appliesTo, grants, tags, IDs, and localization, including duplicate-grant/source-chain behavior. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 
 ---
 
@@ -276,6 +277,7 @@ Run:
 - 2027-01-01 — M3f canonical Monk tags: Monk now reuses the canonical shared `extra_attack` definition with `["combat", "extra-attack"]` and shared `evasion` definition with `["defense"]`. The Monk grant-golden snapshot changed at level 5 from `combat` to `combat+extra-attack`; no progression levels, order, `appliesTo`, grants, Monk feature IDs, or localization values changed.
 - 2027-01-01 — M3g canonical Paladin tags: Paladin now reuses the canonical shared `extra_attack` definition with `["combat", "extra-attack"]`. The Paladin grant-golden snapshot changed at level 5 from `attack` to `combat+extra-attack`; no progression levels, order, `appliesTo`, grants, Paladin feature IDs, or localization values changed.
 - 2027-01-01 — M3h canonical Ranger tags: Ranger now reuses the canonical shared ASI and `extra_attack` definitions. The Ranger grant-golden snapshot changed at ASI levels to `ASI` and at level 5 to `combat+extra-attack`; no progression levels, order, `appliesTo`, Ranger feature IDs, grants, or localization values changed.
+- 2027-01-01 — M3i canonical Rogue Evasion: Rogue now reuses the existing shared `evasion` definition. No Rogue progression levels, order, `appliesTo`, grants, tags, feature IDs, or localization values changed; the Rogue/Monk duplicate-grant golden coverage remained unchanged.
 
 ---
 
