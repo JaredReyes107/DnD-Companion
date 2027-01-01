@@ -39,8 +39,8 @@ Standard implementation prompt:
 | M2 | A+R | Codemod and adapter output | DONE |
 | M3a | A+R | Migrate Barbarian family | DONE |
 | M3b | A+R | Migrate Bard family | DONE |
-| M3c | A+R | Migrate Cleric family | CURRENT |
-| M3d | A+R | Migrate Druid family | TODO |
+| M3c | A+R | Migrate Cleric family | DONE |
+| M3d | A+R | Migrate Druid family | CURRENT |
 | M3e | A+R | Migrate Fighter family | TODO |
 | M3f | A+R | Migrate Monk family | TODO |
 | M3g | A+R | Migrate Paladin family | TODO |
@@ -257,6 +257,7 @@ Run:
 | 2026-12-31 | Copilot | M2 | 3a20bca | Updated the codemod to extract ordinary inline FeatureTemplate candidates, report helper-produced and unusual entries explicitly, and output 695 registry candidates with 3 unsupported entries in its dry-run. Updated 5etools class/subclass writers to emit only `progression` refs and preserve localization input. Added focused writer and codemod Jest tests. `npx tsc --noEmit` passed; `npm run lint:fix` passed; 5 suites passed (170 tests, 125 snapshots), and the codemod dry-run scanned 111 owners. |
 | 2026-12-31 | Copilot | M3a | 19eaa655b449e845410a4ebf29204d8a3b4d29eb | Migrated the Barbarian class and all Barbarian subclasses into the central feature registry, reusing canonical ASI and Extra Attack shared definitions. Preserved Barbarian progression, appliesTo, grants, tags, and feature IDs. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 | 2026-12-31 | Copilot | M3b | a61c271eaae1b1adc624fd8e3f6453348ecf2510 | Migrated the Bard class and Bard subclasses into the central feature registry, reusing canonical ASI and Extra Attack shared definitions. Preserved Bard progression, appliesTo, grants, tags, feature IDs, and localization. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
+| 2026-12-31 | Copilot | M3c | c2f0c7d94de13ec4bd37437a8919882a7e2f76b7 | Migrated the Cleric class and all Cleric subclasses into the central feature registry, reusing canonical ASI, Potent Spellcasting, and Blessed Strikes shared definitions. Replaced the mismatched inline ASI/Potent Spellcasting tags with their canonical shared tags before removal, and updated five grant-golden snapshots. Preserved Cleric progression, appliesTo, grants, feature IDs, and localization. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 
 ---
 
@@ -264,6 +265,7 @@ Run:
 
 - Record migration exceptions, pre-existing data discrepancies, and intentionally retained parser/history references here. Do not fold unrelated fixes into a family migration.
 - 2026-12-31 — M1-review approved: `features.registry.ts` is confirmed as the canonical location for all built-in class and subclass `FeatureTemplate` definitions. Levels and primary/multiclass applicability remain represented by owner `progression` refs, shared IDs reuse one canonical definition, and no feature-ID or localization-key renames are in scope.
+- 2026-12-31 — M3c canonical tag corrections: Cleric ASI entries now use the shared `["ASI"]` tag, and all Potent Spellcasting entries now use the shared `["spellcasting"]` tag; Grave's former inline `damage` tag was replaced with the canonical shared spellcasting tag. These are migration tag corrections requested for canonical shared-ID reuse, and the five affected grant-golden snapshots were updated.
 
 ---
 
