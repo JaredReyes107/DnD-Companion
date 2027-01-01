@@ -25,7 +25,7 @@ Architectural rule: `features.registry.ts` is the canonical built-in feature def
 Legend: **[A]** automatable, **[A+R]** agent implements and human reviews the diff, **[M]** human review/decision.
 
 Standard implementation prompt:
-> Read `docs/.agent/class-features-registry-migration-progress.md` completely. Follow section 0. Execute ONLY the row marked CURRENT. Do not start another row. Preserve all existing progression IDs, schedule levels/order, `appliesTo` behavior, grants, tags, and localization keys. Run the exact checks in that row. Update the board and Session Log in the same commit, record the commit hash, confirm `git status` is clean, and stop. If a required baseline check fails or cannot run, make no edits and report.
+> Read `docs/.agent/class-features-registry-migration-progress.md` completely. Follow section 0. Execute ONLY the row marked CURRENT. Do not start another row. Preserve all existing progression IDs, schedule levels/order, `appliesTo` behavior, grants, tags, and localization keys. Run the exact checks in that row. Update the board and Session Log in the same commit, record the commit hash, confirm `git status` is clean, and stop. If a required baseline check fails or cannot run, make no edits and report. Run 'npm run lint:fix' instead of just 'npm run lint' everytime is appropiate, as it usually solves the errors along the way and then only would show the ones that need manual attention.
 
 ---
 
@@ -33,8 +33,8 @@ Standard implementation prompt:
 
 | Row | Tag | Title | Status |
 |---|---|---|---|
-| M0 | A | Baseline and migration inventory | CURRENT |
-| M1 | A+R | Registry-only integrity tests | TODO |
+| M0 | A | Baseline and migration inventory | DONE |
+| M1 | A+R | Registry-only integrity tests | CURRENT |
 | M1-review | M | Review registry contract and acceptance gates | TODO |
 | M2 | A+R | Codemod and adapter output | TODO |
 | M3a | A+R | Migrate Barbarian family | TODO |
@@ -252,6 +252,7 @@ Run:
 
 | Date | Agent | Row | Commit hash | Notes |
 |---|---|---|---|---|
+| 2026-12-31 | Copilot | M0 | b8092d114c45b4eb709ad27ab0477e5c4ee0b9c1 | Baseline: `npx tsc --noEmit` passed; `npm run lint` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 163 tests, 125 snapshots). Inventory: 116 class/subclass owner files contain `featuresByLevel` inline definitions; the codemod dry-run scanned 111 owners and parsed 695 feature entries, with 3 unsupported entries. Source inventory includes 116 owner files under `src/core/data/classes`, plus runtime fallback/type/test references. Codemod exceptions: Barbarian helper-produced `abilityScoreImprovement(4)` and `abilityScoreImprovement(8)` entries, and one trailing-comment split in `wild_magic_barbarian` at level 3. Scripts contain parser/writer/codemod representations; docs contain active migration/proposal text plus historical proposal records. |
 
 ---
 
