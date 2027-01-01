@@ -361,9 +361,299 @@ const BARBARIAN_FEATURES: FeatureTemplate[] = [
   },
 ];
 
+const BARD_FEATURES: FeatureTemplate[] = [
+  {
+    id: "bard.bardic_inspiration",
+    source: "class",
+    level: 1,
+    grants: [
+      { type: "action", id: "bardic_inspiration" },
+      { type: "resource", id: "bardic_inspiration" },
+    ],
+    tags: ["resource", "support"],
+  },
+  {
+    id: "bard.spellcasting_bard",
+    source: "class",
+    level: 1,
+  },
+  {
+    id: "bard.jack_of_all_trades",
+    source: "class",
+    level: 2,
+    tags: ["passive", "ability-checks"],
+  },
+  {
+    id: "bard.song_of_rest",
+    source: "class",
+    level: 2,
+  },
+  {
+    id: "bard.bard_college",
+    source: "class",
+    level: 3,
+    tags: ["subclass"],
+  },
+  {
+    id: "bard.expertise",
+    source: "class",
+    level: 3,
+    tags: [],
+  },
+  {
+    id: "bard.bardic_versatility",
+    source: "class",
+    level: 4,
+    tags: [],
+  },
+  {
+    id: "bard.font_of_inspiration",
+    source: "class",
+    level: 5,
+  },
+  {
+    id: "bard.countercharm",
+    source: "class",
+    level: 6,
+    grants: [{ type: "action", id: "countercharm" }],
+    tags: ["action", "defense"],
+  },
+  {
+    id: "bard.bard_college_feature",
+    source: "class",
+    level: 6,
+    tags: ["subclass"],
+  },
+  {
+    id: "bard.magical_secrets",
+    source: "class",
+    level: 10,
+    tags: [],
+  },
+  {
+    id: "bard.superior-inspiration",
+    source: "class",
+    level: 20,
+    tags: ["resource", "combat"],
+  },
+  {
+    id: "bard.lore.cutting_words",
+    source: "subclass",
+    level: 3,
+    grants: [{ type: "action", id: "cutting_words" }],
+    tags: [],
+  },
+  {
+    id: "bard.lore.extra_proficiencies",
+    source: "subclass",
+    level: 3,
+    tags: ["subclass", "skill", "proficiency"],
+  },
+  {
+    id: "bard.lore.additional_magical_secrets",
+    source: "subclass",
+    level: 6,
+    tags: [],
+  },
+  {
+    id: "bard.lore.peerless_skill",
+    source: "subclass",
+    level: 14,
+    tags: [],
+  },
+  {
+    id: "bard.valor.combat_inspiration",
+    source: "subclass",
+    level: 3,
+    tags: ["subclass"],
+  },
+  {
+    id: "bard.valor.extra_proficiencies",
+    source: "subclass",
+    level: 3,
+    tags: ["subclass", "skill", "proficiency"],
+  },
+  {
+    id: "bard.valor.battle_magic",
+    source: "subclass",
+    level: 14,
+    grants: [{ type: "action", id: "battle_magic" }],
+    tags: [],
+  },
+  {
+    id: "bard.glamour.mantle_of_inspiration",
+    source: "subclass",
+    level: 3,
+    grants: [{ type: "action", id: "mantle_of_inspiration" }],
+    tags: [],
+  },
+  {
+    id: "bard.glamour.enthralling_performance",
+    source: "subclass",
+    level: 3,
+    grants: [
+      { type: "action", id: "enthralling_performance" },
+      { type: "resource", id: "enthralling_performance" },
+    ],
+    tags: [],
+  },
+  {
+    id: "bard.glamour.mantle_of_majesty",
+    source: "subclass",
+    level: 6,
+    grants: [
+      { type: "action", id: "mantle_of_majesty" },
+      { type: "resource", id: "mantle_of_majesty" },
+    ],
+    tags: [],
+  },
+  {
+    id: "bard.glamour.unbreakable_majesty",
+    source: "subclass",
+    level: 14,
+    grants: [
+      { type: "action", id: "unbreakable_majesty" },
+      { type: "resource", id: "unbreakable_majesty" },
+    ],
+    tags: [],
+  },
+  {
+    id: "bard.swords.bonus_proficiencies_swords",
+    source: "subclass",
+    level: 3,
+    tags: ["build-choice"],
+  },
+  {
+    id: "bard.swords.fighting_style",
+    source: "subclass",
+    level: 3,
+    tags: ["build-choice"],
+  },
+  {
+    id: "bard.swords.blade_flourish",
+    source: "subclass",
+    level: 3,
+    tags: ["build-choice"],
+  },
+  {
+    id: "bard.swords.masters_flourish",
+    source: "subclass",
+    level: 14,
+    tags: [],
+  },
+  {
+    id: "bard.whispers.psychic_blades",
+    source: "subclass",
+    level: 3,
+    grants: [{ type: "action", id: "psychic_blades" }],
+    tags: ["combat", "damage"],
+  },
+  {
+    id: "bard.whispers.words_of_terror",
+    source: "subclass",
+    level: 3,
+    grants: [{ type: "resource", id: "words_of_terror" }],
+    tags: ["deception"],
+  },
+  {
+    id: "bard.whispers.mantle_of_whispers",
+    source: "subclass",
+    level: 6,
+    grants: [
+      { type: "resource", id: "mantle_of_whispers_capture_shadow" },
+      { type: "action", id: "mantle_of_whispers_capture_shadow" },
+      { type: "resource", id: "mantle_of_whispers_disguise" },
+      { type: "action", id: "mantle_of_whispers_disguise" },
+    ],
+    tags: ["roleplay", "deception"],
+  },
+  {
+    id: "bard.whispers.shadow_lore",
+    source: "subclass",
+    level: 14,
+    grants: [
+      { type: "action", id: "shadow_lore" },
+      { type: "resource", id: "shadow_lore" },
+    ],
+    tags: ["deception"],
+  },
+  {
+    id: "bard.creation.mote_of_potential",
+    source: "subclass",
+    level: 3,
+    tags: [],
+  },
+  {
+    id: "bard.creation.performance_of_creation",
+    source: "subclass",
+    level: 3,
+    grants: [
+      { type: "action", id: "performance_of_creation" },
+      { type: "resource", id: "performance_of_creation" },
+    ],
+    tags: [],
+  },
+  {
+    id: "bard.creation.animating_performance",
+    source: "subclass",
+    level: 6,
+    grants: [
+      { type: "action", id: "animating_performance" },
+      { type: "resource", id: "animating_performance" },
+    ],
+    tags: [],
+  },
+  {
+    id: "bard.creation.creative_crescendo",
+    source: "subclass",
+    level: 14,
+    tags: [],
+  },
+  {
+    id: "bard.eloquence.silver_tongue",
+    source: "subclass",
+    level: 3,
+    tags: ["passive", "social"],
+  },
+  {
+    id: "bard.eloquence.unsettling_words",
+    source: "subclass",
+    level: 3,
+    grants: [{ type: "action", id: "unsettling_words" }],
+    tags: ["combat", "debuff"],
+  },
+  {
+    id: "bard.eloquence.unfailing_inspiration",
+    source: "subclass",
+    level: 6,
+    tags: ["passive", "utility"],
+  },
+  {
+    id: "bard.eloquence.universal_speech",
+    source: "subclass",
+    level: 6,
+    grants: [
+      { type: "action", id: "universal_speech" },
+      { type: "resource", id: "universal_speech" },
+    ],
+    tags: [],
+  },
+  {
+    id: "bard.eloquence.infectious_inspiration",
+    source: "subclass",
+    level: 14,
+    grants: [
+      { type: "action", id: "infectious_inspiration" },
+      { type: "resource", id: "infectious_inspiration" },
+    ],
+    tags: ["utility"],
+  },
+];
+
 const BASE_FEATURES: FeatureTemplate[] = [
   ...sharedFeatureTemplates,
   ...BARBARIAN_FEATURES,
+  ...BARD_FEATURES,
 ];
 const homebrewFeatures: Record<string, FeatureTemplate> = {};
 

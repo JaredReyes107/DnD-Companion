@@ -9,42 +9,4 @@ export const VALOR: SubclassTemplate = {
     6: ["extra_attack"],
     14: ["bard.valor.battle_magic"],
   },
-
-  featuresByLevel: {
-    3: [
-      {
-        id: "bard.valor.combat_inspiration",
-        source: "subclass" as const,
-        level: 3,
-        tags: ["subclass"],
-      },
-      {
-        id: "bard.valor.extra_proficiencies",
-        source: "subclass" as const,
-        level: 3,
-        tags: ["subclass", "skill", "proficiency"],
-        // TODO: Add the handler for proficiency
-      },
-    ],
-
-    6: [
-      {
-        id: "extra_attack",
-        source: "subclass" as const,
-        level: 6,
-        tags: [],
-        // TODO: Replace regular 'Attack' action
-      },
-    ],
-
-    14: [
-      {
-        id: "bard.valor.battle_magic",
-        source: "subclass" as const,
-        level: 14,
-        grants: [{ type: "action", id: "battle_magic" }],
-        tags: [],
-      },
-    ],
-  },
 };
