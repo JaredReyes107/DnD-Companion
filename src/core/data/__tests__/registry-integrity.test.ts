@@ -100,6 +100,41 @@ function collectFeatureTemplates(): Record<string, FeatureTemplate> {
   return features;
 }
 
+describe("feature registry integrity", () => {
+  it("scheduled refs reject inline-only feature definitions", () => {
+    const inlineOnlyFeature: FeatureTemplate = {
+      id: "test.inline_only_feature",
+      name: "Inline only",
+      description: "Test fixture",
+      grants: [],
+    };
+    const owner = {
+      progression: { 1: [inlineOnlyFeature.id] },
+      featuresByLevel: { 1: [inlineOnlyFeature] },
+    };
+    const featureRegistry = getFeatureRegistry();
+    const missing = owner.progression[1]
+      .filter((id) => !(id in featureRegistry))
+      .map((id) => `owner:level:1:${id}`);
+
+    expect(missing).toEqual([`owner:level:1:${inlineOnlyFeature.id}`]);
+  });
+
+  it("built-in feature IDs are unique", () => {
+    expect(() => getFeatureRegistry()).not.toThrow();
+
+    const featureRegistry = getFeatureRegistry();
+    const ids = Object.keys(featureRegistry);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("feature and option nested references use the merged registry", () => {
+    expect(() =>
+      validateFeatureGraph(getFeatureRegistry(), getOptionRegistry()),
+    ).not.toThrow();
+  });
+});
+
 describe("every grant points at something that exists", () => {
   const granters = collectGranters();
   const registries = {
