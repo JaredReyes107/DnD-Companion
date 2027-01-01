@@ -427,8 +427,8 @@ exports[`golden: classes monk 1`] = `
       "reaction",
     ],
     "5": [
-      "combat",
       "combat+debuff",
+      "combat+extra-attack",
     ],
     "6": [
       "combat+passive",
