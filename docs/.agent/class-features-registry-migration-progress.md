@@ -35,8 +35,8 @@ Standard implementation prompt:
 |---|---|---|---|
 | M0 | A | Baseline and migration inventory | DONE |
 | M1 | A+R | Registry-only integrity tests | DONE |
-| M1-review | M | Review registry contract and acceptance gates | CURRENT |
-| M2 | A+R | Codemod and adapter output | TODO |
+| M1-review | M | Review registry contract and acceptance gates | DONE |
+| M2 | A+R | Codemod and adapter output | CURRENT |
 | M3a | A+R | Migrate Barbarian family | TODO |
 | M3b | A+R | Migrate Bard family | TODO |
 | M3c | A+R | Migrate Cleric family | TODO |
@@ -260,6 +260,7 @@ Run:
 ## 4. Deviations / Findings
 
 - Record migration exceptions, pre-existing data discrepancies, and intentionally retained parser/history references here. Do not fold unrelated fixes into a family migration.
+- 2026-12-31 — M1-review approved: `features.registry.ts` is confirmed as the canonical location for all built-in class and subclass `FeatureTemplate` definitions. Levels and primary/multiclass applicability remain represented by owner `progression` refs, shared IDs reuse one canonical definition, and no feature-ID or localization-key renames are in scope.
 
 ---
 
