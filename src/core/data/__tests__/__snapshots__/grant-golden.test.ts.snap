@@ -497,7 +497,7 @@ exports[`golden: classes paladin 1`] = `
       "ASI",
     ],
     "5": [
-      "attack",
+      "combat+extra-attack",
     ],
     "6": [
       "bonus+saving-throw",

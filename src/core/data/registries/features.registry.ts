@@ -2407,6 +2407,458 @@ const MONK_FEATURES: FeatureTemplate[] = [
   },
 ];
 
+const PALADIN_FEATURES: FeatureTemplate[] = [
+  {
+    id: "paladin.divine_sense",
+    source: "class",
+    level: 1,
+    grants: [
+      { type: "action", id: "divine_sense" },
+      { type: "resource", id: "divine_sense" },
+    ],
+    tags: ["senses"],
+  },
+  {
+    id: "paladin.lay_on_hands",
+    source: "class",
+    level: 1,
+    grants: [
+      { type: "action", id: "lay_on_hands" },
+      { type: "resource", id: "lay_on_hands" },
+    ],
+    tags: ["healing", "cleansing"],
+  },
+  {
+    id: "paladin.fighting_style_paladin",
+    source: "class",
+    level: 2,
+    grants: [{ type: "choice", id: "fighting_style_paladin", picks: 1 }],
+    tags: ["build-choice"],
+  },
+  {
+    id: "paladin.spellcasting_paladin",
+    source: "class",
+    level: 2,
+    tags: ["spellcasting"],
+  },
+  {
+    id: "paladin.divine_smite",
+    source: "class",
+    level: 2,
+    grants: [{ type: "action", id: "divine_smite" }],
+    tags: ["combat", "damage"],
+  },
+  {
+    id: "paladin.divine_health",
+    source: "class",
+    level: 3,
+    tags: ["inmunity", "disease"],
+  },
+  {
+    id: "paladin.sacred_oath",
+    source: "class",
+    level: 3,
+    grants: [{ type: "resource", id: "channel_divinity" }],
+    tags: ["subclass"],
+  },
+  {
+    id: "paladin.aura_of_protection",
+    source: "class",
+    level: 6,
+    tags: ["saving-throw", "bonus"],
+  },
+  {
+    id: "paladin.aura_of_courage",
+    source: "class",
+    level: 10,
+    tags: ["inmunity", "frightened"],
+  },
+  {
+    id: "paladin.improved_divine_smite",
+    source: "class",
+    level: 11,
+    grants: [{ type: "action", id: "improved_divine_smite" }],
+    tags: ["damage"],
+  },
+  {
+    id: "paladin.cleansing_touch",
+    source: "class",
+    level: 14,
+    grants: [
+      { type: "action", id: "cleansing_touch" },
+      { type: "resource", id: "cleansing_touch" },
+    ],
+    tags: ["cleansing"],
+  },
+  {
+    id: "paladin.sacred_oath_feature_paladin",
+    source: "class",
+    level: 15,
+    tags: ["subclass"],
+  },
+
+  {
+    id: "paladin.ancients.tenets_of_the_ancients",
+    source: "subclass",
+    level: 3,
+    tags: [],
+  },
+  {
+    id: "paladin.ancients.oath_spells_ancients",
+    source: "subclass",
+    level: 3,
+    tags: [],
+  },
+  {
+    id: "paladin.ancients.channel_divinity",
+    source: "subclass",
+    level: 3,
+    grants: [
+      { type: "action", id: "channel_divinity_nature_wrath" },
+      { type: "action", id: "channel_divinity_turn_the_faithless" },
+    ],
+    tags: [],
+  },
+  {
+    id: "paladin.ancients.aura_of_warding",
+    source: "subclass",
+    level: 7,
+    tags: [],
+  },
+  {
+    id: "paladin.ancients.undying_sentinel",
+    source: "subclass",
+    level: 15,
+    grants: [
+      { type: "resource", id: "undying_sentinel" },
+      { type: "action", id: "undying_sentinel" },
+    ],
+    tags: [],
+  },
+  {
+    id: "paladin.ancients.elder_champion",
+    source: "subclass",
+    level: 20,
+    grants: [
+      { type: "resource", id: "elder_champion" },
+      { type: "action", id: "elder_champion" },
+    ],
+    tags: [],
+  },
+
+  {
+    id: "paladin.conquest.tenets_of_conquest",
+    source: "subclass",
+    level: 3,
+    tags: ["flavour"],
+  },
+  {
+    id: "paladin.conquest.oath_spells_conquest",
+    source: "subclass",
+    level: 3,
+    tags: ["spells"],
+  },
+  {
+    id: "paladin.conquest.channel_divinity_conquest",
+    source: "subclass",
+    level: 3,
+    grants: [
+      { type: "action", id: "channel_divinity_conquering_presence" },
+      { type: "action", id: "channel_divinity_guided_strike" },
+    ],
+    tags: [],
+  },
+  {
+    id: "paladin.conquest.aura_of_conquest",
+    source: "subclass",
+    level: 7,
+    tags: [],
+  },
+  {
+    id: "paladin.conquest.scornful_rebuke",
+    source: "subclass",
+    level: 15,
+    grants: [{ type: "action", id: "scornful_rebuke" }],
+    tags: [],
+  },
+  {
+    id: "paladin.conquest.invincible_conqueror",
+    source: "subclass",
+    level: 20,
+    grants: [{ type: "action", id: "invincible_conqueror" }],
+    tags: [],
+  },
+
+  {
+    id: "paladin.devotion.tenets_of_devotion",
+    source: "subclass",
+    level: 3,
+    tags: ["flavour"],
+  },
+  {
+    id: "paladin.devotion.oath_spells_devotion",
+    source: "subclass",
+    level: 3,
+    tags: ["spells"],
+  },
+  {
+    id: "paladin.devotion.channel_divinity_devotion",
+    source: "subclass",
+    level: 3,
+    grants: [
+      { type: "action", id: "channel_divinity_sacred_weapon" },
+      { type: "action", id: "channel_divinity_turn_the_unholy" },
+    ],
+    tags: ["combat", "buff"],
+  },
+  {
+    id: "paladin.devotion.aura_of_devotion",
+    source: "subclass",
+    level: 7,
+    tags: ["aura", "inmunity", "charmed"],
+  },
+  {
+    id: "paladin.devotion.purity_of_spirit",
+    source: "subclass",
+    level: 15,
+    tags: ["defense"],
+  },
+  {
+    id: "paladin.devotion.holy_nimbus",
+    source: "subclass",
+    level: 20,
+    grants: [
+      { type: "resource", id: "holy_nimbus" },
+      { type: "action", id: "holy_nimbus" },
+    ],
+    tags: ["combat", "damage", "aura"],
+  },
+
+  {
+    id: "paladin.glory.tenets_of_glory",
+    source: "subclass",
+    level: 3,
+    tags: ["flavour"],
+  },
+  {
+    id: "paladin.glory.oath_spells_glory",
+    source: "subclass",
+    level: 3,
+    tags: ["spells"],
+  },
+  {
+    id: "paladin.glory.channel_divinity_glory",
+    source: "subclass",
+    level: 3,
+    grants: [
+      { type: "action", id: "channel_divinity_peerless_athlete" },
+      { type: "action", id: "channel_divinity_inspiring_smite" },
+    ],
+    tags: [],
+  },
+  {
+    id: "paladin.glory.aura_of_alacrity",
+    source: "subclass",
+    level: 7,
+    tags: [],
+  },
+  {
+    id: "paladin.glory.glorious_defense",
+    source: "subclass",
+    level: 15,
+    grants: [
+      { type: "resource", id: "glorious_defense" },
+      { type: "action", id: "glorious_defense" },
+    ],
+    tags: [],
+  },
+  {
+    id: "paladin.glory.living_legend",
+    source: "subclass",
+    level: 20,
+    grants: [
+      { type: "resource", id: "living_legend" },
+      { type: "action", id: "living_legend" },
+      { type: "action", id: "living_legend_precise_attack" },
+      { type: "action", id: "living_legend_resilient" },
+    ],
+    tags: [],
+  },
+
+  {
+    id: "paladin.oathbreaker.oath_spells_oathbreaker",
+    source: "subclass",
+    level: 3,
+    tags: ["spells"],
+  },
+  {
+    id: "paladin.oathbreaker.channel_divinity_oathbreaker",
+    source: "subclass",
+    level: 3,
+    grants: [
+      { type: "action", id: "channel_divinity_control_undead" },
+      { type: "action", id: "channel_divinity_dreadful_aspect" },
+    ],
+    tags: [],
+  },
+  {
+    id: "paladin.oathbreaker.aura_of_hate",
+    source: "subclass",
+    level: 7,
+    tags: [],
+  },
+  {
+    id: "paladin.oathbreaker.supernatural_resistance",
+    source: "subclass",
+    level: 15,
+    tags: [],
+  },
+  {
+    id: "paladin.oathbreaker.dread_lord",
+    source: "subclass",
+    level: 20,
+    grants: [
+      { type: "resource", id: "dread_lord" },
+      { type: "action", id: "dread_lord" },
+    ],
+    tags: [],
+  },
+
+  {
+    id: "paladin.redemption.tenets_of_redemption",
+    source: "subclass",
+    level: 3,
+    tags: ["flavour"],
+  },
+  {
+    id: "paladin.redemption.oath_spells_redemption",
+    source: "subclass",
+    level: 3,
+    tags: ["spells"],
+  },
+  {
+    id: "paladin.redemption.channel_divinity_redemption",
+    source: "subclass",
+    level: 3,
+    grants: [
+      { type: "action", id: "channel_divinity_emissary_of_peace" },
+      { type: "action", id: "channel_divinity_rebuke_the_violent" },
+    ],
+    tags: [],
+  },
+  {
+    id: "paladin.redemption.aura_of_the_guardian",
+    source: "subclass",
+    level: 7,
+    tags: [],
+  },
+  {
+    id: "paladin.redemption.protective_spirit",
+    source: "subclass",
+    level: 15,
+    tags: ["healing", "self-sustain"],
+  },
+  {
+    id: "paladin.redemption.emissary_of_redemption",
+    source: "subclass",
+    level: 20,
+    grants: [],
+    tags: [],
+  },
+
+  {
+    id: "paladin.vengeance.tenets_of_vengeance",
+    source: "subclass",
+    level: 3,
+    tags: ["flavour"],
+  },
+  {
+    id: "paladin.vengeance.oath_spells_vengeance",
+    source: "subclass",
+    level: 3,
+    tags: ["spells"],
+  },
+  {
+    id: "paladin.vengeance.channel_divinity_vengeance",
+    source: "subclass",
+    level: 3,
+    grants: [
+      { type: "action", id: "channel_divinity_abjure_enemy" },
+      { type: "action", id: "channel_divinity_vow_of_enmity" },
+    ],
+    tags: ["combat", "control", "buff"],
+  },
+  {
+    id: "paladin.vengeance.relentless_avenger",
+    source: "subclass",
+    level: 7,
+    tags: ["passive", "combat", "movement"],
+  },
+  {
+    id: "paladin.vengeance.soul_of_vengeance",
+    source: "subclass",
+    level: 15,
+    grants: [{ type: "action", id: "soul_of_vengeance" }],
+    tags: ["combat", "reaction"],
+  },
+  {
+    id: "paladin.vengeance.avenging_angel",
+    source: "subclass",
+    level: 20,
+    grants: [
+      { type: "resource", id: "avenging_angel" },
+      { type: "action", id: "avenging_angel" },
+    ],
+    tags: ["combat", "transformation", "buff", "movement"],
+  },
+
+  {
+    id: "paladin.watchers.tenets_of_watchers",
+    source: "subclass",
+    level: 3,
+    tags: ["flavour"],
+  },
+  {
+    id: "paladin.watchers.oath_spells_watchers",
+    source: "subclass",
+    level: 3,
+    tags: ["spells"],
+  },
+  {
+    id: "paladin.watchers.channel_divinity_watchers",
+    source: "subclass",
+    level: 3,
+    grants: [
+      { type: "action", id: "channel_divinity_watchers_will" },
+      { type: "action", id: "channel_divinity_abjure_the_extraplanar" },
+    ],
+    tags: ["combat", "support", "control"],
+  },
+  {
+    id: "paladin.watchers.aura_of_the_sentinel",
+    source: "subclass",
+    level: 7,
+    tags: ["aura", "support", "initiative"],
+  },
+  {
+    id: "paladin.watchers.vigilant_rebuke",
+    source: "subclass",
+    level: 15,
+    grants: [{ type: "action", id: "vigilant_rebuke" }],
+    tags: ["combat", "support", "reaction"],
+  },
+  {
+    id: "paladin.watchers.mortal_bulwark",
+    source: "subclass",
+    level: 20,
+    grants: [
+      { type: "action", id: "mortal_bulwark" },
+      { type: "resource", id: "mortal_bulwark" },
+    ],
+    tags: ["combat", "transformation", "damage", "movement"],
+  },
+];
+
 const BASE_FEATURES: FeatureTemplate[] = [
   ...sharedFeatureTemplates,
   ...BARBARIAN_FEATURES,
@@ -2415,6 +2867,7 @@ const BASE_FEATURES: FeatureTemplate[] = [
   ...DRUID_FEATURES,
   ...FIGHTER_FEATURES,
   ...MONK_FEATURES,
+  ...PALADIN_FEATURES,
 ];
 const homebrewFeatures: Record<string, FeatureTemplate> = {};
 
