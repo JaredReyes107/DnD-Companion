@@ -41,8 +41,8 @@ Standard implementation prompt:
 | M3b | A+R | Migrate Bard family | DONE |
 | M3c | A+R | Migrate Cleric family | DONE |
 | M3d | A+R | Migrate Druid family | DONE |
-| M3e | A+R | Migrate Fighter family | CURRENT |
-| M3f | A+R | Migrate Monk family | TODO |
+| M3e | A+R | Migrate Fighter family | DONE |
+| M3f | A+R | Migrate Monk family | CURRENT |
 | M3g | A+R | Migrate Paladin family | TODO |
 | M3h | A+R | Migrate Ranger family | TODO |
 | M3i | A+R | Migrate Rogue family | TODO |
@@ -259,6 +259,7 @@ Run:
 | 2026-12-31 | Copilot | M3b | a61c271eaae1b1adc624fd8e3f6453348ecf2510 | Migrated the Bard class and Bard subclasses into the central feature registry, reusing canonical ASI and Extra Attack shared definitions. Preserved Bard progression, appliesTo, grants, tags, feature IDs, and localization. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 | 2026-12-31 | Copilot | M3c | c2f0c7d94de13ec4bd37437a8919882a7e2f76b7 | Migrated the Cleric class and all Cleric subclasses into the central feature registry, reusing canonical ASI, Potent Spellcasting, and Blessed Strikes shared definitions. Replaced the mismatched inline ASI/Potent Spellcasting tags with their canonical shared tags before removal, and updated five grant-golden snapshots. Preserved Cleric progression, appliesTo, grants, feature IDs, and localization. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 | 2026-12-31 | Copilot | M3d | 9e546e3d9e3295dc8526b0f51144d9e23a171ec5 | Migrated the Druid class and all Druid subclasses into the central feature registry, reusing the canonical ASI shared definition and a single `druid.wild_shape_improvement` definition. Preserved Druid progression, appliesTo, grants, feature IDs, and localization. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
+| 2027-01-01 | Copilot | M3e | 59c8d09bf141c4c5d854f8dd5d414b1bc5cb9eb3 | Migrated the Fighter class and all Fighter subclasses into the central feature registry, reusing the canonical ASI and preserving Fighter progression, subclass unlocks, grants, tags, feature IDs, and localization. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 
 ---
 
@@ -268,6 +269,7 @@ Run:
 - 2026-12-31 — M1-review approved: `features.registry.ts` is confirmed as the canonical location for all built-in class and subclass `FeatureTemplate` definitions. Levels and primary/multiclass applicability remain represented by owner `progression` refs, shared IDs reuse one canonical definition, and no feature-ID or localization-key renames are in scope.
 - 2026-12-31 — M3c canonical tag corrections: Cleric ASI entries now use the shared `["ASI"]` tag, and all Potent Spellcasting entries now use the shared `["spellcasting"]` tag; Grave's former inline `damage` tag was replaced with the canonical shared spellcasting tag. These are migration tag corrections requested for canonical shared-ID reuse, and the five affected grant-golden snapshots were updated.
 - 2026-12-31 — M3d canonical Druid tags: Druid ASI entries now use the shared `["ASI"]` tag. The repeated `druid.wild_shape_improvement` entries now use one canonical definition at level 4 with `["transformation"]`; the grant-golden snapshot was updated to reflect that canonical repeated-ID behavior. No progression levels, order, or `appliesTo` values changed.
+- 2027-01-01 — M3e canonical Fighter tags: Fighter ASI entries now use the shared `["ASI"]` tag. The former level-12 inline tag `["combat", "extra-attack"]` was replaced by the canonical ASI tag through shared-ID reuse, and the Fighter grant-golden snapshot was updated. No progression levels, order, `appliesTo`, Fighter-specific feature IDs, grants, or localization values changed.
 
 ---
 
