@@ -16,9 +16,9 @@ import { toFileNameSegment } from "./config";
 // ─────────────────────────────────────────────────────────────────────────────
 // What this adapter does NOT generate (manual authoring required):
 //
-// - FeatureTemplate.grants — resource/action/modifier/choice grants cannot
-//   be reliably derived from 5etools entries and must be filled in manually
-//   after generation. Generated files emit empty `grants` with a TODO comment.
+// - FeatureTemplate definitions and grants — feature template data and
+//   resource/action/modifier/choice grants cannot be reliably derived from
+//   5etools entries and must be authored in features.registry.ts manually.
 //
 // - options/ and choice-pools/ — pick mechanics (maneuvers, invocations,
 //   fighting styles, metamagic, etc.) require domain interpretation that

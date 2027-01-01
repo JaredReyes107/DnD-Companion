@@ -13,24 +13,13 @@ export function writeSubclassTemplate(sub: ParsedSubclass): string {
   },`
     : "";
 
-  const featureLevels = Object.entries(sub.featuresByLevel)
+  const progressionLevels = Object.entries(sub.featuresByLevel)
     .filter(([, features]) => features.length > 0)
     .map(([lvl, features]) => {
-      const featureBlocks = features
-        .map(
-          (f) => `      {
-        id: "${f.id}",
-        source: "subclass" as const,
-        level: ${f.level},
-        tags: [],
-        // TODO: grants — add resource/action/modifier/choice grants manually
-      }`,
-        )
-        .join(",\n");
-
-      return `    ${lvl}: [\n${featureBlocks},\n    ],`;
+      const refs = features.map((feature) => `"${feature.id}"`).join(", ");
+      return `    ${lvl}: [${refs}],`;
     })
-    .join("\n\n");
+    .join("\n");
 
   return `import { SubclassTemplate } from "@/core/entities/rules/subclass-template";
 
@@ -38,8 +27,8 @@ export const ${constName}: SubclassTemplate = {
   id: "${sub.id}",
   classId: "${sub.classId}",
 ${spellcasting}
-  featuresByLevel: {
-${featureLevels}
+  progression: {
+${progressionLevels}
   },
 };
 `;

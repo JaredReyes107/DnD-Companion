@@ -8,6 +8,7 @@ type PlannedFeature = {
   level: number;
   appliesTo?: "primary" | "multiclass";
   source: "class" | "subclass";
+  definitionText?: string;
 };
 
 type OwnerPlan = {
@@ -268,14 +269,20 @@ function getOwnerPlan(filePath: string): OwnerPlan | undefined {
       if (trimmed.startsWith("{")) {
         const feature = parseFeatureObject(trimmed);
         if (feature) {
-          parsedEntries.push(feature);
+          parsedEntries.push({ ...feature, definitionText: trimmed });
           continue;
         }
       }
 
-      unsupported.push(
-        `${ownerId}: unsupported feature at level ${level}: ${trimmed.slice(0, 120)}`,
-      );
+      if (/^[A-Za-z_$][\w$]*\s*\(/.test(trimmed)) {
+        unsupported.push(
+          `${ownerId}: helper-produced feature at level ${level}; requires manual FeatureTemplate extraction: ${trimmed.slice(0, 120)}`,
+        );
+      } else {
+        unsupported.push(
+          `${ownerId}: unusual or unparseable feature at level ${level}: ${trimmed.slice(0, 120)}`,
+        );
+      }
     }
 
     levels[level] = parsedEntries;
@@ -313,6 +320,7 @@ function getOwnerFiles(): string[] {
 function printSummary(plans: OwnerPlan[]) {
   let totalFeatures = 0;
   let totalUnsupported = 0;
+  let totalDefinitions = 0;
 
   console.log("[FeatureCodemod] Dry-run summary");
   console.log(`Scanned ${plans.length} owners.`);
@@ -325,6 +333,9 @@ function printSummary(plans: OwnerPlan[]) {
     );
     totalFeatures += featureCount;
     totalUnsupported += plan.unsupported.length;
+    totalDefinitions += Object.values(plan.levels)
+      .flat()
+      .filter((feature) => feature.definitionText).length;
 
     console.log(
       `- ${plan.ownerLabel}: ${featureCount} feature entries across ${levelKeys.length} levels`,
@@ -346,6 +357,16 @@ function printSummary(plans: OwnerPlan[]) {
       console.log(`  Planned progression:\n${progressionPreview}`);
     }
 
+    const registryDefinitions = Object.values(plan.levels)
+      .flat()
+      .map((feature) => feature.definitionText)
+      .filter((definition): definition is string => Boolean(definition));
+    if (registryDefinitions.length > 0) {
+      console.log(
+        `  Registry definition candidates: ${registryDefinitions.length}`,
+      );
+    }
+
     if (plan.unsupported.length > 0) {
       console.log(`  Manual follow-up needed (${plan.unsupported.length}):`);
       for (const note of plan.unsupported.slice(0, 5)) {
@@ -358,6 +379,7 @@ function printSummary(plans: OwnerPlan[]) {
   }
 
   console.log(`\nTotal feature entries: ${totalFeatures}`);
+  console.log(`Total registry definition candidates: ${totalDefinitions}`);
   console.log(`Total unsupported entries: ${totalUnsupported}`);
   console.log(
     "No files were written. Use --write only after review; this codemod is intentionally dry-run by default.",
@@ -391,4 +413,8 @@ function main() {
   printSummary(plans);
 }
 
-main();
+export { getOwnerFiles, getOwnerPlan };
+
+if (require.main === module) {
+  main();
+}
