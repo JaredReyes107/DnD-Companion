@@ -38,8 +38,8 @@ Standard implementation prompt:
 | M1-review | M | Review registry contract and acceptance gates | DONE |
 | M2 | A+R | Codemod and adapter output | DONE |
 | M3a | A+R | Migrate Barbarian family | DONE |
-| M3b | A+R | Migrate Bard family | CURRENT |
-| M3c | A+R | Migrate Cleric family | TODO |
+| M3b | A+R | Migrate Bard family | DONE |
+| M3c | A+R | Migrate Cleric family | CURRENT |
 | M3d | A+R | Migrate Druid family | TODO |
 | M3e | A+R | Migrate Fighter family | TODO |
 | M3f | A+R | Migrate Monk family | TODO |
@@ -256,6 +256,7 @@ Run:
 | 2026-12-31 | Copilot | M1 | 7ac280117a16e5a0a4d58c52e78a502c69f5ee47 | Added focused registry-integrity guards for inline-only scheduled fixtures, duplicate built-in feature IDs, and nested feature/option graph references. No runtime lookup or owner data changed. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 | 2026-12-31 | Copilot | M2 | 3a20bca | Updated the codemod to extract ordinary inline FeatureTemplate candidates, report helper-produced and unusual entries explicitly, and output 695 registry candidates with 3 unsupported entries in its dry-run. Updated 5etools class/subclass writers to emit only `progression` refs and preserve localization input. Added focused writer and codemod Jest tests. `npx tsc --noEmit` passed; `npm run lint:fix` passed; 5 suites passed (170 tests, 125 snapshots), and the codemod dry-run scanned 111 owners. |
 | 2026-12-31 | Copilot | M3a | 19eaa655b449e845410a4ebf29204d8a3b4d29eb | Migrated the Barbarian class and all Barbarian subclasses into the central feature registry, reusing canonical ASI and Extra Attack shared definitions. Preserved Barbarian progression, appliesTo, grants, tags, and feature IDs. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
+| 2026-12-31 | Copilot | M3b | a61c271eaae1b1adc624fd8e3f6453348ecf2510 | Migrated the Bard class and Bard subclasses into the central feature registry, reusing canonical ASI and Extra Attack shared definitions. Preserved Bard progression, appliesTo, grants, tags, feature IDs, and localization. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 
 ---
 
