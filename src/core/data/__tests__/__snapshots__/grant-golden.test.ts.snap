@@ -222,7 +222,7 @@ exports[`golden: classes cleric 1`] = `
       "special",
     ],
     "16": [
-      "-",
+      "ASI",
     ],
     "2": [
       "action+control",
@@ -231,7 +231,7 @@ exports[`golden: classes cleric 1`] = `
       "subclass",
     ],
     "4": [
-      "ASI+build-choice",
+      "ASI",
       "spellcasting",
     ],
     "5": [
@@ -2538,7 +2538,7 @@ exports[`golden: subclasses (additions over the class) cleric/grave 1`] = `
       "critical+defense+support",
     ],
     "8": [
-      "damage",
+      "spellcasting",
     ],
   },
 }
@@ -2567,7 +2567,7 @@ exports[`golden: subclasses (additions over the class) cleric/knowledge 1`] = `
       "combat+social",
     ],
     "8": [
-      "-",
+      "spellcasting",
     ],
   },
 }
@@ -2630,7 +2630,7 @@ exports[`golden: subclasses (additions over the class) cleric/light 1`] = `
       "combat+defense",
     ],
     "8": [
-      "-",
+      "spellcasting",
     ],
   },
 }
@@ -2729,7 +2729,7 @@ exports[`golden: subclasses (additions over the class) cleric/peace 1`] = `
       "damage-redirection+defense",
     ],
     "8": [
-      "-",
+      "spellcasting",
     ],
   },
 }
