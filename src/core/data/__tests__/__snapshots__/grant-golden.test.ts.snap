@@ -536,13 +536,13 @@ exports[`golden: classes ranger 1`] = `
       "-",
     ],
     "16": [
-      "-",
+      "ASI",
     ],
     "18": [
       "-",
     ],
     "19": [
-      "-",
+      "ASI",
     ],
     "2": [
       "-",
@@ -556,14 +556,14 @@ exports[`golden: classes ranger 1`] = `
       "subclass",
     ],
     "4": [
-      "-",
+      "ASI",
     ],
     "5": [
-      "-",
+      "combat+extra-attack",
     ],
     "8": [
       "-",
-      "-",
+      "ASI",
     ],
   },
 }
