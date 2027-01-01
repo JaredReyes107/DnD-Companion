@@ -337,16 +337,16 @@ exports[`golden: classes fighter 1`] = `
       "proficiency",
     ],
     "12": [
-      "combat+extra-attack",
+      "ASI",
     ],
     "14": [
-      "-",
+      "ASI",
     ],
     "16": [
-      "-",
+      "ASI",
     ],
     "19": [
-      "-",
+      "ASI",
     ],
     "2": [
       "combat",
@@ -355,16 +355,16 @@ exports[`golden: classes fighter 1`] = `
       "subclass",
     ],
     "4": [
-      "-",
+      "ASI",
     ],
     "5": [
       "combat+extra-attack",
     ],
     "6": [
-      "-",
+      "ASI",
     ],
     "8": [
-      "-",
+      "ASI",
     ],
     "9": [
       "-",
