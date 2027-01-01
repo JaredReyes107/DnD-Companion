@@ -47,8 +47,8 @@ Standard implementation prompt:
 | M3h | A+R | Migrate Ranger family | DONE |
 | M3i | A+R | Migrate Rogue family | DONE |
 | M3j | A+R | Migrate Sorcerer family | DONE |
-| M3k | A+R | Migrate Warlock family | CURRENT |
-| M3l | A+R | Migrate Wizard family | TODO |
+| M3k | A+R | Migrate Warlock family | DONE |
+| M3l | A+R | Migrate Wizard family | CURRENT |
 | M3m | A+R | Migrate Artificer family | TODO |
 | M4 | A+R | Remove inline-feature fallback and migrate homebrew fixtures | TODO |
 | M5 | A | Update migration documentation | TODO |
@@ -265,6 +265,7 @@ Run:
 | 2027-01-01 | Copilot | M3h | 30cbb958ec7618ec66ae07018bc54af241f589be | Migrated the Ranger class and all Ranger subclasses into the central feature registry, reusing canonical ASI and Extra Attack shared definitions. Preserved Ranger progression, appliesTo, grants, tags, feature IDs, and localization. The Ranger grant-golden snapshot changed at ASI levels to `ASI` and at level 5 to `combat+extra-attack`. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 | 2027-01-01 | Copilot | M3i | af69bca2aa3b88e6f5276c22d17c003571003bc5 | Migrated the Rogue class and all Rogue subclasses into the central feature registry, reusing the canonical shared `evasion` definition. Preserved Rogue progression, appliesTo, grants, tags, IDs, and localization, including duplicate-grant/source-chain behavior. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 | 2027-01-01 | Copilot | M3j | b6b4ce8808a0bbd1270fc1b23a003123649ae749 | Migrated the Sorcerer class and all Sorcerer subclasses into the central feature registry. Preserved Sorcerer progression, appliesTo, grants, tags, feature IDs, and localization. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
+| 2027-01-01 | Copilot | M3k | 210ccd50edae181ec092840cbb0b07f61d4d9b23 | Migrated the Warlock class and all Warlock subclasses into the central feature registry. Preserved Warlock progression, appliesTo, grants, tags, feature IDs, and localization. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 
 ---
 
