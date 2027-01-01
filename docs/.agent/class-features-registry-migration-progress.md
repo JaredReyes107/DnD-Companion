@@ -49,8 +49,8 @@ Standard implementation prompt:
 | M3j | A+R | Migrate Sorcerer family | DONE |
 | M3k | A+R | Migrate Warlock family | DONE |
 | M3l | A+R | Migrate Wizard family | DONE |
-| M3m | A+R | Migrate Artificer family | CURRENT |
-| M4 | A+R | Remove inline-feature fallback and migrate homebrew fixtures | TODO |
+| M3m | A+R | Migrate Artificer family | DONE |
+| M4 | A+R | Remove inline-feature fallback and migrate homebrew fixtures | CURRENT |
 | M5 | A | Update migration documentation | TODO |
 | M6 | A+R | Final verification and closeout | TODO |
 
@@ -267,6 +267,7 @@ Run:
 | 2027-01-01 | Copilot | M3j | b6b4ce8808a0bbd1270fc1b23a003123649ae749 | Migrated the Sorcerer class and all Sorcerer subclasses into the central feature registry. Preserved Sorcerer progression, appliesTo, grants, tags, feature IDs, and localization. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 | 2027-01-01 | Copilot | M3k | 210ccd50edae181ec092840cbb0b07f61d4d9b23 | Migrated the Warlock class and all Warlock subclasses into the central feature registry. Preserved Warlock progression, appliesTo, grants, tags, feature IDs, and localization. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 | 2027-01-01 | Copilot | M3l | 2e0824d03d23524855e6bc66ddccb7700f56cf48 | Migrated the Wizard class and all Wizard subclasses into the central feature registry. Preserved Wizard progression, subclass unlocks, appliesTo, grants, tags, feature IDs, and localization. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
+| 2027-01-01 | Copilot | M3m | 4644a83d065d1b5fe1f372ef881ba25e877145dc | Migrated the Artificer class and all Artificer subclasses into the central feature registry, reusing the canonical shared `extra_attack` definition for Armorer and Battle Smith. Preserved Artificer progression, appliesTo, grants, tags, feature IDs, and localization. The Armorer and Battle Smith grant-golden snapshots changed at level 5 from `combat` to `combat+extra-attack`. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 
 ---
 
@@ -281,6 +282,7 @@ Run:
 - 2027-01-01 — M3g canonical Paladin tags: Paladin now reuses the canonical shared `extra_attack` definition with `["combat", "extra-attack"]`. The Paladin grant-golden snapshot changed at level 5 from `attack` to `combat+extra-attack`; no progression levels, order, `appliesTo`, grants, Paladin feature IDs, or localization values changed.
 - 2027-01-01 — M3h canonical Ranger tags: Ranger now reuses the canonical shared ASI and `extra_attack` definitions. The Ranger grant-golden snapshot changed at ASI levels to `ASI` and at level 5 to `combat+extra-attack`; no progression levels, order, `appliesTo`, Ranger feature IDs, grants, or localization values changed.
 - 2027-01-01 — M3i canonical Rogue Evasion: Rogue now reuses the existing shared `evasion` definition. No Rogue progression levels, order, `appliesTo`, grants, tags, feature IDs, or localization values changed; the Rogue/Monk duplicate-grant golden coverage remained unchanged.
+- 2027-01-01 — M3m canonical Artificer Extra Attack: Armorer and Battle Smith now reuse the existing shared `extra_attack` definition with `["combat", "extra-attack"]`. Their grant-golden snapshots changed at level 5 from `combat` to `combat+extra-attack`; no progression levels, order, `appliesTo`, grants, Artificer-specific feature IDs, or localization values changed.
 
 ---
 
