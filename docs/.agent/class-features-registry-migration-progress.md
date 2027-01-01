@@ -34,8 +34,8 @@ Standard implementation prompt:
 | Row | Tag | Title | Status |
 |---|---|---|---|
 | M0 | A | Baseline and migration inventory | DONE |
-| M1 | A+R | Registry-only integrity tests | CURRENT |
-| M1-review | M | Review registry contract and acceptance gates | TODO |
+| M1 | A+R | Registry-only integrity tests | DONE |
+| M1-review | M | Review registry contract and acceptance gates | CURRENT |
 | M2 | A+R | Codemod and adapter output | TODO |
 | M3a | A+R | Migrate Barbarian family | TODO |
 | M3b | A+R | Migrate Bard family | TODO |
@@ -253,6 +253,7 @@ Run:
 | Date | Agent | Row | Commit hash | Notes |
 |---|---|---|---|---|
 | 2026-12-31 | Copilot | M0 | b8092d114c45b4eb709ad27ab0477e5c4ee0b9c1 | Baseline: `npx tsc --noEmit` passed; `npm run lint` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 163 tests, 125 snapshots). Inventory: 116 class/subclass owner files contain `featuresByLevel` inline definitions; the codemod dry-run scanned 111 owners and parsed 695 feature entries, with 3 unsupported entries. Source inventory includes 116 owner files under `src/core/data/classes`, plus runtime fallback/type/test references. Codemod exceptions: Barbarian helper-produced `abilityScoreImprovement(4)` and `abilityScoreImprovement(8)` entries, and one trailing-comment split in `wild_magic_barbarian` at level 3. Scripts contain parser/writer/codemod representations; docs contain active migration/proposal text plus historical proposal records. |
+| 2026-12-31 | Copilot | M1 | 7ac280117a16e5a0a4d58c52e78a502c69f5ee47 | Added focused registry-integrity guards for inline-only scheduled fixtures, duplicate built-in feature IDs, and nested feature/option graph references. No runtime lookup or owner data changed. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 
 ---
 
