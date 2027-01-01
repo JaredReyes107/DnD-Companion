@@ -1989,7 +1989,7 @@ exports[`golden: subclasses (additions over the class) artificer/armorer 1`] = `
       "spells",
     ],
     "5": [
-      "combat",
+      "combat+extra-attack",
     ],
     "9": [
       "utility",
@@ -2057,7 +2057,7 @@ exports[`golden: subclasses (additions over the class) artificer/battle_smith 1`
       "spells",
     ],
     "5": [
-      "combat",
+      "combat+extra-attack",
     ],
     "9": [
       "combat+damage+healing",
