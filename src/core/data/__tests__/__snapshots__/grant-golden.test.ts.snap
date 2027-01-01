@@ -263,20 +263,20 @@ exports[`golden: classes druid 1`] = `
       "subclass",
     ],
     "12": [
-      "-",
+      "ASI",
     ],
     "14": [
       "subclass",
     ],
     "16": [
-      "-",
+      "ASI",
     ],
     "18": [
       "-",
       "-",
     ],
     "19": [
-      "-",
+      "ASI",
     ],
     "2": [
       "-",
@@ -288,15 +288,15 @@ exports[`golden: classes druid 1`] = `
     ],
     "4": [
       "-",
-      "-",
+      "ASI",
       "transformation",
     ],
     "6": [
       "subclass",
     ],
     "8": [
-      "-",
-      "-",
+      "ASI",
+      "transformation",
     ],
   },
 }

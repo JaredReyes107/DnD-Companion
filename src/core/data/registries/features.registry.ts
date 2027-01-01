@@ -1274,11 +1274,371 @@ const CLERIC_FEATURES: FeatureTemplate[] = [
   },
 ];
 
+const DRUID_FEATURES: FeatureTemplate[] = [
+  {
+    id: "druid.spellcasting_druid",
+    source: "class",
+    level: 1,
+    tags: ["spellcasting"],
+  },
+  {
+    id: "druid.druidic",
+    source: "class",
+    level: 1,
+    tags: ["utility", "roleplay"],
+  },
+  {
+    id: "druid.wild_shape",
+    source: "class",
+    level: 2,
+    grants: [
+      { type: "action", id: "wild_shape" },
+      { type: "resource", id: "wild_shape" },
+    ],
+    tags: ["resource", "transformation"],
+  },
+  {
+    id: "druid.druid_circle",
+    source: "class",
+    level: 2,
+    tags: ["subclass"],
+  },
+  {
+    id: "druid.wild_companion",
+    source: "class",
+    level: 2,
+    tags: [],
+  },
+  {
+    id: "druid.wild_shape_improvement",
+    source: "class",
+    level: 4,
+    tags: ["transformation"],
+  },
+  {
+    id: "druid.cantrip_versatility",
+    source: "class",
+    level: 4,
+    tags: [],
+  },
+  {
+    id: "druid.druid_circle_feature",
+    source: "class",
+    level: 6,
+    tags: ["subclass"],
+  },
+  {
+    id: "druid.timeless_body",
+    source: "class",
+    level: 18,
+    tags: [],
+  },
+  {
+    id: "druid.beast_spells",
+    source: "class",
+    level: 18,
+    tags: [],
+  },
+  {
+    id: "druid.archdruid",
+    source: "class",
+    level: 20,
+    tags: [],
+  },
+
+  {
+    id: "druid.dreams.balm_of_the_summer_court",
+    source: "subclass",
+    level: 2,
+    grants: [
+      { type: "action", id: "balm_of_the_summer_court" },
+      { type: "resource", id: "balm_of_the_summer_court" },
+    ],
+    tags: ["healing", "support"],
+  },
+  {
+    id: "druid.dreams.hearth_of_moonlight_and_shadow",
+    source: "subclass",
+    level: 6,
+    tags: ["utility", "passive"],
+  },
+  {
+    id: "druid.dreams.hidden_paths",
+    source: "subclass",
+    level: 10,
+    grants: [
+      { type: "resource", id: "hidden_paths" },
+      { type: "action", id: "hidden_paths_self" },
+      { type: "action", id: "hidden_paths_other" },
+    ],
+    tags: ["movement", "support"],
+  },
+  {
+    id: "druid.dreams.walker_in_dreams",
+    source: "subclass",
+    level: 14,
+    grants: [
+      { type: "action", id: "walker_in_dreams" },
+      { type: "resource", id: "walker_in_dreams" },
+    ],
+    tags: ["spellcasting", "utility"],
+  },
+
+  {
+    id: "druid.land.bonus_cantrip",
+    source: "subclass",
+    level: 2,
+    tags: ["spells"],
+  },
+  {
+    id: "druid.land.natural_recovery",
+    source: "subclass",
+    level: 2,
+    grants: [
+      { type: "action", id: "natural_recovery" },
+      { type: "resource", id: "natural_recovery" },
+    ],
+    tags: ["spellcasting", "resource"],
+  },
+  {
+    id: "druid.land.circle_spells_land",
+    source: "subclass",
+    level: 3,
+    tags: ["spells", "build-choice"],
+  },
+  {
+    id: "druid.land.lands_stride",
+    source: "subclass",
+    level: 6,
+    tags: ["movement", "defense"],
+  },
+  {
+    id: "druid.land.natures_ward",
+    source: "subclass",
+    level: 10,
+    tags: ["defense"],
+  },
+  {
+    id: "druid.land.natures_sanctuary",
+    source: "subclass",
+    level: 14,
+    tags: ["defense"],
+  },
+
+  {
+    id: "druid.moon.combat_wild_shape",
+    source: "subclass",
+    level: 2,
+    grants: [
+      { type: "action", id: "combat_wild_shape_heal" },
+      { type: "action", id: "combat_wild_shape_transform" },
+    ],
+    tags: ["combat", "transformation"],
+  },
+  {
+    id: "druid.moon.circle_forms",
+    source: "subclass",
+    level: 2,
+    tags: ["transformation"],
+  },
+  {
+    id: "druid.moon.primal_strike",
+    source: "subclass",
+    level: 6,
+    tags: ["damage", "passive"],
+  },
+  {
+    id: "druid.moon.elemental_wild_shape",
+    source: "subclass",
+    level: 10,
+    grants: [{ type: "action", id: "elemental_wild_shape" }],
+    tags: ["transformation"],
+  },
+  {
+    id: "druid.moon.thousand_forms",
+    source: "subclass",
+    level: 14,
+    grants: [{ type: "action", id: "thousand_forms" }],
+    tags: ["spellcasting", "utility"],
+  },
+
+  {
+    id: "druid.shepherd.speech_of_the_woods",
+    source: "subclass",
+    level: 2,
+    tags: ["utility", "roleplay", "language"],
+  },
+  {
+    id: "druid.shepherd.spirit_totem",
+    source: "subclass",
+    level: 2,
+    grants: [
+      { type: "resource", id: "spirit_totem" },
+      { type: "action", id: "spirit_totem_summon" },
+      { type: "action", id: "spirit_totem_move" },
+    ],
+    tags: ["support", "build-choice"],
+  },
+  {
+    id: "druid.shepherd.mighty_summoner",
+    source: "subclass",
+    level: 6,
+    tags: ["summoning", "passive"],
+  },
+  {
+    id: "druid.shepherd.guardian_spirit",
+    source: "subclass",
+    level: 10,
+    tags: ["summoning", "healing"],
+  },
+  {
+    id: "druid.shepherd.faithful_summons",
+    source: "subclass",
+    level: 14,
+    grants: [
+      { type: "action", id: "faithful_summons" },
+      { type: "resource", id: "faithful_summons" },
+    ],
+    tags: ["summoning", "defense"],
+  },
+
+  {
+    id: "druid.spores.circle_spells_spores",
+    source: "subclass",
+    level: 2,
+    tags: ["spells"],
+  },
+  {
+    id: "druid.spores.halo_of_spores",
+    source: "subclass",
+    level: 2,
+    grants: [{ type: "action", id: "halo_of_spores" }],
+    tags: ["damage", "reaction"],
+  },
+  {
+    id: "druid.spores.symbiotic_entity",
+    source: "subclass",
+    level: 2,
+    grants: [{ type: "action", id: "symbiotic_entity" }],
+    tags: ["combat", "transformation"],
+  },
+  {
+    id: "druid.spores.fungal_infestation",
+    source: "subclass",
+    level: 6,
+    grants: [
+      { type: "action", id: "fungal_infestation" },
+      { type: "resource", id: "fungal_infestation" },
+    ],
+    tags: ["reaction", "summoning"],
+  },
+  {
+    id: "druid.spores.spreading_spores",
+    source: "subclass",
+    level: 10,
+    grants: [
+      { type: "action", id: "spreading_spores_activate" },
+      { type: "action", id: "spreading_spores_deactivate" },
+    ],
+    tags: ["damage", "build-choice"],
+  },
+  {
+    id: "druid.spores.fungal_body",
+    source: "subclass",
+    level: 14,
+    tags: ["defense", "passive", "critical", "conditions"],
+  },
+
+  {
+    id: "druid.stars.star_map",
+    source: "subclass",
+    level: 2,
+    grants: [
+      { type: "action", id: "star_map_guiding_bolt" },
+      { type: "resource", id: "star_map_guiding_bolt" },
+    ],
+    tags: ["utility", "spellcasting", "spells"],
+  },
+  {
+    id: "druid.stars.starry_form",
+    source: "subclass",
+    level: 2,
+    grants: [{ type: "action", id: "starry_form" }],
+    tags: ["transformation", "build-choice"],
+  },
+  {
+    id: "druid.stars.cosmic_omen",
+    source: "subclass",
+    level: 6,
+    grants: [
+      { type: "action", id: "cosmic_omen" },
+      { type: "resource", id: "cosmic_omen" },
+    ],
+    tags: ["reaction", "support", "debuff"],
+  },
+  {
+    id: "druid.stars.twinkling_constellations",
+    source: "subclass",
+    level: 10,
+    tags: ["transformation", "passive"],
+  },
+  {
+    id: "druid.stars.full_of_stars",
+    source: "subclass",
+    level: 14,
+    tags: ["defense", "passive"],
+  },
+
+  {
+    id: "druid.wildfire.circle_spells_wildfire",
+    source: "subclass",
+    level: 2,
+    tags: ["spells"],
+  },
+  {
+    id: "druid.wildfire.summon_wildfire_spirit",
+    source: "subclass",
+    level: 2,
+    grants: [
+      { type: "action", id: "summon_wildfire_spirit" },
+      { type: "action", id: "command_wildfire_spirit" },
+    ],
+    tags: ["summoning", "build-choice"],
+  },
+  {
+    id: "druid.wildfire.enhanced_bond",
+    source: "subclass",
+    level: 6,
+    tags: ["damage", "healing", "passive"],
+  },
+  {
+    id: "druid.wildfire.cauterizing_flames",
+    source: "subclass",
+    level: 10,
+    grants: [
+      { type: "action", id: "cauterizing_flames" },
+      { type: "resource", id: "cauterizing_flames" },
+    ],
+    tags: ["healing", "damage", "reaction"],
+  },
+  {
+    id: "druid.wildfire.blazing_revival",
+    source: "subclass",
+    level: 14,
+    grants: [
+      { type: "action", id: "blazing_revival" },
+      { type: "resource", id: "blazing_revival" },
+    ],
+    tags: ["healing", "defense"],
+  },
+];
+
 const BASE_FEATURES: FeatureTemplate[] = [
   ...sharedFeatureTemplates,
   ...BARBARIAN_FEATURES,
   ...BARD_FEATURES,
   ...CLERIC_FEATURES,
+  ...DRUID_FEATURES,
 ];
 const homebrewFeatures: Record<string, FeatureTemplate> = {};
 
