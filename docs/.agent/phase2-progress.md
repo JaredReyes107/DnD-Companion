@@ -40,7 +40,7 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff (and de
 | 2.2a-review | M | Review types before building on them | DONE |
 | 2.2b | A | `describeChain` | DONE |
 | 2.2b-fix | A | Remove false subclass segments from class progression chains | DONE |
-| 2.2c | A | `buildFeatureList` | CURRENT |
+| 2.2c | A | `buildFeatureList` | DONE |
 | 2.2d | A | `buildActionView` | TODO |
 | 2.2e | A | `buildResourceView` | TODO |
 | 2.3a | A+R | `DetailSheet` component | TODO |
