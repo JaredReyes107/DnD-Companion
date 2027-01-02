@@ -17,16 +17,11 @@ export function getSubclassUnlockLevel(classId: string): number | null {
   const featureRegistry = getFeatureRegistry();
 
   for (let level = 1; level <= 20; level++) {
-    const legacyFeatures = classTemplate.featuresByLevel?.[level] ?? [];
-    const hasSubclassFeature = (classTemplate.progression?.[level] ?? []).some(
+    const hasSubclassFeature = (classTemplate.progression[level] ?? []).some(
       (ref) => {
         const featureId = typeof ref === "string" ? ref : ref.id;
         const feature =
-          legacyFeatures.find(
-            (legacyFeature) => legacyFeature.id === featureId,
-          ) ??
-          featureRegistry[featureId] ??
-          getFeatureTemplateById(featureId);
+          featureRegistry[featureId] ?? getFeatureTemplateById(featureId);
         return feature.tags?.includes("subclass");
       },
     );

@@ -42,19 +42,13 @@ function collectGranters(): Granter[] {
   const collectFromProgression = (
     owner: string,
     progression: Record<number, Array<string | { id: string }>> | undefined,
-    legacyFeaturesByLevel: Record<number, FeatureTemplate[]> | undefined,
   ) => {
     if (!progression) return;
 
     for (const refs of Object.values(progression)) {
       for (const ref of refs) {
         const id = typeof ref === "string" ? ref : ref.id;
-        const feature =
-          Object.values(legacyFeaturesByLevel ?? {})
-            .flat()
-            .find((legacyFeature) => legacyFeature.id === id) ??
-          getFeatureRegistry()[id] ??
-          getFeatureTemplateById(id);
+        const feature = getFeatureRegistry()[id] ?? getFeatureTemplateById(id);
         out.push({
           owner: `${owner}:${feature.id}`,
           grants: feature.grants ?? [],
@@ -64,10 +58,10 @@ function collectGranters(): Granter[] {
   };
 
   for (const c of getAllClassTemplates()) {
-    collectFromProgression(c.id, c.progression, c.featuresByLevel);
+    collectFromProgression(c.id, c.progression);
   }
   for (const s of Object.values(getSubclassRegistry())) {
-    collectFromProgression(s.id, s.progression, s.featuresByLevel);
+    collectFromProgression(s.id, s.progression);
   }
   for (const o of Object.values(getOptionRegistry()))
     out.push({
@@ -83,41 +77,19 @@ function collectGranters(): Granter[] {
 }
 
 function collectFeatureTemplates(): Record<string, FeatureTemplate> {
-  const features = { ...getFeatureRegistry() };
-  const addFeatures = (templates: FeatureTemplate[] = []) => {
-    for (const feature of templates) {
-      features[feature.id] ??= feature;
-    }
-  };
-
-  for (const classTemplate of getAllClassTemplates()) {
-    addFeatures(Object.values(classTemplate.featuresByLevel ?? {}).flat());
-  }
-  for (const subclass of Object.values(getSubclassRegistry())) {
-    addFeatures(Object.values(subclass.featuresByLevel ?? {}).flat());
-  }
-
-  return features;
+  return getFeatureRegistry();
 }
 
 describe("feature registry integrity", () => {
   it("scheduled refs reject inline-only feature definitions", () => {
-    const inlineOnlyFeature: FeatureTemplate = {
-      id: "test.inline_only_feature",
-      name: "Inline only",
-      description: "Test fixture",
-      grants: [],
-    };
-    const owner = {
-      progression: { 1: [inlineOnlyFeature.id] },
-      featuresByLevel: { 1: [inlineOnlyFeature] },
-    };
+    const missingId = "test.inline_only_feature";
+    const owner = { progression: { 1: [missingId] } };
     const featureRegistry = getFeatureRegistry();
     const missing = owner.progression[1]
       .filter((id) => !(id in featureRegistry))
       .map((id) => `owner:level:1:${id}`);
 
-    expect(missing).toEqual([`owner:level:1:${inlineOnlyFeature.id}`]);
+    expect(missing).toEqual([`owner:level:1:${missingId}`]);
   });
 
   it("built-in feature IDs are unique", () => {

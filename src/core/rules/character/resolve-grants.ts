@@ -1,13 +1,9 @@
 import { getClassTemplateById } from "@/core/data/registries/classes.registry";
-import {
-  getFeatureRegistry,
-  getFeatureTemplateById,
-} from "@/core/data/registries/features.registry";
+import { getFeatureTemplateById } from "@/core/data/registries/features.registry";
 import { getOptionById } from "@/core/data/registries/options.registry";
 import { getSubclassTemplateById } from "@/core/data/registries/subclasses.registry";
 import { Character } from "@/core/entities/character/Character";
 import { FeatureRef } from "@/core/entities/rules/feature-progression";
-import { FeatureTemplate } from "@/core/entities/rules/feature-template";
 import { GrantorRef, ResolvedGrant } from "@/core/entities/rules/grantor";
 
 const MAX_FEATURE_DEPTH = 8;
@@ -64,21 +60,10 @@ function buildFeatureGrant(
 }
 
 function progressionRefs(
-  owner: {
-    progression?: Record<number, FeatureRef[]>;
-    featuresByLevel?: Record<number, { id: string }[]>;
-  },
+  owner: { progression: Record<number, FeatureRef[]> },
   level: number,
 ): FeatureRef[] {
-  if (owner.progression && owner.progression[level]) {
-    return owner.progression[level];
-  }
-
-  if (!owner.featuresByLevel) {
-    return [];
-  }
-
-  return (owner.featuresByLevel[level] ?? []).map((feature) => feature.id);
+  return owner.progression[level] ?? [];
 }
 
 export function resolveGrants(character: Character): ResolvedGrant[] {
@@ -95,9 +80,6 @@ export function resolveGrants(character: Character): ResolvedGrant[] {
   }
 
   const grants: ResolvedGrant[] = [];
-  const featureTemplates = new Map<string, FeatureTemplate>(
-    Object.entries(getFeatureRegistry()),
-  );
   const featureChains: Array<{
     id: string;
     chain: GrantorRef[];
@@ -139,17 +121,6 @@ export function resolveGrants(character: Character): ResolvedGrant[] {
     const subclass = instance.subclassId
       ? getSubclassTemplateById(instance.subclassId)
       : undefined;
-
-    for (const feature of Object.values(
-      classTemplate.featuresByLevel ?? {},
-    ).flat()) {
-      featureTemplates.set(feature.id, feature);
-    }
-    for (const feature of Object.values(
-      subclass?.featuresByLevel ?? {},
-    ).flat()) {
-      featureTemplates.set(feature.id, feature);
-    }
 
     for (let level = 1; level <= instance.level; level++) {
       for (const ref of progressionRefs(classTemplate, level)) {
@@ -216,8 +187,7 @@ export function resolveGrants(character: Character): ResolvedGrant[] {
       return;
     }
 
-    const feature =
-      featureTemplates.get(featureId) ?? getFeatureTemplateById(featureId);
+    const feature = getFeatureTemplateById(featureId);
     const featureChain: GrantorRef[] = [
       ...chain,
       { kind: "feature", id: featureId },

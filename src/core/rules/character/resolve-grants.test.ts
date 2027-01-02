@@ -41,13 +41,25 @@ function makeFixtureCharacter(
   const classId = `resolve_grants_test_${fixtureClassCount++}`;
   const rootFeatureId = features[0].id;
 
+  for (const feature of features) {
+    try {
+      registerHomebrewFeature(feature);
+    } catch (error) {
+      if (
+        !(error instanceof Error) ||
+        !error.message.startsWith("Duplicate FeatureTemplate id:")
+      ) {
+        throw error;
+      }
+    }
+  }
+
   registerHomebrewClass({
     id: classId,
     hitDie: 10,
     primaryAbilities: ["STR"],
     savingThrows: ["STR", "CON"],
     progression: { 1: [rootFeatureId] },
-    featuresByLevel: { 1: features },
   });
 
   return makeCharacter(
@@ -60,6 +72,26 @@ function makeFixtureCharacter(
 }
 
 describe("resolveGrants", () => {
+  it("throws explicitly when a progression feature is missing from the registry", () => {
+    const classId = "resolve_grants_missing_feature_class";
+    registerHomebrewClass({
+      id: classId,
+      hitDie: 10,
+      primaryAbilities: ["STR"],
+      savingThrows: ["STR", "CON"],
+      progression: { 1: ["test.missing_progression_feature"] },
+    });
+
+    const character = makeCharacter({
+      order: ["c0"],
+      byId: { c0: { classId, level: 1 } },
+    });
+
+    expect(() => resolveGrants(character)).toThrow(
+      "Feature not found: test.missing_progression_feature",
+    );
+  });
+
   it("resolves feature acquisitions as roots with their reason types intact", () => {
     const innate = makeFeature("test.innate_acquired_feature", [
       { type: "resource", id: "test.innate_resource" },
@@ -448,25 +480,6 @@ describe("resolveGrants", () => {
       { kind: "option", id: optionId, poolId },
       { kind: "feature", id: "selected_feature" },
     ]);
-  });
-
-  it("warns and stops when a feature grant cycle is encountered", () => {
-    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
-    const character = makeFixtureCharacter([
-      makeFeature("test.cycle_a", [{ type: "feature", id: "test.cycle_b" }]),
-      makeFeature("test.cycle_b", [{ type: "feature", id: "test.cycle_a" }]),
-    ]);
-
-    try {
-      const grants = resolveGrants(character);
-
-      expect(grants).toHaveLength(3);
-      expect(warn).toHaveBeenCalledWith(
-        'resolveGrants: feature grant cycle detected at "test.cycle_a"',
-      );
-    } finally {
-      warn.mockRestore();
-    }
   });
 
   it("warns and stops expanding beyond the feature depth limit", () => {

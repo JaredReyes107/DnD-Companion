@@ -6,8 +6,5 @@ export type FeatureRef =
   | string
   | { id: string; appliesTo?: "primary" | "multiclass" };
 
-/**
- * Feature schedule keyed by character level.
- * This is transitional alongside featuresByLevel until schedules are migrated.
- */
+/** Feature schedule keyed by character level. */
 export type Progression = Record<number, FeatureRef[]>;

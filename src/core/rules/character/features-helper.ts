@@ -16,7 +16,6 @@ export { resolveGrants } from "./resolve-grants";
 function collectProgressionFeatures(
   refs: FeatureRef[] | undefined,
   isPrimary: boolean,
-  legacyFeatures: FeatureTemplate[],
 ): FeatureTemplate[] {
   if (!refs) {
     return [];
@@ -33,11 +32,9 @@ function collectProgressionFeatures(
     }
 
     const featureId = typeof ref === "string" ? ref : ref.id;
-    const feature =
-      legacyFeatures.find((legacyFeature) => legacyFeature.id === featureId) ??
-      featureRegistry[featureId] ??
-      getFeatureTemplateById(featureId);
-    features.push(feature);
+    features.push(
+      featureRegistry[featureId] ?? getFeatureTemplateById(featureId),
+    );
   }
 
   return features;
@@ -61,14 +58,12 @@ export function getFeaturesFromClasses(
         ...collectProgressionFeatures(
           classTemplate.progression?.[level],
           isPrimary,
-          classTemplate.featuresByLevel?.[level] ?? [],
         ),
       );
       features.push(
         ...collectProgressionFeatures(
           subclass?.progression?.[level],
           isPrimary,
-          subclass?.featuresByLevel?.[level] ?? [],
         ),
       );
     }

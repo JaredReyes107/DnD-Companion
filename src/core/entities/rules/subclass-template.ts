@@ -1,5 +1,4 @@
 import { SpellcastingTemplate } from "./spellcasting-template";
-import { FeatureTemplate } from "./feature-template";
 import { Progression } from "./feature-progression";
 
 /**
@@ -20,15 +19,7 @@ export type SubclassTemplate = {
 
   source?: string; // e.g. "Players Handbook", "Tasha's Cauldron" â€” for homebrew distinction
 
-  /**
-   * Subclass features keyed by character level (not subclass level).
-   * Levels with no subclass features should be omitted or left as empty arrays.
-   * The engine collects these via the same loop used for class features.
-   */
-  featuresByLevel?: Record<number, FeatureTemplate[]>;
-
-  /** Transitional schedule type; featuresByLevel remains in use until migration. */
-  progression?: Progression;
+  progression: Progression;
 
   /**
    * Optional â€” only for subclasses that independently grant spellcasting.
