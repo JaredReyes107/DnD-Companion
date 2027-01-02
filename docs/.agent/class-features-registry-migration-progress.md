@@ -52,7 +52,7 @@ Standard implementation prompt:
 | M3m | A+R | Migrate Artificer family | DONE |
 | M4 | A+R | Remove inline-feature fallback and migrate homebrew fixtures | DONE |
 | M5 | A | Update migration documentation | DONE |
-| M6 | A+R | Final verification and closeout | CURRENT |
+| M6 | A+R | Final verification and closeout | DONE |
 
 Dependency order: M0 → M1 → M1-review → M2 → M3a–M3m (any order, one row at a time) → M4 → M5 → M6.
 
@@ -270,6 +270,7 @@ Run:
 | 2027-01-01 | Copilot | M3m | 4644a83d065d1b5fe1f372ef881ba25e877145dc | Migrated the Artificer class and all Artificer subclasses into the central feature registry, reusing the canonical shared `extra_attack` definition for Armorer and Battle Smith. Preserved Artificer progression, appliesTo, grants, tags, feature IDs, and localization. The Armorer and Battle Smith grant-golden snapshots changed at level 5 from `combat` to `combat+extra-attack`. `npx tsc --noEmit` passed; `npm run lint:fix` passed; registry-integrity, resolve-grants, and grant-golden Jest suites passed (3 suites, 166 tests, 125 snapshots). |
 | 2027-01-01 | Copilot | M4 | ec6051812209a7ddf8e7f590046a63c43ddf04c7 | Removed the remaining `featuresByLevel` runtime fallback and transitional owner types. Updated grant resolution, feature/class helpers, subclass unlock resolution, registry integrity, and homebrew fixtures to use progression plus the feature registry only. Added explicit missing-registry-ID coverage. `npx tsc --noEmit` passed; `npm run lint:fix` passed; 8 focused suites passed (230 tests, 125 snapshots), covering registry integrity, resolve-grants, choices, resources, actions, subclass unlocks, and grant-golden outputs. |
 | 2027-01-01 | Copilot | M5 | ba8707c55b5579f518cb6744df1b0d82242327f1 | Updated active documentation to describe registry-only feature ownership and owner progression schedules. Corrected override activation guidance to remove legacy `character.features`/`featuresByLevel` descriptions. Added explicit historical labels to grantor-foundation proposal documents so migration-era references are distinguishable from shipped guidance. No product code changed; documentation-only validation used repository-wide stale-reference review. |
+| 2027-01-01 | Copilot | M6 | 75b9cdc0924ead5ff5452fd7f954a3c054bce39b | Final verification and closeout: `npx tsc --noEmit` passed; `npm run lint:fix` passed; required registry-integrity, resolve-grants, and grant-golden suites passed (3 suites, 166 tests, 125 snapshots); 9 diff-relevant character/feature/action/subclass/adapter suites passed (84 tests). Repository-wide `featuresByLevel` references remain only in adapter parser/codemod internals and historical/migration documents. Worktree was clean before closeout edits. |
 
 ---
 
@@ -286,16 +287,17 @@ Run:
 - 2027-01-01 — M3i canonical Rogue Evasion: Rogue now reuses the existing shared `evasion` definition. No Rogue progression levels, order, `appliesTo`, grants, tags, feature IDs, or localization values changed; the Rogue/Monk duplicate-grant golden coverage remained unchanged.
 - 2027-01-01 — M3m canonical Artificer Extra Attack: Armorer and Battle Smith now reuse the existing shared `extra_attack` definition with `["combat", "extra-attack"]`. Their grant-golden snapshots changed at level 5 from `combat` to `combat+extra-attack`; no progression levels, order, `appliesTo`, grants, Artificer-specific feature IDs, or localization values changed.
 - 2027-01-01 — M5 documentation references: Remaining `featuresByLevel` occurrences are intentionally retained in the adapter parser/codemod internals for source parsing and migration tooling, in historical proposal/progress records, or in this migration board. Active architecture, domain, engine, override, and grant documentation describe the shipped registry/progression model.
+- 2027-01-01 — M6 closeout: The final repository-wide search found no shipped runtime or built-in owner `featuresByLevel` references. Retained references are limited to source-adaptation parser/codemod tooling, migration/history documents, and this board; they are intentionally documented and parser-only or historical.
 
 ---
 
 ## 5. Definition of done
 
-- [ ] All rows DONE and all family feature templates are registered centrally.
-- [ ] Class and subclass templates retain progression schedules but no inline feature definitions.
-- [ ] Homebrew class/subclass features register independently and resolve through the same registry.
-- [ ] Grant resolution, choices, character creation, actions/resources, subclass unlocks, and provenance preserve existing behavior.
-- [ ] Type-check, lint, focused tests, and diff-relevant tests pass.
-- [ ] Active docs and generator output describe/use the new ownership model.
-- [ ] No unexplained `featuresByLevel` references remain.
-- [ ] Final worktree is clean.
+- [x] All rows DONE and all family feature templates are registered centrally.
+- [x] Class and subclass templates retain progression schedules but no inline feature definitions.
+- [x] Homebrew class/subclass features register independently and resolve through the same registry.
+- [x] Grant resolution, choices, character creation, actions/resources, subclass unlocks, and provenance preserve existing behavior.
+- [x] Type-check, lint, focused tests, and diff-relevant tests pass.
+- [x] Active docs and generator output describe/use the new ownership model.
+- [x] No unexplained `featuresByLevel` references remain.
+- [x] Final worktree is clean.
