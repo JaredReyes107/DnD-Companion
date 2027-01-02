@@ -39,6 +39,7 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff (and de
 | 2.2a | A | Inspection view-model types | DONE |
 | 2.2a-review | M | Review types before building on them | DONE |
 | 2.2b | A | `describeChain` | DONE |
+| 2.2b-fix | A | Remove false subclass segments from class progression chains | DONE |
 | 2.2c | A | `buildFeatureList` | CURRENT |
 | 2.2d | A | `buildActionView` | TODO |
 | 2.2e | A | `buildResourceView` | TODO |
@@ -105,17 +106,25 @@ Human reviews the types before the rest build on them. Every later row depends o
 
 ### 2.2b `describeChain` [A]
 - Converts `GrantorRef[]` into `SourceChainView`. Tests: Evasion from Rogue 7 and Monk 7 yields two chains; option-granted feature chain; acquisition chain.
+- `describeChain` maps the chain it is given in order; it does not add, remove, or infer segments. Source chains come from `resolveGrants`; do not write a second walker.
+
+### 2.2b-fix Remove false subclass segments [A]
+- Class progression grants no longer include `instance.subclassId` in their chain. Subclass progression grants keep the subclass segment.
+- Confirmed with a Barbarian/Berserker character: Rage and action `rage` have `barbarian.rage` chains without the subclass segment; Frenzy and action `frenzy_start` retain `berserker`.
 
 ### 2.2c `buildFeatureList` [A]
 - `buildFeatureList(character)` from `resolveGrants`: features grouped by origin (class / subclass / option / acquisition), de-duped by feature id for display, keeping all chains in `sources`. Sorted deterministically (origin, then level, then id).
 - Tests with fixtures from `core/rules/__tests__/fixtures.ts` (Fighter 5; Cleric/Life 3; multiclass Rogue 7 / Monk 7).
+- Unlock level is the `progression` key. Default actions and table-derived spell/pact slots have no grant, so `sources: []` is valid and the UI needs a fallback.
 
 ### 2.2d `buildActionView` [A]
 - Uses `resolveTemplateWith("action", id, ctx)` (trail), `resolveCostChoices` (affordability), effect summaries by effect type (ids only).
 - Tests: Lay on Hands (range param), Font of Magic (resource params), an overridden action (trail non-empty).
+- Source chains come from `resolveGrants`; do not write a second walker. Default actions have no grant, so `sources: []` is valid and the UI needs a fallback.
 
 ### 2.2e `buildResourceView` [A]
 - Resolved max, current, recharge rules as data, grantors (from template), trail. Tests: Rage 1 and 20, Channel Divinity multiclass, overridden recharge.
+- Source chains come from `resolveGrants`; do not write a second walker. Table-derived spell/pact slots have no grant, so `sources: []` is valid and the UI needs a fallback.
 
 Prompt (each): *Build the pure function plus tests only. Do not import React, ui() or localization services. Return ids, not strings.*
 
