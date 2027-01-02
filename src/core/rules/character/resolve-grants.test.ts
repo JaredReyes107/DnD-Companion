@@ -394,6 +394,92 @@ describe("resolveGrants", () => {
     ]);
   });
 
+  it("does not add a subclass segment to barbarian class feature grants", () => {
+    const grants = resolveGrants(
+      makeCharacter({
+        order: ["c0"],
+        byId: {
+          c0: { classId: "barbarian", level: 3, subclassId: "berserker" },
+        },
+      }),
+    );
+
+    const rageFeatureGrant = grants.find(
+      (grant) =>
+        grant.grant.type === "feature" && grant.grant.id === "barbarian.rage",
+    );
+    const rageActionGrant = grants.find(
+      (grant) => grant.grant.type === "action" && grant.grant.id === "rage",
+    );
+
+    expect(rageFeatureGrant?.chain).toEqual([
+      {
+        kind: "class-slot",
+        instanceId: "c0",
+        classId: "barbarian",
+        level: 1,
+      },
+    ]);
+    expect(rageActionGrant?.chain).toEqual([
+      {
+        kind: "class-slot",
+        instanceId: "c0",
+        classId: "barbarian",
+        level: 1,
+      },
+      { kind: "feature", id: "barbarian.rage" },
+    ]);
+  });
+
+  it("keeps the subclass segment on berserker feature grants", () => {
+    const grants = resolveGrants(
+      makeCharacter({
+        order: ["c0"],
+        byId: {
+          c0: { classId: "barbarian", level: 3, subclassId: "berserker" },
+        },
+      }),
+    );
+
+    const frenzyFeatureGrant = grants.find(
+      (grant) =>
+        grant.grant.type === "feature" &&
+        grant.grant.id === "barbarian.berserker.frenzy",
+    );
+    const frenzyActionGrant = grants.find(
+      (grant) =>
+        grant.grant.type === "action" && grant.grant.id === "frenzy_start",
+    );
+
+    expect(frenzyFeatureGrant?.chain).toEqual([
+      {
+        kind: "class-slot",
+        instanceId: "c0",
+        classId: "barbarian",
+        level: 3,
+      },
+      {
+        kind: "subclass",
+        subclassId: "berserker",
+        level: 3,
+      },
+    ]);
+    expect(frenzyActionGrant?.chain).toEqual([
+      {
+        kind: "class-slot",
+        instanceId: "c0",
+        classId: "barbarian",
+        level: 3,
+      },
+      {
+        kind: "subclass",
+        subclassId: "berserker",
+        level: 3,
+      },
+      { kind: "feature", id: "barbarian.berserker.frenzy" },
+    ]);
+  });
+
   it("recursively resolves feature grants with their feature chain", () => {
     const character = makeFixtureCharacter([
       makeFeature("test.root", [{ type: "feature", id: "test.child" }]),

@@ -130,7 +130,6 @@ export function resolveGrants(character: Character): ResolvedGrant[] {
             instanceId,
             instance.classId,
             level,
-            instance.subclassId,
           );
           grants.push(featureGrant);
           featureChains.push({
