@@ -194,6 +194,7 @@ Run section 7 on a real device with one Fighter, one Cleric, one multiclass.
 | 2026-12-28 | Cline | 2.1b-iii | 5fd0ae6 | Unified validation error key on error.mainClassMissing |
 | 2026-12-29 | Cline | 2.2a | 65195ca | Inspection view-model types: CostLineView.amount union; spec rewritten to match file; B5 superseded by E3 |
 | 2026-12-31 | Cline | 2.2b | 263ef05 | describeChain view-model converting GrantorRef[] to SourceChainView |
+| 2027-01-02 | Copilot SDK | 2.2c | 7f5530f | buildFeatureList view-model with deterministic grouping and fixture tests |
 
 ## 4. Open questions
 
