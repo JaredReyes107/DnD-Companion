@@ -41,8 +41,8 @@ Legend: **[A]** automatable, **[A+R]** agent does it, human reviews diff (and de
 | 2.2b | A | `describeChain` | DONE |
 | 2.2b-fix | A | Remove false subclass segments from class progression chains | DONE |
 | 2.2c | A | `buildFeatureList` | DONE |
-| 2.2d | A | `buildActionView` | TODO |
-| 2.2e | A | `buildResourceView` | TODO |
+| 2.2d | A | `buildActionView` | DONE |
+| 2.2e | A | `buildResourceView` | CURRENT |
 | 2.3a | A+R | `DetailSheet` component | TODO |
 | 2.3b | A+R | `GrantList` + `SourceChain` rows | TODO |
 | 2.3c | A+R | `OverrideBadge` | TODO |
@@ -195,6 +195,7 @@ Run section 7 on a real device with one Fighter, one Cleric, one multiclass.
 | 2026-12-29 | Cline | 2.2a | 65195ca | Inspection view-model types: CostLineView.amount union; spec rewritten to match file; B5 superseded by E3 |
 | 2026-12-31 | Cline | 2.2b | 263ef05 | describeChain view-model converting GrantorRef[] to SourceChainView |
 | 2027-01-02 | Copilot SDK | 2.2c | 7f5530f | buildFeatureList view-model with deterministic grouping and fixture tests |
+| 2027-01-02 | Copilot SDK | 2.2d | 604236e | buildActionView view-model with cost, effect, source, and override data |
 
 ## 4. Open questions
 
