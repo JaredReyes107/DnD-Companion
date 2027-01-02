@@ -1,3 +1,8 @@
+> **Historical proposal:** this brief describes the grantor-foundation migration plan and retains
+> its original transitional terminology for context. The shipped model is documented in
+> `docs/architecture.md`, `docs/domain-model.md`, `docs/engine.md`, `docs/grants.md`, and
+> `docs/overrides.md`.
+
 ## 0. How to work (read first)
 
 - **Work in atomic, reviewable commits.** Each commit does one thing, leaves the build green (`npx tsc --noEmit`, `npm run lint:fix`, `npm test`), and leaves the golden test (commit 1) green unless the commit says otherwise.

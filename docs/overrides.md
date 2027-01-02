@@ -67,11 +67,12 @@ An override is active when something the character has grants it:
 ```
 
 `buildOverrideContext(character, extraOverrideIds?)` collects, in this order: active features
-(class levels, then `character.features`), selected choice options, then extra ids. Duplicates
-collapse and first-seen order is kept. Level gating comes free from `featuresByLevel`.
+resolved from class/subclass `progression` schedules and acquisitions, selected choice options,
+then extra ids. Duplicates collapse and first-seen order is kept. Level gating comes from the
+owner progression schedules and is not stored on `FeatureTemplate`.
 
-**Table-wide rules** need no new owner: a homebrew feature with an `override` grant, attached
-through `Character.features` (source `"table"`), is the container.
+**Table-wide rules** need no new owner: register a homebrew feature with an `override` grant and
+grant it through a character acquisition with the `homebrew` reason.
 
 ## Resolution
 

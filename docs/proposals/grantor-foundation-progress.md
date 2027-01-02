@@ -1,5 +1,10 @@
 # Grantor Foundation: Progress and Commit Plan (LIVING DOCUMENT)
 
+> **Historical progress record:** this file records the completed grantor-foundation migration.
+> It intentionally retains migration-era terminology and session state for traceability. The
+> shipped ownership model is registry-only: built-in `FeatureTemplate` definitions live in
+> `features.registry.ts`, while class/subclass `progression` schedules remain on their owners.
+
 > **Suggested location:** `docs/proposals/grantor-foundation-progress.md`
 > **Branch:** `refactor/grantor-foundation`
 > The full design rationale is in `docs/proposals/grantor-foundation.md` (the brief). This file is the **working memory**. When the two disagree about *state*, this file wins. When they disagree about *design*, stop and ask the human.
